@@ -492,13 +492,9 @@ html.intro .brand-logo { opacity: 0; }
     /* POOL:END */
     /* A poster shown first on phones and in the middle on desktop until the given day (sale, event).
        Kept outside POOL so new photo uploads don't remove it; after `until` it hides itself. */
-    var FEATURE = {
-      name: 'sale-20261127-mono.webp',
-      video: 'sale-20261127-motion.mp4',  /* optional: plays once when the poster comes into view; the still above is its poster and the reduced-motion fallback */
-      until: Date.UTC(2026, 10, 29),
-      alt: { hu: 'Momoko Vintage: 30% kedvezmény mindenre, péntek–szombat, november 27–28.',
-             en: 'Momoko Vintage: 30% off everything, Friday and Saturday, 27–28 November.' }
-    };
+    /* none right now. To show a poster: var FEATURE = { name: 'sale-YYYYMMDD-mono.webp', video: 'sale-YYYYMMDD-motion.mp4' (optional),
+       until: Date.UTC(YYYY, M-1, D), alt: { hu: '…', en: '…' } }; */
+    var FEATURE = null;
     var track = document.getElementById('track');
     var count = document.getElementById('gCount');
     var btns = document.getElementById('gBtns');
