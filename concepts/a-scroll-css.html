@@ -40,30 +40,42 @@ a{color:inherit}
   0%,20%{background-color:var(--e70);color:var(--ink)}28%,45%{background-color:var(--e80);color:var(--ink)}
   53%,70%{background-color:var(--e90);color:var(--cream)}78%,95%{background-color:var(--ey2k);color:var(--ink)}100%{background-color:var(--e70);color:var(--ink)}}
 .top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);z-index:3}
-.top button{font:700 15px var(--f);color:inherit;background:none;border:2px solid currentColor;border-radius:99px;padding:7px 18px;cursor:pointer;transition:background-color .3s,color .3s}
+.top button{font:700 16px var(--f);color:inherit;background:none;border:2px solid currentColor;border-radius:99px;min-height:44px;min-width:56px;padding:0 18px;cursor:pointer;transition:background-color .3s,color .3s}
 .top button:hover{background:color-mix(in srgb,currentColor 15%,transparent)}
-.hero h1{font-weight:800;font-stretch:75%;font-size:clamp(34px,7.4vw,112px);line-height:.95;letter-spacing:-.03em;
+.hero h1{font-weight:800;font-stretch:75%;font-size:clamp(34px,7.4vw,112px);line-height:.95;letter-spacing:-.02em;
   animation:wt linear both;animation-timeline:scroll(root);animation-range:0 90vh}
 @keyframes wt{from{font-variation-settings:"wght" 800}to{font-variation-settings:"wght" 300;transform:translateX(-3vw)}}
 .hero .lead{margin-top:1.4vh;font-weight:600;font-size:clamp(18px,2vw,28px);max-width:26ch;line-height:1.25}
 .stage{position:relative;align-self:center;min-height:0;height:min(46vh,50vw);margin-top:2vh}
 .era{position:absolute;left:-.04em;bottom:0;width:100%;height:100%;overflow:hidden}
-.era span{position:absolute;left:0;bottom:0;display:block;white-space:nowrap;font-weight:800;font-stretch:100%;font-size:min(58vw,56vh);line-height:.8;letter-spacing:-.04em;padding-bottom:.02em;
+.era span{position:absolute;left:0;bottom:0;display:block;white-space:nowrap;font-weight:800;font-stretch:100%;font-size:min(52vw,56vh);line-height:.8;letter-spacing:-.04em;padding-bottom:.02em;
   transform:translateY(110%);animation:era 8s infinite;animation-fill-mode:both}
 .era span:nth-child(1){animation-delay:0s}.era span:nth-child(2){animation-delay:-6s}.era span:nth-child(3){animation-delay:-4s}.era span:nth-child(4){animation-delay:-2s}
 @keyframes era{0%{transform:translateY(110%);font-variation-settings:"wght" 200}7%{transform:none;font-variation-settings:"wght" 800}22%{transform:none;font-variation-settings:"wght" 800}29%,100%{transform:translateY(-110%);font-variation-settings:"wght" 200}}
-.hfoot{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hfoot{display:flex;justify-content:space-between;align-items:end;gap:20px 32px;flex-wrap:wrap}
+.hright{display:grid;gap:16px;justify-items:start}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:700;font-size:clamp(16px,1.5vw,20px);line-height:1.25}
+.facts span{display:inline-flex;gap:.5em;align-items:baseline}.facts b{font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:56px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--cream);font:800 clamp(18px,1.6vw,22px)/1 var(--f);text-decoration:none;
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s;box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 25%,transparent)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 0 7px color-mix(in srgb,var(--ink) 18%,transparent)}
+.btn:active{transform:scale(.97)}
+.btn svg{transition:transform .35s}.btn:hover svg{transform:translateX(5px)}
+.pause{font:700 14px var(--f);color:inherit;background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;opacity:.85}
+.pause .p2{display:none}.pause[aria-pressed=true] .p1{display:none}.pause[aria-pressed=true] .p2{display:inline}
+.hero.paused,.hero.paused *{animation-play-state:paused !important}
+html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
 .ask{font-weight:800;font-stretch:80%;font-size:clamp(28px,4.4vw,64px);letter-spacing:-.03em;line-height:1}
-.chips{display:flex;gap:8px;margin-top:14px}
-.chips i{font:700 clamp(14px,1.3vw,18px)/1 var(--f);font-style:normal;padding:8px 14px;border:2px solid currentColor;border-radius:99px;opacity:.35;animation:chip 8s infinite}
+.chips{display:flex;gap:18px;margin-top:12px}
+.chips i{font:800 clamp(16px,1.5vw,20px)/1.2 var(--f);font-style:normal;padding:2px 0 4px;border-bottom:3px solid transparent;opacity:.5;animation:chip 8s infinite}
 .chips i:nth-child(1){animation-delay:0s}.chips i:nth-child(2){animation-delay:-6s}.chips i:nth-child(3){animation-delay:-4s}.chips i:nth-child(4){animation-delay:-2s}
-@keyframes chip{0%{opacity:1;transform:scale(1.08)}22%{opacity:1;transform:scale(1.08)}28%,100%{opacity:.35;transform:none}}
-.cue{display:flex;align-items:center;gap:10px;font-weight:700}
+@keyframes chip{0%,22%{opacity:1;border-bottom-color:currentColor}28%,100%{opacity:.5;border-bottom-color:transparent}}
+.cue{display:none;align-items:center;gap:10px;font-weight:700}
 .cue i{display:block;width:2px;height:38px;background:currentColor;transform-origin:top;animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ============ 2 prize: a circle opens, the numerals grow ============ */
-.prize{height:250svh;position:relative}
+.prize{height:210svh;position:relative}
 .prize .st{position:sticky;top:0;height:100svh;display:grid;place-items:center;text-align:center;padding:0 var(--pad);background:var(--fg);color:var(--bg);
   clip-path:circle(2% at 50% 50%);animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 @keyframes open{to{clip-path:circle(75% at 50% 50%)}}
@@ -97,17 +109,22 @@ a{color:inherit}
 .ep b{align-self:center;font-weight:800;font-stretch:100%;font-size:min(58vw,56vh);line-height:.82;letter-spacing:-.04em;margin-left:-.03em;
   animation:epw linear both;animation-timeline:view();animation-range:entry 5% cover 50%}
 @keyframes epw{from{font-variation-settings:"wght" 200;transform:translateX(18%)}to{font-variation-settings:"wght" 800;transform:none}}
-.ep p{font-weight:800;font-stretch:82%;font-size:clamp(24px,3.6vw,52px);letter-spacing:-.025em;line-height:1.05;max-width:20ch}
-.ep p em{font-style:normal;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+.epf{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.ep p{font-weight:800;font-stretch:82%;font-size:clamp(24px,3.4vw,48px);letter-spacing:-.025em;line-height:1.05;max-width:18ch}
+.copy{display:inline-flex;align-items:center;gap:.6em;min-height:56px;padding:0 26px;border-radius:99px;border:0;cursor:pointer;background:currentColor;font:800 clamp(18px,1.6vw,22px)/1 var(--f);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.copy span{color:var(--pbg)}
+.copy:hover{transform:translateY(-3px)}.copy:active{transform:scale(.97)}
+.ep:nth-child(1){--pbg:var(--e70)}.ep:nth-child(2){--pbg:var(--e80)}.ep:nth-child(3){--pbg:var(--e90)}.ep:nth-child(4){--pbg:var(--ey2k)}
 
 /* ============ 5 the voucher: your card, no background, tilting in ============ */
-.vch{position:relative;min-height:150svh;display:grid;justify-items:center;align-content:center;gap:5vh;padding:16vh var(--pad);overflow:hidden}
+.vch{position:relative;min-height:135svh;display:grid;justify-items:center;align-content:center;gap:5vh;padding:16vh var(--pad);overflow:hidden}
 .vch h2{font-weight:800;font-stretch:75%;font-size:clamp(46px,11vw,170px);line-height:.88;letter-spacing:-.03em;text-align:center}
 .vch img{display:block;width:min(92vw,960px);height:auto;will-change:transform;transform-origin:50% 60%;animation:tilt linear both;animation-timeline:view();animation-range:entry 10% exit 90%}
 @keyframes tilt{
   0%{transform:perspective(1400px) rotateX(48deg) rotateZ(-9deg) translateY(14vh) scale(.78)}
   50%{transform:perspective(1400px) rotateX(0) rotateZ(-2deg) scale(1)}
   100%{transform:perspective(1400px) rotateX(-34deg) rotateZ(5deg) translateY(-12vh) scale(.88)}}
+.vcap{font-weight:700;font-size:clamp(18px,1.9vw,26px);text-align:center;max-width:30ch;line-height:1.3}
 .badge{position:absolute;right:clamp(8px,6vw,100px);top:clamp(90px,16vh,200px);width:clamp(120px,16vw,230px);aspect-ratio:1;animation:spin 16s linear infinite}
 .badge svg{width:100%;height:100%;overflow:visible}
 .badge text{font:800 15px var(--f);font-stretch:80%;letter-spacing:.06em;fill:currentColor}
@@ -124,6 +141,7 @@ a{color:inherit}
 .d .mon{display:block;font-weight:800;font-stretch:82%;font-size:clamp(24px,3.4vw,48px);letter-spacing:-.02em;line-height:1}
 .d b{display:block;font-weight:800;font-stretch:75%;font-size:min(30vw,46vh);line-height:.86;letter-spacing:-.04em;margin:.04em 0 .06em -.03em}
 .d .cap{display:block;font-weight:700;font-size:clamp(18px,1.9vw,28px);line-height:1.25;max-width:20ch}
+.d .ics{display:block;margin-top:14px;font-weight:700;min-height:44px;line-height:44px;text-underline-offset:4px;text-decoration-thickness:2px}
 .d .time{display:inline-block;margin-top:14px;padding:8px 18px;border:2.5px solid currentColor;border-radius:99px;font-weight:800;font-size:clamp(20px,2.2vw,32px)}
 @media(max-width:700px){.dgrid{grid-template-columns:1fr;gap:6vh}.d b{font-size:min(46vw,32vh)}}
 
@@ -139,11 +157,18 @@ a{color:inherit}
 .count .until{margin-top:5vh;font-weight:700;opacity:.85}
 @media(max-width:700px){.clock{grid-template-columns:1fr 1fr;row-gap:4vh}.clock b{font-size:min(36vw,22vh)}}
 
+/* floating play button: appears after the hero, steps aside on the era panels and at the final CTA */
+.fab{background:var(--cream);color:var(--ink);position:fixed;z-index:9;right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));box-shadow:0 8px 28px rgb(0 0 0 / .22);transition:opacity .35s,transform .45s cubic-bezier(.3,1.3,.5,1),visibility .35s}
+.fab.off{opacity:0;transform:translateY(30px);visibility:hidden}
+@media(max-width:560px){.fab{left:var(--pad);right:var(--pad)}}
+
 /* ============ 8 end ============ */
 .end{min-height:100svh;display:grid;align-content:space-between;gap:8vh;padding:12vh var(--pad) 30px;background:var(--bg);color:var(--fg)}
 .end .logo{width:clamp(150px,20vw,300px)}
 .end a.go{font:800 min(14vw,22vh)/.9 var(--f);font-stretch:75%;letter-spacing:-.03em;text-decoration:none;display:block;transition:letter-spacing .5s,font-variation-settings .5s}
 .end a.go:hover{letter-spacing:0;font-variation-settings:"wght" 400}
+.end .note{font-weight:600;font-size:clamp(16px,1.4vw,19px);max-width:46ch;opacity:.9;line-height:1.4}
+.end .stack{display:grid;gap:3vh}
 .end nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
 
@@ -159,7 +184,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
-
+<main id="top">
 <section class="hero">
   <div class="top">
     <a href="https://momokovintage.com/" aria-label="Momoko Vintage"><span class="logo"></span></a>
@@ -174,8 +199,12 @@ a{color:inherit}
     <div>
       <p class="ask" data-hu="te melyik vagy?" data-en="which one are you?">te melyik vagy?</p>
       <div class="chips" aria-hidden="true"><i>70s</i><i>80s</i><i>90s</i><i>y2k</i></div>
+      <button class="pause" id="pause" type="button" aria-pressed="false"><span class="p1" data-hu="animáció szüneteltetése" data-en="pause animation">animáció szüneteltetése</span><span class="p2" data-hu="animáció indítása" data-en="play animation">animáció indítása</span></button>
     </div>
-    <div class="cue"><i></i><span data-hu="görgess" data-en="scroll">görgess</span></div>
+    <div class="hright">
+      <p class="facts"><span><b>3×10 000 Ft</b><span data-hu="ajándékutalvány" data-en="gift vouchers">ajándékutalvány</span></span><span><b data-hu="dec. 18." data-en="dec 18">dec. 18.</b><span data-hu="sorsolás 18:00" data-en="draw 18:00">sorsolás 18:00</span></span></p>
+      <a class="btn" href="https://www.instagram.com/momoko_vintage/" rel="noopener"><span data-hu="játssz az instagramon" data-en="enter on instagram">játssz az instagramon</span><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+    </div>
   </div>
 </section>
 
@@ -192,16 +221,17 @@ a{color:inherit}
   <div class="card"><em>3</em><p><span data-hu="kommenteld az érát, és jelöld meg, kivel jönnél válogatni" data-en="comment your era and tag who you'd shop with">kommenteld az érát, és jelöld meg, kivel jönnél válogatni</span><small data-hu="minden új barát új kommentben újabb esély" data-en="every new friend in a new comment is another chance">minden új barát új kommentben újabb esély</small></p></div>
 </section>
 
-<section class="eras" aria-label="70s 80s 90s y2k">
-  <div class="ep"><div class="no"><span>01 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>70s</b><p data-hu="melyik évtized te vagy? írd a kommentbe: 70s" data-en="which decade are you? comment: 70s">melyik évtized te vagy? írd a kommentbe: 70s</p></div>
-  <div class="ep"><div class="no"><span>02 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>80s</b><p data-hu="melyik évtized te vagy? írd a kommentbe: 80s" data-en="which decade are you? comment: 80s">melyik évtized te vagy? írd a kommentbe: 80s</p></div>
-  <div class="ep"><div class="no"><span>03 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>90s</b><p data-hu="melyik évtized te vagy? írd a kommentbe: 90s" data-en="which decade are you? comment: 90s">melyik évtized te vagy? írd a kommentbe: 90s</p></div>
-  <div class="ep"><div class="no"><span>04 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>y2k</b><p data-hu="melyik évtized te vagy? írd a kommentbe: y2k" data-en="which decade are you? comment: y2k">melyik évtized te vagy? írd a kommentbe: y2k</p></div>
+<section class="eras" aria-label="70s 80s 90s y2k" id="eras">
+  <div class="ep"><div class="no"><span>01 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>70s</b><div class="epf"><p data-hu="melyik évtized te vagy? írd a kommentbe" data-en="which decade are you? put it in your comment">melyik évtized te vagy? írd a kommentbe</p><button class="copy" type="button" data-copy="70s"><span class="cl" data-hu="másold: 70s" data-en="copy: 70s">másold: 70s</span></button></div></div>
+  <div class="ep"><div class="no"><span>02 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>80s</b><div class="epf"><p data-hu="melyik évtized te vagy? írd a kommentbe" data-en="which decade are you? put it in your comment">melyik évtized te vagy? írd a kommentbe</p><button class="copy" type="button" data-copy="80s"><span class="cl" data-hu="másold: 80s" data-en="copy: 80s">másold: 80s</span></button></div></div>
+  <div class="ep"><div class="no"><span>03 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>90s</b><div class="epf"><p data-hu="melyik évtized te vagy? írd a kommentbe" data-en="which decade are you? put it in your comment">melyik évtized te vagy? írd a kommentbe</p><button class="copy" type="button" data-copy="90s"><span class="cl" data-hu="másold: 90s" data-en="copy: 90s">másold: 90s</span></button></div></div>
+  <div class="ep"><div class="no"><span>04 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>y2k</b><div class="epf"><p data-hu="melyik évtized te vagy? írd a kommentbe" data-en="which decade are you? put it in your comment">melyik évtized te vagy? írd a kommentbe</p><button class="copy" type="button" data-copy="y2k"><span class="cl" data-hu="másold: y2k" data-en="copy: y2k">másold: y2k</span></button></div></div>
 </section>
 
 <section class="vch">
   <h2 data-hu="ez vár rád" data-en="this is waiting for you">ez vár rád</h2>
   <img id="vimg" src="img/voucher-hu.webp" data-src-hu="img/voucher-hu.webp" data-src-en="img/voucher-en.webp" width="1442" height="1021" alt="Momoko Vintage gift voucher">
+  <p class="vcap" data-hu="3 nyertes, egyenként 10 000 Ft, beváltás személyesen a boltban" data-en="3 winners, 10,000 HUF each, redeemed in person at the shop">3 nyertes, egyenként 10 000 Ft, beváltás személyesen a boltban</p>
   <div class="badge" aria-hidden="true">
     <svg viewBox="0 0 200 200"><defs><path id="ring" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
       <text><textPath href="#ring" textLength="486">3 × 10 000 Ft / ajándékutalvány / 3 × 10 000 Ft / giftcard /</textPath></text></svg>
@@ -212,7 +242,7 @@ a{color:inherit}
 <section class="dates">
   <p class="lab" data-hu="dátumok" data-en="dates">dátumok</p>
   <div class="dgrid">
-    <div class="d"><span class="mon" data-hu="december" data-en="december">december</span><b>18</b><span class="cap" data-hu="sorsolás, az eredmény instagram storyban" data-en="the draw, result on instagram stories">sorsolás, az eredmény instagram storyban</span><span class="time" data-hu="18:00" data-en="18:00">18:00</span></div>
+    <div class="d"><span class="mon" data-hu="december" data-en="december">december</span><b>18</b><span class="cap" data-hu="sorsolás, az eredmény instagram storyban" data-en="the draw, result on instagram stories">sorsolás, az eredmény instagram storyban</span><span class="time" data-hu="18:00" data-en="18:00">18:00</span><a class="ics" id="ics" download="momoko-sorsolas.ics" href="#" data-hu="naptárba" data-en="add to calendar">naptárba</a></div>
     <div class="d"><span class="mon" data-hu="január 2027" data-en="january 2027">január 2027</span><b>31</b><span class="cap" data-hu="eddig váltható be az utalvány a boltban" data-en="last day to redeem the voucher in the shop">eddig váltható be az utalvány a boltban</span></div>
   </div>
 </section>
@@ -223,21 +253,46 @@ a{color:inherit}
     <div><b id="cd">00</b><span data-hu="nap" data-en="days">nap</span></div><div><b id="ch">00</b><span data-hu="óra" data-en="hours">óra</span></div>
     <div><b id="cm">00</b><span data-hu="perc" data-en="min">perc</span></div><div><b id="cs">00</b><span data-hu="mp" data-en="sec">mp</span></div>
   </div>
-  <p class="until" data-hu="budapesti idő" data-en="budapest time">budapesti idő</p>
+  <p class="until" id="until" data-hu="budapesti idő" data-en="budapest time">budapesti idő</p>
 </section>
 
-<section class="end">
+<section class="end" id="rules">
   <span class="logo" aria-hidden="true"></span>
-  <a class="go" href="https://www.instagram.com/momoko_vintage/" data-hu="játssz az instagramon →" data-en="enter on instagram →">játssz az instagramon →</a>
+  <div class="stack">
+    <a class="go" href="https://www.instagram.com/momoko_vintage/" rel="noopener" data-hu="játssz az instagramon →" data-en="enter on instagram →">játssz az instagramon →</a>
+    <p class="note" data-hu="18 éven felüli, magyarországi lakcímmel rendelkező, nyilvános instagram-fiókkal játszhat." data-en="open to people aged 18+ with an address in Hungary and a public instagram account.">18 éven felüli, magyarországi lakcímmel rendelkező, nyilvános instagram-fiókkal játszhat.</p>
+  </div>
   <nav><a href="/nyeremenyjatek/" data-hu="játékszabályzat" data-en="giveaway rules">játékszabályzat</a><span>momoko vintage, 1088 budapest, krúdy utca 9.</span></nav>
 </section>
+</main>
+<a class="btn fab off" href="https://www.instagram.com/momoko_vintage/" rel="noopener"><span data-hu="játssz az instagramon" data-en="enter on instagram">játssz az instagramon</span><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
 
 <script type="module">
-import { lang, countdown, pad } from './common.js';
+import { lang, countdown, pad, END } from './common.js';
 lang();
 const vimg = document.getElementById('vimg');
 document.addEventListener('lang', e => { vimg.src = vimg.dataset['src' + (e.detail === 'en' ? 'En' : 'Hu')]; });
-countdown(({ d, h, m, s }) => { cd.textContent = pad(d); ch.textContent = pad(h); cm.textContent = pad(m); cs.textContent = pad(s); });
+const untilEl = document.getElementById('until');
+countdown(({ d, h, m, s }) => { cd.textContent = pad(d); ch.textContent = pad(h); cm.textContent = pad(m); cs.textContent = pad(s);
+  const over = Date.now() >= END; untilEl.hidden = false;
+  if (over) { untilEl.textContent = document.documentElement.lang === 'en' ? 'the draw is over, thank you for playing' : 'a sorsolás lezajlott, köszönjük, hogy játszottál'; } });
+/* pause / play the hero animation (WCAG 2.2.2) */
+const pauseBtn = document.getElementById('pause'), hero = document.querySelector('.hero');
+pauseBtn.addEventListener('click', () => { const on = pauseBtn.getAttribute('aria-pressed') !== 'true'; pauseBtn.setAttribute('aria-pressed', on); hero.classList.toggle('paused', on); });
+/* copy the era word, ready to paste into the Instagram comment */
+document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+  const w = btn.dataset.copy, lab = btn.querySelector('.cl');
+  try { await navigator.clipboard.writeText(w); } catch { const t = document.createElement('textarea'); t.value = w; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  const en = document.documentElement.lang === 'en'; lab.textContent = en ? 'copied, now paste it in the comment' : 'kimásolva, illeszd be a kommentbe';
+  clearTimeout(btn._t); btn._t = setTimeout(() => { lab.textContent = en ? 'copy: ' + w : 'másold: ' + w; }, 2200);
+}));
+/* the floating button hides while the hero, the era panels or the final CTA are on screen */
+const fab = document.querySelector('.fab'), hide = new Set();
+const fio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target)); fab.classList.toggle('off', hide.size > 0); }, { threshold: .25 });
+['.hero', '.eras', '.end'].forEach(q => fio.observe(document.querySelector(q)));
+/* add the draw to the calendar */
+const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Momoko Vintage//EN\r\nBEGIN:VEVENT\r\nUID:giveaway-2026@momokovintage.com\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261218T170000Z\r\nDTEND:20261218T173000Z\r\nSUMMARY:Momoko Vintage nyeremenyjatek sorsolas / giveaway draw\r\nURL:https://momokovintage.com/nyeremenyjatek/\r\nEND:VEVENT\r\nEND:VCALENDAR';
+document.getElementById('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
 </script>
 </body>
 </html>
