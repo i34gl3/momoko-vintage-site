@@ -125,17 +125,20 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 .date.lead > span:first-child{order:-1;margin:0 0 16px}
 
 /* ---------- 4b. countdown: digits roll like a mechanical counter ---------- */
-.count{padding:18vh var(--pad) 18vh}
-.count-in{max-width:1200px}
-.clock{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(12px,3.4vw,56px);margin-top:5vh}
-.cu{display:flex;flex-direction:column}
-.cd-row{display:flex;gap:.03em;font-family:var(--disp);font-weight:800;font-stretch:75%;font-size:clamp(56px,16vw,200px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.cd-d{display:block;height:1em;overflow:hidden;transition:filter .6s var(--ease)}
-.cd-row.go .cd-d{filter:blur(1.4px)}
+.count{height:240vh}
+.count .stick{padding:0 var(--pad)}
+.count-in{width:100%}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,40px);margin:4vh 0}
+.cu{display:flex;flex-direction:column;overflow:hidden;padding-bottom:2px}
+.cu .cd-row{transform:translateY(calc((1 - var(--u,1)) * 110%))}
+.cu .cd-lbl{opacity:var(--u,1)}
+.count-end{opacity:calc(.75 * var(--e,1))}
+@media (max-width:700px){.clock{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:3vh}.cd-row{font-size:min(48vw,26vh)}}
+.cd-row{display:flex;gap:.03em;font-family:var(--disp);font-weight:800;font-stretch:75%;font-size:min(23vw,40vh);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cd-d{display:block;height:1em;overflow:hidden}
 .cd-col{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.3,1.15,.5,1)}
 .cd-col > span{display:block;height:1em}
 .cd-lbl{display:block;margin-top:12px;font:400 13px/1.4 var(--mono);letter-spacing:.12em}
-.count-end{margin-top:5vh;opacity:.75}
 
 /* ---------- 5. rules: calm and readable ---------- */
 .rules{padding:18vh var(--pad) 12vh}
@@ -171,7 +174,9 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
   .scroll i{animation:none}
   .decade .k > span{transition:none}
   .cd-col,.cd-d{transition:none}
-  .prize,.dates{height:auto}
+  .prize,.dates,.count{height:auto}
+  .count .stick{position:static;height:auto;padding-top:18vh;padding-bottom:18vh}
+  .cu .cd-row,.cu .cd-lbl{transform:none;opacity:1}
   .prize .stick,.dates .stick{position:static;height:auto;padding-top:18vh;padding-bottom:18vh}
   .track{flex-direction:column;gap:6vh;width:auto}
 }
@@ -256,8 +261,8 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
   </section>
 
   <!-- 4b -->
-  <section class="count" data-bg="#FF5C9A" data-fg="#141413" id="count">
-    <div class="count-in">
+  <section class="count" data-bg="#FF5C9A" data-fg="#141413" id="count" data-scrub>
+    <div class="stick"><div class="count-in">
       <p class="label" data-lang="hu">a sorsolásig</p>
       <p class="label" data-lang="en">until the draw</p>
       <div class="clock" role="timer" aria-label="countdown">
@@ -268,7 +273,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
       </div>
       <p class="label count-end" data-lang="hu">2026. december 18., 18:00 (budapesti idő)</p>
       <p class="label count-end" data-lang="en">december 18, 2026, 18:00 (budapest time)</p>
-    </div>
+    </div></div>
   </section>
 
   <!-- 5 -->
@@ -406,12 +411,13 @@ document.querySelectorAll('.hl .k').forEach(k => letters(k).forEach((s, i) => s.
 /* scroll: colour of the section in the middle of the screen + scrubbed motion */
 const bar = document.getElementById('bar');
 const zones = [...document.querySelectorAll('[data-bg]')];
+const countSec = document.getElementById('count'), cUnits = [...countSec.querySelectorAll('.cu')];
 const prize = document.querySelector('.prize'), dates = document.querySelector('.dates');
 const sayWords = [...document.querySelectorAll('.say')];
 function progress(sec) { const r = sec.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
 /* scroll handler: section colour + target positions (reads only, no style writes) */
-const T = { p: 0, a: 0, d: 0, w: sayWords.map(() => 0) };
-const C = { p: 0, a: 0, d: 0, w: sayWords.map(() => 0) };
+const T = { c: 0, p: 0, a: 0, d: 0, w: sayWords.map(() => 0) };
+const C = { c: 0, p: 0, a: 0, d: 0, w: sayWords.map(() => 0) };
 function tick() {
   bar.classList.toggle('dock', scrollY > 60);
   const mid = innerHeight * .5;
@@ -423,12 +429,15 @@ function tick() {
   T.p = progress(prize);
   T.a = clamp((T.p - .45) / .25);
   T.d = progress(dates);
+  T.c = progress(countSec);
   T.w = sayWords.map(el => { const r = el.getBoundingClientRect(); return clamp((innerHeight * .78 - r.top) / (r.height + innerHeight * .25)); });
 }
 /* every frame: ease the drawn values toward the targets, so the motion glides instead of jumping */
 function render() {
   const k = .075;
-  C.p += (T.p - C.p) * k; C.a += (T.a - C.a) * k; C.d += (T.d - C.d) * k;
+  C.p += (T.p - C.p) * k; C.a += (T.a - C.a) * k; C.d += (T.d - C.d) * k; C.c += (T.c - C.c) * k;
+  cUnits.forEach((u, i) => u.style.setProperty('--u', ease(clamp(C.c * 3 - i * .35)).toFixed(4)));
+  countSec.style.setProperty('--e', ease(clamp(C.c * 3 - 1.2)).toFixed(4));
   C.w = C.w.map((v, i) => v + (T.w[i] - v) * k);
   prizeLetters.forEach((s, i) => s.style.setProperty('--k', ease(clamp(C.p * 4 - i * .16)).toFixed(4)));
   prize.style.setProperty('--a', C.a.toFixed(4));
