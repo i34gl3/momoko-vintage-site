@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nyereményjáték – Momoko Vintage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<style>
+/* SIMPLE 1: swipe stories. Five full-screen cards you swipe sideways (CSS scroll-snap), story-style progress bars,
+   parallax between cards, no page scrolling at all. */
+:root{--f:"Bricolage Grotesque","Bricolage",system-ui,sans-serif;--pad:clamp(20px,4.6vw,68px);--ink:#141413;--cream:#F0ECE4;
+  --e70:#E8A33D;--e80:#FF5C9A;--e90:#1E5B4F;--ey2k:#C3BDFF;--coral:#FF6F61}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{font:500 clamp(17px,1.5vw,21px)/1.45 var(--f);color:var(--ink);background:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2.5px solid currentColor;outline-offset:4px}
+.logo{display:block;width:clamp(96px,10vw,130px);aspect-ratio:1200/368;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat}
+
+/* the deck */
+.deck{display:flex;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{--o:0;flex:0 0 100vw;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;padding:clamp(88px,12vh,120px) var(--pad) clamp(84px,12vh,110px);display:flex;flex-direction:column;justify-content:center}
+.s1{background:var(--e70);animation:heroc 8s infinite}
+.s2{background:var(--coral)}.s3{background:var(--e80)}.s4{background:var(--e90);color:var(--cream)}.s5{background:var(--ey2k)}
+@keyframes heroc{0%,20%{background-color:var(--e70);color:var(--ink)}28%,45%{background-color:var(--e80);color:var(--ink)}53%,70%{background-color:var(--e90);color:var(--cream)}78%,95%{background-color:var(--ey2k);color:var(--ink)}100%{background-color:var(--e70);color:var(--ink)}}
+/* parallax: every slide gets --o (-1 left of screen, 0 on screen, 1 right of screen) */
+.px1{transform:translateX(calc(var(--o) * -26vw))}
+.px2{transform:translateX(calc(var(--o) * -12vw))}
+.fade{opacity:calc(1 - var(--o) * var(--o) * 1.2)}
+
+/* chrome: progress bars, floating pills, arrows */
+.bars{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));left:var(--pad);right:var(--pad);display:flex;gap:6px}
+.bars i{flex:1;height:4px;border-radius:4px;background:color-mix(in srgb,var(--bar,var(--ink)) 25%,transparent);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;background:var(--bar,var(--ink));transform-origin:left;transform:scaleX(var(--f,0))}
+.pill{position:fixed;z-index:20;top:calc(max(10px,env(safe-area-inset-top)) + 20px);display:flex;align-items:center;background:var(--cream);color:var(--ink);border-radius:99px;min-height:46px;padding:0 18px;box-shadow:0 4px 18px rgb(0 0 0 / .12)}
+.pill.l{left:var(--pad)}.pill.r{right:var(--pad);padding:0}
+.pill button{font:700 16px var(--f);color:inherit;background:none;border:0;min-height:46px;min-width:56px;padding:0 18px;cursor:pointer;border-radius:99px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:56px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--cream);font:800 clamp(18px,1.6vw,22px)/1 var(--f);text-decoration:none;border:0;cursor:pointer;
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 0 7px rgb(20 20 19 / .16)}.btn:active{transform:scale(.97)}
+.btn svg{transition:transform .35s}.btn:hover svg{transform:translateX(5px)}
+.cta-fix{position:fixed;z-index:20;left:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));background:var(--cream);color:var(--ink);box-shadow:0 8px 28px rgb(0 0 0 / .22);transition:opacity .3s,transform .4s,visibility .3s}
+.cta-fix.off{opacity:0;transform:translateY(24px);visibility:hidden}
+.nav{position:fixed;z-index:20;right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px}
+.nav button{width:56px;height:56px;border-radius:50%;border:0;background:var(--cream);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 28px rgb(0 0 0 / .22);transition:transform .3s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.nav button:hover{transform:scale(1.08)}.nav button:disabled{opacity:.35;pointer-events:none}
+@media(max-width:560px){.cta-fix{right:calc(var(--pad) + 130px);padding:0 18px;font-size:16px}.nav button{width:52px;height:52px}.nav{gap:8px}}
+
+/* 1 hero */
+.s1 h1{font-weight:800;font-stretch:75%;font-size:clamp(34px,7.4vw,108px);line-height:.95;letter-spacing:-.02em}
+.stage{position:relative;height:min(44vh,50vw);margin-top:2vh}
+.era{position:absolute;left:-.04em;bottom:0;width:100%;height:100%;overflow:hidden}
+.era span{position:absolute;left:0;bottom:0;display:block;white-space:nowrap;font-weight:800;font-stretch:100%;font-size:min(52vw,52vh);line-height:.8;letter-spacing:-.04em;padding-bottom:.02em;
+  transform:translateY(160%);opacity:0;animation:era 8s infinite;animation-fill-mode:both}
+.era span:nth-child(1){animation-delay:0s}.era span:nth-child(2){animation-delay:-6s}.era span:nth-child(3){animation-delay:-4s}.era span:nth-child(4){animation-delay:-2s}
+@keyframes era{0%{transform:translateY(160%);opacity:0;font-variation-settings:"wght" 200}3%{opacity:1}7%{transform:none;font-variation-settings:"wght" 800}22%{transform:none;opacity:1;font-variation-settings:"wght" 800}24.5%{opacity:0}29%,100%{transform:translateY(-170%);opacity:0;font-variation-settings:"wght" 200}}
+.ask{font-weight:800;font-stretch:80%;font-size:clamp(28px,4.4vw,60px);letter-spacing:-.03em;line-height:1;margin-bottom:18px}
+.swipe{position:absolute;right:var(--pad);top:50%;display:flex;align-items:center;gap:10px;font-weight:700;opacity:.8;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@media(max-width:700px){.swipe{display:none}}
+
+/* 2 prize + voucher */
+.s2{justify-content:flex-start}
+.s2 .big{font-weight:800;font-stretch:75%;font-size:min(15vw,22vh);line-height:.85;letter-spacing:-.03em;white-space:nowrap}
+.s2 .big small{font-size:.26em;letter-spacing:0;margin-left:.15em}
+.s2 .sub{font-weight:700;font-size:clamp(18px,2vw,28px);margin-top:1.5vh}
+.s2 img{position:absolute;right:4vw;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 74px);width:min(56vw,720px,calc((100svh - 330px) * 1.43));height:auto;transform:rotate(-5deg) translateX(calc(var(--o) * -16vw))}
+@media(max-width:700px){.s2 .big{font-size:min(22vw,16vh)}.s2 img{width:96vw;right:2vw;bottom:17vh}}
+
+/* 3 steps */
+.s3 .it{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,40px);align-items:center;padding:clamp(10px,2.4vh,26px) 0;border-top:1.5px solid rgb(20 20 19 / .25);
+  opacity:0;transform:translateX(60px);transition:opacity .7s cubic-bezier(.2,.7,.1,1),transform .7s cubic-bezier(.2,.7,.1,1)}
+.s3 .it:last-child{border-bottom:1.5px solid rgb(20 20 19 / .25)}
+.s3.on .it{opacity:1;transform:none}.s3.on .it:nth-child(2){transition-delay:.12s}.s3.on .it:nth-child(3){transition-delay:.24s}
+.s3 em{font:800 clamp(56px,11vw,150px)/.8 var(--f);font-style:normal;font-stretch:75%;letter-spacing:-.03em}
+.s3 p{font-weight:800;font-stretch:82%;font-size:clamp(26px,4.6vw,66px);line-height:1;letter-spacing:-.03em}
+.s3 small{display:block;margin-top:8px;font-size:clamp(16px,1.5vw,20px);font-weight:600;letter-spacing:0;font-stretch:100%}
+
+/* 4 dates + countdown */
+.s4 .mon{font-weight:800;font-stretch:82%;font-size:clamp(24px,3.4vw,46px);line-height:1}
+.s4 .day{font-weight:800;font-stretch:75%;font-size:min(34vw,36vh);line-height:.85;letter-spacing:-.04em;margin:.02em 0 .04em -.03em}
+.s4 .time{font-weight:700;font-size:clamp(18px,2vw,28px)}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,28px);margin-top:3vh;max-width:760px}
+.clock div{border-top:2px solid currentColor;padding-top:8px}
+.clock b{display:block;font:800 clamp(40px,7vw,88px)/.95 var(--f);font-stretch:75%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--e70)}
+.clock span{font-weight:700;font-size:15px}
+.s4 .ics{display:inline-block;margin-top:10px;font-weight:700;min-height:44px;line-height:44px;text-underline-offset:4px}
+
+/* 5 go + rules */
+.s5{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain}
+.s5 .go{font-weight:800;font-stretch:75%;font-size:clamp(40px,8vw,110px);letter-spacing:-.03em;line-height:.9;margin-bottom:3vh}
+.rules{margin-top:5vh;max-width:1100px}
+.rules h2{font-weight:800;font-stretch:80%;font-size:clamp(24px,2.6vw,36px);margin-bottom:10px}
+.rl{display:grid;grid-template-columns:minmax(120px,12rem) 1fr;gap:4px 22px;padding:12px 0;border-top:1.5px solid rgb(20 20 19 / .22)}
+.rl h3{font-weight:800;font-stretch:85%;font-size:clamp(17px,1.5vw,21px)}
+.rl p{font-size:clamp(15px,1.15vw,17px);line-height:1.5}
+.rl a{font-weight:700}
+.foot{margin-top:18px;font-weight:700;font-size:14px;padding-bottom:30px}
+@media(max-width:700px){.rl{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.era span:first-child{transform:none;opacity:1}.s3 .it{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="pill l"><a href="https://momokovintage.com/" aria-label="Momoko Vintage" style="display:block"><span class="logo"></span></a></div>
+<div class="pill r"><button id="lang" type="button">en</button></div>
+
+<main class="deck" id="deck">
+
+<section class="slide s1" aria-label="nyereményjáték">
+  <h1 class="px2" data-hu="nyereményjáték" data-en="giveaway">nyereményjáték</h1>
+  <div class="stage px1" aria-hidden="true"><div class="era"><span>70s</span><span>80s</span><span>90s</span><span>y2k</span></div></div>
+  <p class="ask px2" data-hu="te melyik vagy?" data-en="which one are you?">te melyik vagy?</p>
+  <p class="swipe" aria-hidden="true"><span data-hu="húzd" data-en="swipe">húzd</span><svg width="26" height="16" viewBox="0 0 26 16"><path d="M0 8h24M17 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></p>
+</section>
+
+<section class="slide s2" aria-label="a nyeremény">
+  <div class="px2">
+    <div class="big">3×10 000<small>Ft</small></div>
+    <p class="sub" data-hu="ajándékutalvány, 3 nyertes" data-en="gift vouchers, 3 winners">ajándékutalvány, 3 nyertes</p>
+  </div>
+  <img id="vimg" src="img/voucher-hu.webp" data-src-hu="img/voucher-hu.webp" data-src-en="img/voucher-en.webp" width="1440" height="1005" alt="Momoko Vintage gift voucher">
+</section>
+
+<section class="slide s3" aria-label="így játszhatsz">
+  <div class="px2">
+    <div class="it"><em>1</em><p data-hu="kövesd a @momoko_vintage oldalt" data-en="follow @momoko_vintage">kövesd a @momoko_vintage oldalt</p></div>
+    <div class="it"><em>2</em><p data-hu="lájkold a játék posztját" data-en="like the giveaway post">lájkold a játék posztját</p></div>
+    <div class="it"><em>3</em><p><span data-hu="kommenteld az érád, és jelölj meg egy barátot" data-en="comment your era and tag a friend">kommenteld az érád, és jelölj meg egy barátot</span><small data-hu="minden új barát új kommentben újabb esély" data-en="every new friend in a new comment is another chance">minden új barát új kommentben újabb esély</small></p></div>
+  </div>
+</section>
+
+<section class="slide s4" aria-label="sorsolás">
+  <div class="px2">
+    <p class="mon" data-hu="december" data-en="december">december</p>
+    <p class="day">18</p>
+    <p class="time" data-hu="18:00, sorsolás instagram storyban" data-en="18:00, draw on instagram stories">18:00, sorsolás instagram storyban</p>
+    <div class="clock" role="timer">
+      <div><b id="cd">00</b><span data-hu="nap" data-en="days">nap</span></div><div><b id="ch">00</b><span data-hu="óra" data-en="hours">óra</span></div>
+      <div><b id="cm">00</b><span data-hu="perc" data-en="min">perc</span></div><div><b id="cs">00</b><span data-hu="mp" data-en="sec">mp</span></div>
+    </div>
+    <a class="ics" id="ics" download="momoko-sorsolas.ics" href="#" data-hu="naptárba" data-en="add to calendar">naptárba</a>
+  </div>
+</section>
+
+<section class="slide s5" aria-label="szabályok">
+  <a class="btn go-btn" href="https://www.instagram.com/momoko_vintage/" rel="noopener" style="align-self:flex-start;margin-bottom:3vh"><span data-hu="játssz az instagramon" data-en="enter on instagram">játssz az instagramon</span><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="rules">
+    <h2 data-hu="játékszabályzat" data-en="giveaway rules">játékszabályzat</h2>
+  <div class="rl"><span class="n">01</span><h3 data-hu="Szervező" data-en="Organiser">Szervező</h3><p><span data-hu="Momoko Vintage, 1088 Budapest, Krúdy utca 9." data-en="Momoko Vintage, Krúdy utca 9, 1088 Budapest.">Momoko Vintage, 1088 Budapest, Krúdy utca 9.</span> <a href="mailto:info@momokovintage.com">info@momokovintage.com</a></p></div>
+  <div class="rl"><span class="n">02</span><h3 data-hu="Ki játszhat" data-en="Who can play">Ki játszhat</h3><p data-hu="18 éven felüli személy." data-en="Anyone aged 18 or over.">18 éven felüli személy.</p></div>
+  <div class="rl"><span class="n">03</span><h3 data-hu="Részvétel" data-en="How to enter">Részvétel</h3><p data-hu="Kövesd a @momoko_vintage oldalt, lájkold a játék posztját, és kommentben írd meg az érádat (70s / 80s / 90s / y2k) és jelölj meg egy barátot. Minden új barát új kommentben újabb esély." data-en="Follow @momoko_vintage, like the giveaway post, and comment your era (70s / 80s / 90s / y2k) and tag a friend. Every new friend in a new comment is another chance.">Kövesd a @momoko_vintage oldalt, lájkold a játék posztját, és kommentben írd meg az érádat (70s / 80s / 90s / y2k) és jelölj meg egy barátot. Minden új barát új kommentben újabb esély.</p></div>
+  <div class="rl"><span class="n">04</span><h3 data-hu="Nyeremény" data-en="Prize">Nyeremény</h3><p data-hu="3 db 10 000 Ft értékű ajándékutalvány, a Krúdy u. 9. alatti boltban váltható be 2027. január 31-ig, egy vásárlás során. Készpénzre nem váltható, maradékösszeg nem jár vissza." data-en="3 gift vouchers worth 10,000 HUF each, redeemable at the shop (Krúdy u. 9) by January 31, 2027, in a single purchase. Not exchangeable for cash, no change is given.">3 db 10 000 Ft értékű ajándékutalvány, a Krúdy u. 9. alatti boltban váltható be 2027. január 31-ig, egy vásárlás során. Készpénzre nem váltható, maradékösszeg nem jár vissza.</p></div>
+  <div class="rl"><span class="n">05</span><h3 data-hu="Sorsolás" data-en="Draw">Sorsolás</h3><p data-hu="2026. december 18-án 18:00-kor, véletlenszerű online sorsolóval a jogosult kommentek közül. Az eredményt instagram storyban tesszük közzé. 3 nyertest és 2 pótnyertest sorsolunk; a nyertes 72 órán belül jelentkezzen, különben a pótnyertes lép a helyére." data-en="On December 18, 2026 at 18:00, with a random online picker from all valid comments. The result is shared on Instagram stories. 3 winners and 2 reserves are drawn; a winner must reply within 72 hours, otherwise a reserve takes their place.">2026. december 18-án 18:00-kor, véletlenszerű online sorsolóval a jogosult kommentek közül. Az eredményt instagram storyban tesszük közzé. 3 nyertest és 2 pótnyertest sorsolunk; a nyertes 72 órán belül jelentkezzen, különben a pótnyertes lép a helyére.</p></div>
+    <p class="foot">momoko vintage, 1088 budapest, krúdy utca 9.</p>
+  </div>
+</section>
+</main>
+
+<a class="btn cta-fix" id="ctaFix" href="https://www.instagram.com/momoko_vintage/" rel="noopener"><span data-hu="játssz" data-en="enter">játssz</span><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+<div class="nav"><button id="prev" type="button" aria-label="előző"><svg width="22" height="14" viewBox="0 0 22 14"><path d="M22 7H2M8 1L2 7l6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><button id="next" type="button" aria-label="következő"><svg width="22" height="14" viewBox="0 0 22 14"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
+
+<script type="module">
+import { lang, countdown, pad } from './common.js';
+lang();
+const vimg = document.getElementById('vimg');
+document.addEventListener('lang', e => { vimg.src = vimg.dataset['src' + (e.detail === 'en' ? 'En' : 'Hu')]; });
+countdown(({ d, h, m, s }) => { cd.textContent = pad(d); ch.textContent = pad(h); cm.textContent = pad(m); cs.textContent = pad(s); });
+const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Momoko Vintage//EN\r\nBEGIN:VEVENT\r\nUID:giveaway-2026@momokovintage.com\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261218T170000Z\r\nDTEND:20261218T173000Z\r\nSUMMARY:Momoko Vintage nyeremenyjatek sorsolas / giveaway draw\r\nEND:VEVENT\r\nEND:VCALENDAR';
+document.getElementById('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+
+/* deck: parallax offsets, story progress bars, navigation */
+const deck = document.getElementById('deck'), slides = [...deck.children], bars = [...document.querySelectorAll('.bars i')];
+const prev = document.getElementById('prev'), next = document.getElementById('next'), ctaFix = document.getElementById('ctaFix');
+let cur = 0;
+function update() {
+  const w = deck.clientWidth, x = deck.scrollLeft, p = x / w;
+  slides.forEach((s, i) => { s.style.setProperty('--o', (i - p).toFixed(3)); });
+  bars.forEach((b, i) => b.style.setProperty('--f', Math.max(0, Math.min(1, p - i + 1)).toFixed(3)));
+  const idx = Math.round(p);
+  if (idx !== cur) { cur = idx; slides.forEach((s, i) => s.classList.toggle('on', i === cur)); }
+  document.body.style.setProperty('--bar', cur === 3 ? 'var(--cream)' : 'var(--ink)');
+  prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+  ctaFix.classList.toggle('off', cur === 0 || cur === slides.length - 1);
+}
+const go = d => { const i = Math.max(0, Math.min(slides.length - 1, cur + d)); deck.scrollTo({ left: i * deck.clientWidth, behavior: 'smooth' }); };
+deck.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+prev.onclick = () => go(-1); next.onclick = () => go(1);
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+/* mouse wheel / trackpad: one card per gesture (vertical wheel moves sideways); the rules card keeps its own vertical scroll */
+let lock = 0;
+deck.addEventListener('wheel', e => {
+  const inner = e.target.closest('.s5');
+  if (inner && Math.abs(e.deltaY) > Math.abs(e.deltaX) && inner.scrollHeight > inner.clientHeight + 4) { const atTop = inner.scrollTop <= 0 && e.deltaY < 0, atEnd = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 2 && e.deltaY > 0; if (!atTop && !atEnd) return; }
+  const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* native sideways swipe */
+  e.preventDefault(); if (Date.now() < lock || Math.abs(d) < 8) return; lock = Date.now() + 650; go(d > 0 ? 1 : -1);
+}, { passive: false });
+addEventListener('resize', update);
+update(); slides[0].classList.add('on');
+</script>
+</body>
+</html>

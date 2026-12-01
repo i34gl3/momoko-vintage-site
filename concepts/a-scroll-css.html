@@ -240,13 +240,6 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
   <p class="until" id="until" data-hu="budapesti idő" data-en="budapest time">budapesti idő</p>
 </section>
 
-<section class="end" id="rules">
-  <span class="logo" aria-hidden="true"></span>
-  <div class="stack">
-    <a class="go" href="https://www.instagram.com/momoko_vintage/" rel="noopener" data-hu="játssz az instagramon →" data-en="enter on instagram →">játssz az instagramon →</a>
-    <p class="note" data-hu="18 éven felüliek játszhatnak." data-en="open to people aged 18 and over.">18 éven felüliek játszhatnak.</p>
-  </div>
-</section>
 <section class="rules" id="rules" aria-labelledby="rt">
   <h2 id="rt" data-hu="játékszabályzat" data-en="giveaway rules">játékszabályzat</h2>
   <div class="rl"><span class="n">01</span><h3 data-hu="Szervező" data-en="Organiser">Szervező</h3><p><span data-hu="Momoko Vintage, 1088 Budapest, Krúdy utca 9." data-en="Momoko Vintage, Krúdy utca 9, 1088 Budapest.">Momoko Vintage, 1088 Budapest, Krúdy utca 9.</span> <a href="mailto:info@momokovintage.com">info@momokovintage.com</a></p></div>
@@ -274,7 +267,7 @@ pauseBtn.addEventListener('click', () => { const on = pauseBtn.getAttribute('ari
 /* the floating button hides while the hero, the era panels or the final CTA are on screen */
 const fab = document.querySelector('.fab'), hide = new Set();
 const fio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target)); fab.classList.toggle('off', hide.size > 0); }, { threshold: .25 });
-['.hero', '.end', '.rules'].forEach(q => fio.observe(document.querySelector(q)));
+['.hero', '.rules'].forEach(q => fio.observe(document.querySelector(q)));
 /* add the draw to the calendar */
 const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Momoko Vintage//EN\r\nBEGIN:VEVENT\r\nUID:giveaway-2026@momokovintage.com\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261218T170000Z\r\nDTEND:20261218T173000Z\r\nSUMMARY:Momoko Vintage nyeremenyjatek sorsolas / giveaway draw\r\nURL:https://momokovintage.com/nyeremenyjatek/\r\nEND:VEVENT\r\nEND:VCALENDAR';
 document.getElementById('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
