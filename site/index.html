@@ -164,6 +164,74 @@ a { color: inherit; }
 .stripes span:nth-child(3) { background: var(--mint); }
 .stripes span:nth-child(4) { background: var(--lilac); }
 
+/* ---------- Giveaway button: a running light in the four decade colours around a dark plate ---------- */
+.give-row { display: flex; justify-content: center; margin-top: clamp(1.75rem, 5vh, 2.75rem); }
+.give {
+  position: relative; display: block; width: min(100%, 27rem); padding: 4px; overflow: hidden; isolation: isolate;
+  color: var(--cream); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(90deg, var(--mustard), var(--pink), var(--mint), var(--lilac));
+  box-shadow: 0 18px 40px -18px rgba(255, 92, 154, 0.55), 0 0 0 1px rgba(240, 236, 228, 0.06);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.give::before {
+  content: ""; position: absolute; z-index: -2; left: 50%; top: 50%; width: 170%; aspect-ratio: 1;
+  background: conic-gradient(from 0deg, var(--mustard), var(--pink), var(--mint), var(--lilac), var(--mustard));
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+.give-in {
+  position: relative; display: flex; align-items: center; gap: 1rem; overflow: hidden;
+  padding: 1.05rem 1.25rem; background: var(--burg-2); color: var(--cream);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+/* a slow shine that sweeps across the plate */
+.give-in::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; pointer-events: none;
+  background: linear-gradient(100deg, rgba(240, 236, 228, 0), rgba(240, 236, 228, 0.16), rgba(240, 236, 228, 0));
+  transform: translateX(-130%) skewX(-18deg);
+}
+.give-ico { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; transform-origin: 50% 90%; }
+.give-ico .lid { transform-origin: 50% 100%; }
+.give-txt { flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 0.15rem; }
+.give-main {
+  font-family: var(--disp); font-weight: 800; font-stretch: 78%;
+  font-size: clamp(1.7rem, 7.4vw, 2.25rem); line-height: 0.95; letter-spacing: -0.03em;
+}
+.give-sub { font-size: 0.8125rem; line-height: 1.3; color: rgba(240, 236, 228, 0.72); transition: color 0.35s var(--ease); }
+.give-arrow { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform 0.35s var(--ease); }
+.give-tag {
+  position: absolute; z-index: 2; top: -1px; right: 14px; padding: 0.18rem 0.5rem 0.22rem;
+  background: var(--mustard); color: var(--ink); font-size: 0.6875rem; line-height: 1.2; letter-spacing: 0.06em;
+}
+.give-star { position: absolute; z-index: 3; width: 14px; height: 14px; fill: var(--cream); pointer-events: none; opacity: 0; }
+.give-star.s1 { left: 9px; top: 7px; }
+.give-star.s2 { right: 52px; bottom: 6px; width: 10px; height: 10px; fill: var(--mustard); }
+@media (hover: hover) {
+  .give:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -18px rgba(255, 92, 154, 0.7), 0 0 0 1px rgba(240, 236, 228, 0.1); }
+  .give:hover .give-in { background: var(--cream); color: var(--burg); }
+  .give:hover .give-sub { color: var(--soft); }
+  .give:hover .give-arrow { transform: translateX(5px); }
+  .give:hover .give-ico { animation: give-wiggle 0.7s var(--ease); }
+}
+.give:active .give-in { background: var(--cream); color: var(--burg); }
+.give:active .give-sub { color: var(--soft); }
+.give:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .give-row { animation: give-in 0.8s 0.35s cubic-bezier(.16, 1, .3, 1) both; }
+  .give::before { animation: give-spin 5s linear infinite; }
+  .give-in::after { animation: give-shine 4.2s 1.2s ease-in-out infinite; }
+  .give-ico .lid { animation: give-lid 3.6s 1.5s ease-in-out infinite; }
+  .give-star { animation: give-twinkle 2.8s ease-in-out infinite; }
+  .give-star.s2 { animation-delay: 1.3s; }
+  @keyframes give-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes give-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  @keyframes give-shine { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(380%) skewX(-18deg); } }
+  @keyframes give-lid { 0%, 78%, 100% { transform: none; } 84% { transform: translateY(-3px) rotate(-7deg); } 90% { transform: translateY(-1px) rotate(4deg); } 95% { transform: none; } }
+  @keyframes give-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
+  @keyframes give-wiggle { 0%, 100% { transform: none; } 25% { transform: rotate(-9deg) scale(1.08); } 60% { transform: rotate(7deg) scale(1.08); } }
+}
+@media (prefers-reduced-motion: reduce) { .give-star { opacity: 0.9; } }
+@media (max-width: 370px) { .give-in { gap: 0.75rem; padding-inline: 0.9rem; } .give-ico { width: 28px; height: 28px; } }
+
 /* ---------- Photos: the carousel on burgundy, 4:5 frames with a soft shadow ---------- */
 .gallery { background: var(--burg); color: var(--cream); padding-top: clamp(1.5rem, 4vh, 2.5rem); padding-bottom: 0.5rem; }
 .track {
@@ -461,6 +529,21 @@ html.intro .brand-logo { opacity: 0; }
   <section class="brand" id="brand">
     <div class="wrap">
       <h1 class="brand-title"><span class="sr-only">Momoko Vintage</span><span class="logo brand-logo" aria-hidden="true"></span></h1>
+      <div class="give-row">
+        <a class="give" href="/nyeremenyjatek/" aria-label="Nyereményjáték: 3 × 10 000 Ft ajándékutalvány" data-en-label="Giveaway: 3 × 10,000 Ft gift vouchers">
+          <span class="give-tag" aria-hidden="true" data-en="new">új</span>
+          <svg class="give-star s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+          <svg class="give-star s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+          <span class="give-in">
+            <svg class="give-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h22v14H5z"/><g class="lid"><path d="M3 9h26v5H3z"/></g><path d="M16 9v19"/><path d="M16 9c-1.5-5-8-6-8-2.2C8 8.7 12 9 16 9zM16 9c1.5-5 8-6 8-2.2C24 8.7 20 9 16 9z"/></svg>
+            <span class="give-txt">
+              <span class="give-main" data-en="giveaway">nyereményjáték</span>
+              <span class="give-sub" data-en="3 × 10,000 ft gift vouchers">3 × 10 000 ft ajándékutalvány</span>
+            </span>
+            <svg class="give-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+      </div>
       <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
   </section>
