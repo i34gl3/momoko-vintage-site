@@ -142,6 +142,17 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
 .fab.off{opacity:0;transform:translateY(30px);visibility:hidden}
 @media(max-width:560px){.fab{left:var(--pad);right:var(--pad)}}
 
+/* ============ 9 rules: plain and readable, at the very bottom ============ */
+.rules{padding:12vh var(--pad) 40px;background:var(--cream);color:var(--ink)}
+.rules h2{font-weight:800;font-stretch:75%;font-size:clamp(46px,9vw,128px);letter-spacing:-.025em;line-height:.9;margin-bottom:6vh}
+.rl{display:grid;grid-template-columns:clamp(44px,6vw,90px) minmax(150px,15rem) minmax(0,1fr);gap:8px clamp(12px,2vw,32px);padding:22px 0;border-top:1.5px solid color-mix(in srgb,currentColor 22%,transparent)}
+.rl .n{font-weight:700;opacity:.55;padding-top:.35em}
+.rl h3{font-weight:800;font-stretch:85%;font-size:clamp(22px,2vw,30px);letter-spacing:-.015em;line-height:1.15}
+.rl p{font-size:clamp(17px,1.35vw,20px);line-height:1.55;max-width:64ch}
+.rl a{font-weight:700;text-underline-offset:3px}
+.rules .foot{margin-top:8vh;padding-top:22px;border-top:1.5px solid color-mix(in srgb,currentColor 22%,transparent);font-weight:700;font-size:15px}
+@media(max-width:760px){.rl{grid-template-columns:44px 1fr}.rl p{grid-column:1 / -1}}
+
 /* ============ 8 end ============ */
 .end{min-height:90svh;display:grid;align-content:space-between;gap:6vh;padding:10vh var(--pad) 30px;background:var(--bg);color:var(--fg)}
 .end .logo{width:clamp(150px,20vw,300px)}
@@ -233,9 +244,18 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
   <span class="logo" aria-hidden="true"></span>
   <div class="stack">
     <a class="go" href="https://www.instagram.com/momoko_vintage/" rel="noopener" data-hu="játssz az instagramon →" data-en="enter on instagram →">játssz az instagramon →</a>
-    <p class="note" data-hu="18 éven felüli, magyarországi lakcímmel rendelkező, nyilvános instagram-fiókkal játszhat." data-en="open to people aged 18+ with an address in Hungary and a public instagram account.">18 éven felüli, magyarországi lakcímmel rendelkező, nyilvános instagram-fiókkal játszhat.</p>
+    <p class="note" data-hu="18 éven felüliek játszhatnak." data-en="open to people aged 18 and over.">18 éven felüliek játszhatnak.</p>
   </div>
-  <nav><a href="/nyeremenyjatek/" data-hu="játékszabályzat" data-en="giveaway rules">játékszabályzat</a><span>momoko vintage, 1088 budapest, krúdy utca 9.</span></nav>
+</section>
+<section class="rules" id="rules" aria-labelledby="rt">
+  <h2 id="rt" data-hu="játékszabályzat" data-en="giveaway rules">játékszabályzat</h2>
+  <div class="rl"><span class="n">01</span><h3 data-hu="Szervező" data-en="Organiser">Szervező</h3><p><span data-hu="Momoko Vintage, 1088 Budapest, Krúdy utca 9." data-en="Momoko Vintage, Krúdy utca 9, 1088 Budapest.">Momoko Vintage, 1088 Budapest, Krúdy utca 9.</span> <a href="mailto:info@momokovintage.com">info@momokovintage.com</a></p></div>
+  <div class="rl"><span class="n">02</span><h3 data-hu="Ki játszhat" data-en="Who can play">Ki játszhat</h3><p data-hu="18 éven felüli személy." data-en="Anyone aged 18 or over.">18 éven felüli személy.</p></div>
+  <div class="rl"><span class="n">03</span><h3 data-hu="Részvétel" data-en="How to enter">Részvétel</h3><p data-hu="Kövesd a @momoko_vintage oldalt, lájkold a játék posztját, és kommentben írd meg az érádat (70s / 80s / 90s / y2k) és jelölj meg egy barátot. Minden új barát új kommentben újabb esély." data-en="Follow @momoko_vintage, like the giveaway post, and comment your era (70s / 80s / 90s / y2k) and tag a friend. Every new friend in a new comment is another chance.">Kövesd a @momoko_vintage oldalt, lájkold a játék posztját, és kommentben írd meg az érádat (70s / 80s / 90s / y2k) és jelölj meg egy barátot. Minden új barát új kommentben újabb esély.</p></div>
+  <div class="rl"><span class="n">04</span><h3 data-hu="Nyeremény" data-en="Prize">Nyeremény</h3><p data-hu="3 db 10 000 Ft értékű ajándékutalvány, a Krúdy u. 9. alatti boltban váltható be 2027. január 31-ig, egy vásárlás során. Készpénzre nem váltható, maradékösszeg nem jár vissza." data-en="3 gift vouchers worth 10,000 HUF each, redeemable at the shop (Krúdy u. 9) by January 31, 2027, in a single purchase. Not exchangeable for cash, no change is given.">3 db 10 000 Ft értékű ajándékutalvány, a Krúdy u. 9. alatti boltban váltható be 2027. január 31-ig, egy vásárlás során. Készpénzre nem váltható, maradékösszeg nem jár vissza.</p></div>
+  <div class="rl"><span class="n">05</span><h3 data-hu="Sorsolás" data-en="Draw">Sorsolás</h3><p data-hu="2026. december 18-án 18:00-kor, véletlenszerű online sorsolóval a jogosult kommentek közül. Az eredményt instagram storyban tesszük közzé. 3 nyertest és 2 pótnyertest sorsolunk; a nyertes 72 órán belül jelentkezzen, különben a pótnyertes lép a helyére." data-en="On December 18, 2026 at 18:00, with a random online picker from all valid comments. The result is shared on Instagram stories. 3 winners and 2 reserves are drawn; a winner must reply within 72 hours, otherwise a reserve takes their place.">2026. december 18-án 18:00-kor, véletlenszerű online sorsolóval a jogosult kommentek közül. Az eredményt instagram storyban tesszük közzé. 3 nyertest és 2 pótnyertest sorsolunk; a nyertes 72 órán belül jelentkezzen, különben a pótnyertes lép a helyére.</p></div>
+  <div class="rl"><span class="n">06</span><h3 data-hu="Adatkezelés" data-en="Data protection">Adatkezelés</h3><p><span data-hu="Az instagram-felhasználónevet (a nyerteseknél a nevet is) csak a játék lebonyolítására és a nyeremény átadására használjuk, és a nyeremény átadásáig, illetve a jogszabály szerinti ideig őrizzük. A nyertes nevét csak a hozzájárulásával tesszük közzé. Törlés vagy helyesbítés kérése:" data-en="We use the Instagram username (and, for winners, the name) only to run the giveaway and hand over the prizes, and keep it until then or as long as the law requires. A winner's name is published only with their consent. To ask for deletion or correction:">Az instagram-felhasználónevet (a nyerteseknél a nevet is) csak a játék lebonyolítására és a nyeremény átadására használjuk, és a nyeremény átadásáig, illetve a jogszabály szerinti ideig őrizzük. A nyertes nevét csak a hozzájárulásával tesszük közzé. Törlés vagy helyesbítés kérése:</span> <a href="mailto:info@momokovintage.com">info@momokovintage.com</a></p></div>
+  <p class="foot">momoko vintage, 1088 budapest, krúdy utca 9.</p>
 </section>
 </main>
 <a class="btn fab off" href="https://www.instagram.com/momoko_vintage/" rel="noopener"><span data-hu="játssz az instagramon" data-en="enter on instagram">játssz az instagramon</span><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
@@ -255,7 +275,7 @@ pauseBtn.addEventListener('click', () => { const on = pauseBtn.getAttribute('ari
 /* the floating button hides while the hero, the era panels or the final CTA are on screen */
 const fab = document.querySelector('.fab'), hide = new Set();
 const fio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target)); fab.classList.toggle('off', hide.size > 0); }, { threshold: .25 });
-['.hero', '.end'].forEach(q => fio.observe(document.querySelector(q)));
+['.hero', '.end', '.rules'].forEach(q => fio.observe(document.querySelector(q)));
 /* add the draw to the calendar */
 const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Momoko Vintage//EN\r\nBEGIN:VEVENT\r\nUID:giveaway-2026@momokovintage.com\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261218T170000Z\r\nDTEND:20261218T173000Z\r\nSUMMARY:Momoko Vintage nyeremenyjatek sorsolas / giveaway draw\r\nURL:https://momokovintage.com/nyeremenyjatek/\r\nEND:VEVENT\r\nEND:VCALENDAR';
 document.getElementById('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
