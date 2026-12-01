@@ -44,9 +44,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* kinetic letters */
 .kin .w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:.16em .06em .14em;margin:-.16em -.06em -.14em}
 .kin i{display:inline-block;font-style:normal;transform:translate3d(0,118%,0) rotate(7deg);transform-origin:0 100%;
-  transition:transform 1.05s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*20ms)}
+  transition:transform .6s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*11ms)}
 .kin.in i{transform:none}
-.js .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 
 /* header */
@@ -76,28 +76,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .toast.show{opacity:1;transform:translate3d(-50%,0,0)}
 
 /* hero */
-.hero{min-height:100vh;min-height:100svh;padding-top:calc(76px + env(safe-area-inset-top,0px));padding-bottom:clamp(28px,5svh,56px);
-  display:flex;flex-direction:column;justify-content:space-between;gap:clamp(18px,3svh,36px);position:relative}
-.eyebrow{font-weight:700;font-size:clamp(.95rem,1.6vw,1.25rem);letter-spacing:-.01em}
-.rows{--fs:min(34vw,17.5svh);position:relative;overflow:clip;display:grid;gap:.01em;padding:.04em 0}
-.row{display:flex;white-space:nowrap;font-size:var(--fs);line-height:.88;will-change:transform;
-  font-weight:800;font-stretch:75%;letter-spacing:-.035em}
-.row.thin{font-weight:200;font-stretch:100%;letter-spacing:-.045em}
-.grp{display:flex;align-items:center;flex:none}
-.wd{padding-right:.06em}
-.mk{width:.46em;height:.46em;margin:0 .2em;flex:none;fill:currentColor;animation:spin 14s linear infinite}
-.row:nth-child(even) .mk{animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.badge{position:absolute;right:var(--gr);bottom:6%;width:clamp(96px,21vw,184px);aspect-ratio:1;border-radius:50%;background:var(--bg);
-  display:grid;place-items:center;border:2px solid var(--fg);z-index:3}
-.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
-.badge text{font-weight:800;font-size:15.5px;letter-spacing:.06em;fill:var(--fg);font-family:var(--f);text-transform:uppercase}
-.badge b{font-weight:800;font-stretch:75%;font-size:clamp(1.7rem,5vw,3.4rem);letter-spacing:-.03em}
-.hero-bot{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,4vw,64px);align-items:end}
-.hero-bot h1{font-size:min(19vw,12.5svh)}
-.hero-meta{display:grid;gap:14px;justify-items:start}
-.hero-meta p{font-weight:600;font-size:clamp(1rem,1.7vw,1.35rem);max-width:30ch}
+.hero{min-height:100vh;min-height:100svh;padding-top:calc(78px + env(safe-area-inset-top,0px));padding-bottom:clamp(24px,4svh,48px);
+  display:grid;grid-template-rows:auto 1fr auto;gap:clamp(8px,2svh,24px);position:relative;overflow:clip}
+.hero h1{font-size:clamp(2.4rem,7.4vw,7rem);line-height:.95}
+.lead{margin-top:1.2svh;font-weight:600;font-size:clamp(1.05rem,2vw,1.7rem);max-width:32ch;line-height:1.2;letter-spacing:-.01em}
+/* the era is the star: one giant decade at a time, the whole screen takes its colour */
+.stage{position:relative;align-self:center;width:100%;height:min(46svh,50vw);min-height:0}
+.era{position:absolute;left:-.04em;bottom:0;width:100%;height:100%;overflow:hidden}
+.era span{position:absolute;left:0;bottom:0;display:block;white-space:nowrap;font-weight:800;font-stretch:100%;
+  font-size:min(48vw,56svh);line-height:.8;letter-spacing:-.04em;padding-bottom:.02em;transform:translate3d(0,160%,0);opacity:0;will-change:transform}
+.hfoot{display:flex;justify-content:space-between;align-items:end;gap:20px 32px;flex-wrap:wrap}
+.ask{font-size:clamp(1.9rem,4.4vw,4rem);font-stretch:80%}
+.era-chips{display:flex;gap:18px;margin-top:12px}
+.era-chips i{font-style:normal;font-weight:800;font-size:clamp(1rem,1.5vw,1.25rem);padding:2px 0 4px;border-bottom:3px solid transparent;opacity:.4;transition:opacity .15s,border-color .15s}
+.era-chips i.on{opacity:1;border-color:var(--fg)}
+.hero-meta{display:grid;gap:12px;justify-items:start}
 .hero-meta small{font-weight:700;font-size:.95rem}
+.sub{font-weight:700;font-size:clamp(1.1rem,2.6vw,2.2rem);letter-spacing:-.015em}
 
 /* sticky scenes */
 .scene{position:relative;height:calc(var(--len)*100vh);height:calc(var(--len)*100svh)}
@@ -161,14 +156,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .foot address{font-style:normal;font-weight:700;font-size:clamp(1rem,1.8vw,1.35rem);display:grid;gap:4px}
 
 @media (max-width:760px){
-  .hero-bot{grid-template-columns:1fr}
   .dates{grid-template-columns:1fr}
   .p-head{align-items:start}
 }
 @media (prefers-reduced-motion:reduce){
   .kin i{transition:none;transform:none}
   .js .rv{transition:none;opacity:1;transform:none}
-  .mk,.badge svg{animation:none}
   .fcta,.btn,.btn svg,.chip{transition:none}
 }
 </style>
@@ -203,23 +196,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <main id="top">
 <!-- 1 · HERO -->
-<section class="hero" data-c="#F6BE3B">
-  <div class="g"><p class="eyebrow" data-i="eyebrow"></p></div>
-  <div class="rows" aria-hidden="true">
-    <div class="row"><div class="grp"><span class="wd">70s</span><svg class="mk"><use href="#i70"/></svg><span class="wd">70s</span><svg class="mk"><use href="#i70"/></svg></div></div>
-    <div class="row thin"><div class="grp"><span class="wd">80s</span><svg class="mk"><use href="#i80"/></svg><span class="wd">80s</span><svg class="mk"><use href="#i80"/></svg></div></div>
-    <div class="row"><div class="grp"><span class="wd">90s</span><svg class="mk"><use href="#i90"/></svg><span class="wd">90s</span><svg class="mk"><use href="#i90"/></svg></div></div>
-    <div class="row thin"><div class="grp"><span class="wd">Y2K</span><svg class="mk"><use href="#iy"/></svg><span class="wd">Y2K</span><svg class="mk"><use href="#iy"/></svg></div></div>
-    <div class="badge">
-      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
-        <text><textPath href="#circ" data-i="badge"></textPath></text></svg>
-      <b>18+</b>
-    </div>
+<section class="hero" data-c="#E8A33D">
+  <div class="g">
+    <h1 class="d kin" data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
   </div>
-  <div class="g hero-bot">
-    <h1 class="d kin" data-i="q"></h1>
+  <div class="stage" aria-hidden="true"><div class="era"><span>70s</span><span>80s</span><span>90s</span><span>Y2K</span></div></div>
+  <div class="g hfoot">
+    <div>
+      <p class="ask d" data-i="q"></p>
+      <div class="era-chips" aria-hidden="true"><i>70s</i><i>80s</i><i>90s</i><i>Y2K</i></div>
+    </div>
     <div class="hero-meta">
-      <p data-i="sub"></p>
       <a class="btn" href="https://www.instagram.com/momoko_vintage/" target="_blank" rel="noopener"><span data-i="cta"></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
       <small data-i="age"></small>
     </div>
@@ -227,13 +215,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <!-- 2 · BIRTHDAY (pinned count-up) -->
-<section class="scene" id="bday" style="--len:3.3" data-cs="#FF7BB4,#B7A6FF,#3FD0C4" data-hold="0:.24,.40:.55,.74:1" aria-label="8 · 1 · 3×10.000 Ft">
+<section class="scene" id="bday" style="--len:2.4" data-cs="#FF7BB4,#B7A6FF,#3FD0C4" data-hold="0:.24,.40:.55,.74:1" aria-label="8 · 1 · 3×10.000 Ft">
   <div class="stick">
     <div class="slide a">
       <div class="s-row"><span class="num d" id="n8">0</span><p class="cap kin manual" data-i="b1"></p></div>
+      <p class="sub" data-i="b1s"></p>
     </div>
     <div class="slide b">
       <div class="s-row"><span class="num d" id="n1">0</span><p class="cap kin manual" data-i="b2"></p></div>
+      <p class="sub" data-i="b2s"></p>
     </div>
     <div class="slide c">
       <p class="big3 d kin manual" data-i="big3"></p>
@@ -243,7 +233,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <!-- 3 · PRIZE RAIL -->
-<section class="scene" id="prize" style="--len:4" data-c="#FF8F4A">
+<section class="scene" id="prize" style="--len:2.8" data-c="#FF8F4A">
   <div class="stick p-st">
     <div class="g p-head">
       <h2 class="d kin manual" data-i="ph"></h2>
@@ -340,10 +330,9 @@ const N=' ';
 /* ---------- copy ---------- */
 const I18N={
 hu:{
- eyebrow:'8 éves a bolt · 1 éves a Momoko Vintage', q:'Te melyik vagy?',
- sub:'70s, 80s, 90s vagy Y2K? Nyerj egyet a 3 ajándékutalványból.', cta:'Játssz az Instagramon', age:'18 év felettiek játszhatnak.',
- badge:'8 éves a bolt • 1 éves a Momoko Vintage • ',
- b1:'éves a bolt', b2:'éves a Momoko Vintage', big3:'3×10.000'+N+'Ft', b3:'ajándékutalvánnyal ünnepeljük',
+ h1:'nyereményjáték', lead:'A régi Typo Showroom 8 éves, az új Momoko Vintage 1 éves. Ezt ünnepeljük!', q:'Te melyik vagy?',
+ cta:'Játssz az Instagramon', age:'18 év felettiek játszhatnak.',
+ b1:'éves a bolt', b1s:'a régi Typo Showroom', b2:'éves a Momoko Vintage', b2s:'az új márkánk', big3:'3×10.000'+N+'Ft', b3:'ajándékutalvánnyal ünnepeljük',
  ph:'3 nyertes', pp:'egyenként 10.000'+N+'Ft', w1:'1. nyertes', w2:'2. nyertes', w3:'3. nyertes',
  vlabel:'Momoko ajándékutalvány, 10 000 Ft, érvényes 2027.01.31-ig',
  sh:'Így játszhatsz',
@@ -363,10 +352,9 @@ hu:{
  fh:'Várunk szeretettel!', copy:'Írd be a kommentbe: '
 },
 en:{
- eyebrow:'The shop turns 8 · Momoko Vintage turns 1', q:'Which one are you?',
- sub:'70s, 80s, 90s or Y2K? Win one of 3 gift vouchers.', cta:'Play on Instagram', age:'Players must be 18 or older.',
- badge:'The shop is 8 • Momoko Vintage is 1 • ',
- b1:'years of the shop', b2:'year of Momoko Vintage', big3:'3×10,000'+N+'HUF', b3:'in gift vouchers to celebrate',
+ h1:'giveaway', lead:'Formerly Typo Showroom, the shop is 8. Our new brand, Momoko Vintage, is 1. Let’s celebrate!', q:'Which one are you?',
+ cta:'Play on Instagram', age:'Players must be 18 or older.',
+ b1:'years of the shop', b1s:'formerly Typo Showroom', b2:'year of Momoko Vintage', b2s:'our new brand', big3:'3×10,000'+N+'HUF', b3:'in gift vouchers to celebrate',
  ph:'3 winners', pp:'10,000'+N+'HUF each', w1:'winner 1', w2:'winner 2', w3:'winner 3',
  vlabel:'Momoko gift voucher, 10,000 HUF, valid until 31 Jan 2027',
  sh:'How to play',
@@ -427,7 +415,26 @@ const sections=$$('[data-c],[data-cs]').map(el=>({el,top:0,h:0,sh:0,stick:$('.st
   cs:(el.dataset.cs||el.dataset.c).split(',').map(toLab),
   fg:toLab(el.dataset.fg||'#17120D'),
   hold:el.dataset.hold?el.dataset.hold.split(',').map(p=>p.split(':').map(Number)):null}));
-const rows=$$('.row').map((el,i)=>({el,dir:i%2?1:-1,base:[44,30,52,34][i],phase:0,gw:1}));
+/* era hero: one giant decade at a time; colour follows the word that is entering */
+const ERA=[['#E8A33D','#141413'],['#FF5C9A','#141413'],['#1E5B4F','#F0ECE4'],['#C3BDFF','#141413']].map(([c,f])=>({c:toLab(c),f:toLab(f)}));
+const SLOT=1.3; /* seconds per decade */
+const eraEls=$$('.era span'),eraChips=$$('.era-chips i'),eraKey=['','','',''];
+let eraOn=-1,heroH=1e9;
+function runEra(now){
+  const q=RM?.7:(now-t0)/1000/SLOT+.7;
+  eraEls.forEach((el,k)=>{
+    const tau=(((q-k)%4)+4)%4; let y=160,w=200,op=0;
+    if(tau>=.12&&tau<.5){const e=ease((tau-.12)/.38);y=(1-e)*160;w=200+600*e;op=1}
+    else if(tau>=.5&&tau<1){y=0;w=800;op=1}
+    else if(tau>=1&&tau<1.32){const x=(tau-1)/.32,xe=x*x*x;y=-xe*170;w=800-600*xe;op=1-clamp((x-.6)/.4)}
+    const key=op.toFixed(2)+'|'+y.toFixed(1)+'|'+Math.round(w/8);
+    if(key!==eraKey[k]){eraKey[k]=key;el.style.opacity=op.toFixed(2);el.style.transform=`translate3d(0,${y.toFixed(1)}%,0)`;el.style.fontWeight=Math.round(w)}
+  });
+  const q2=q-.12,i=((Math.floor(q2)%4)+4)%4,f=q2-Math.floor(q2);
+  const a=ERA[(i+3)%4],b=ERA[i],tt=smooth(clamp(f/.38));
+  stops[0].c=mix(a.c,b.c,tt); stops[0].f=mix(a.f,b.f,tt);
+  if(i!==eraOn){eraOn=i;eraChips.forEach((c,n)=>c.classList.toggle('on',n===i))}
+}
 const bday={el:$('#bday'),slides:$$('#bday .slide'),n8:$('#n8'),n1:$('#n1'),win:[[0,.34],[.30,.66],[.62,1]]};
 const prize={el:$('#prize'),track:$('#track'),cards:$$('#track .card'),count:$('#pcount'),shift:0,cx:[]};
 const rules=$$('#rules .rule').map(el=>({el,y:0,o:-1}));
@@ -439,8 +446,7 @@ function measure(){
   const sy=scrollY;
   sections.forEach(s=>{const r=s.el.getBoundingClientRect(); s.top=r.top+sy; s.h=r.height; if(s.stick) s.sh=s.stick.offsetHeight});
   maxScroll=Math.max(1,document.documentElement.scrollHeight-vh);
-  rows.forEach(r=>{const g=r.el.firstElementChild; r.gw=g.offsetWidth||1;
-    while(r.el.children.length*r.gw<vw+r.gw+8) r.el.appendChild(g.cloneNode(true));});
+  heroH=sections[0].h;
   prize.shift=Math.max(0,prize.track.scrollWidth-vw);
   prize.cx=prize.cards.map(c=>c.offsetLeft+c.offsetWidth/2);
   rules.forEach(r=>{const b=r.el.getBoundingClientRect(); r.y=b.top+sy+b.height/2});
@@ -480,14 +486,15 @@ function runBirthday(cur){
   const s=sc(bday.el); const L=s.h-s.sh; const p=clamp((cur-s.top)/L);
   bday.slides.forEach((el,i)=>{
     const [a,b]=bday.win[i]; const t=clamp((p-a)/(b-a));
-    const en=ease(clamp(t/.2)), ex=i<2?ease(clamp((t-.8)/.2)):0;
+    const pre=clamp((cur-(s.top-s.sh*.9))/(s.sh*.9));
+    const en=i===0?1:ease(clamp(t/.2)), ex=i<2?ease(clamp((t-.8)/.2)):0;
     const op=en*(1-ex);
     el.style.opacity=op.toFixed(3);
     el.style.visibility=op<.01?'hidden':'visible';
     el.style.transform=`translate3d(0,${((1-en)*9-ex*9).toFixed(2)}vh,0) scale(${(.8+.2*en+ex*.1).toFixed(4)})`;
-    const k=el._k||(el._k=$$('.kin',el)); const live=t>.05&&(i===2||t<.97);
+    const k=el._k||(el._k=$$('.kin',el)); const live=(i===0?pre>.3:t>.05)&&(i===2||t<.97);
     k.forEach(e=>{ if(live&&!e.classList.contains('in')){e.classList.add('in');e.dataset.on='1'} else if(!live&&e.classList.contains('in')){e.classList.remove('in');e.dataset.on='0'} });
-    if(i===0){const v=Math.round(en*8); if(v!==on8){on8=v;bday.n8.textContent=v}}
+    if(i===0){const v=Math.round(ease(pre)*8); if(v!==on8){on8=v;bday.n8.textContent=v}}
     if(i===1){const v=Math.round(en*1); if(v!==on1){on1=v;bday.n1.textContent=v}}
   });
 }
@@ -515,19 +522,11 @@ function frame(now){
   if(ready){
     target=scrollY;
     const prev=cur;
-    cur=RM?target:cur+(target-cur)*(1-Math.exp(-dt*13));
+    cur=RM?target:cur+(target-cur)*(1-Math.exp(-dt*28));
     if(Math.abs(target-cur)<.05)cur=target;
     const d=cur-prev;
     vel+=((d/dt)-vel)*(1-Math.exp(-dt*9));
-    const ent=RM?1:ease(clamp((now-t0-250)/1500));
-    const sk=RM?0:clamp(-vel*.0024,-9,9);
-    rows.forEach(r=>{
-      r.phase+=(RM?0:r.base*dt)+d*.8;
-      const pos=((r.phase%r.gw)+r.gw)%r.gw;
-      let x=r.dir<0?-pos:pos-r.gw;
-      x+=-r.dir*Math.pow(1-ent,3)*vw*.8;
-      r.el.style.transform=`translate3d(${x.toFixed(2)}px,0,0) skewX(${sk.toFixed(2)}deg)`;
-    });
+    if(cur<heroH) runEra(now);
     paintColor(cur);
     runBirthday(cur); runPrize(cur);
     const mid=cur+vh*.5;
