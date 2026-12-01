@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="hu" data-lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Momoko Nyereményjáték</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+<style>
+/* Layout concept: one long scroll whose whole background shifts colour decade by decade.
+   Giant marquee decades, pinned count-up, horizontal voucher rail, big-numeral steps, ink footer.
+   Single committed look: every colour is explicit; --bg / --fg are driven by the scroll script. */
+:root{
+  --bg:#F6BE3B; --fg:#17120D;
+  --f:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;
+  --gl:max(16px,env(safe-area-inset-left,0px));
+  --gr:max(16px,env(safe-area-inset-right,0px));
+  --lm:url(img/logo.png);
+  --vm:url(img/voucher-hu.webp);
+  color-scheme:light;
+}
+html[data-lang=en]{--vm:url(img/voucher-en.webp)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--f);font-weight:500;line-height:1.15;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.g{padding-left:var(--gl);padding-right:var(--gr)}
+.d{font-weight:800;font-stretch:75%;letter-spacing:-.03em;line-height:.86}
+.cap{font-weight:700;letter-spacing:-.02em}
+.lbl{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* masks: logo and voucher are transparent cut-outs, coloured by --fg */
+.m-logo{display:block;aspect-ratio:1200/368;background:var(--fg);-webkit-mask:var(--lm) center/contain no-repeat;mask:var(--lm) center/contain no-repeat}
+.voucher{display:block;aspect-ratio:1440/1005;background:var(--fg);-webkit-mask:var(--vm) center/contain no-repeat;mask:var(--vm) center/contain no-repeat}
+
+/* kinetic letters */
+.kin .w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:.16em .06em .14em;margin:-.16em -.06em -.14em}
+.kin i{display:inline-block;font-style:normal;transform:translate3d(0,118%,0) rotate(7deg);transform-origin:0 100%;
+  transition:transform 1.05s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*20ms)}
+.kin.in i{transform:none}
+.js .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* header */
+.bar{position:fixed;left:0;right:0;top:0;height:3px;background:var(--fg);transform:scaleX(0);transform-origin:0 50%;z-index:70;will-change:transform}
+.hdr{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(14px + env(safe-area-inset-top,0px)) var(--gr) 10px var(--gl);pointer-events:none}
+.hdr>*{pointer-events:auto}
+.hdr .m-logo{width:clamp(108px,26vw,150px)}
+.lang{display:flex;border:2px solid var(--fg);border-radius:999px;overflow:hidden}
+.lang button{padding:.42em .85em;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.7em;background:var(--fg);color:var(--bg);text-decoration:none;
+  font-weight:800;font-size:clamp(1.05rem,2.2vw,1.5rem);letter-spacing:-.01em;padding:1em 1.5em;border-radius:999px;
+  transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.btn svg{width:1.1em;height:1.1em;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.btn:hover{transform:scale(1.04)}
+.btn:hover svg{transform:translateX(.25em)}
+.fcta{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;white-space:nowrap;
+  transform:translate3d(-50%,160%,0);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.fcta.show{transform:translate3d(-50%,0,0)}
+.fcta.show:hover{transform:translate3d(-50%,0,0) scale(1.04)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:80;background:var(--bg);color:var(--fg);
+  border:2px solid var(--fg);padding:.7em 1.1em;border-radius:12px;font-weight:700;max-width:88vw;text-align:center;
+  opacity:0;transform:translate3d(-50%,12px,0);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate3d(-50%,0,0)}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;padding-top:calc(76px + env(safe-area-inset-top,0px));padding-bottom:clamp(28px,5svh,56px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:clamp(18px,3svh,36px);position:relative}
+.eyebrow{font-weight:700;font-size:clamp(.95rem,1.6vw,1.25rem);letter-spacing:-.01em}
+.rows{--fs:min(34vw,17.5svh);position:relative;overflow:clip;display:grid;gap:.01em;padding:.04em 0}
+.row{display:flex;white-space:nowrap;font-size:var(--fs);line-height:.88;will-change:transform;
+  font-weight:800;font-stretch:75%;letter-spacing:-.035em}
+.row.thin{font-weight:200;font-stretch:100%;letter-spacing:-.045em}
+.grp{display:flex;align-items:center;flex:none}
+.wd{padding-right:.06em}
+.mk{width:.46em;height:.46em;margin:0 .2em;flex:none;fill:currentColor;animation:spin 14s linear infinite}
+.row:nth-child(even) .mk{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;right:var(--gr);bottom:6%;width:clamp(96px,21vw,184px);aspect-ratio:1;border-radius:50%;background:var(--bg);
+  display:grid;place-items:center;border:2px solid var(--fg);z-index:3}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.badge text{font-weight:800;font-size:15.5px;letter-spacing:.06em;fill:var(--fg);font-family:var(--f);text-transform:uppercase}
+.badge b{font-weight:800;font-stretch:75%;font-size:clamp(1.7rem,5vw,3.4rem);letter-spacing:-.03em}
+.hero-bot{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,4vw,64px);align-items:end}
+.hero-bot h1{font-size:min(19vw,12.5svh)}
+.hero-meta{display:grid;gap:14px;justify-items:start}
+.hero-meta p{font-weight:600;font-size:clamp(1rem,1.7vw,1.35rem);max-width:30ch}
+.hero-meta small{font-weight:700;font-size:.95rem}
+
+/* sticky scenes */
+.scene{position:relative;height:calc(var(--len)*100vh);height:calc(var(--len)*100svh)}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2svh,24px);
+  padding:calc(70px + env(safe-area-inset-top,0px)) var(--gr) 20px var(--gl);visibility:hidden;will-change:transform,opacity}
+.num{font-size:min(72vw,56svh);line-height:.78;font-variant-numeric:tabular-nums;display:block}
+.slide .cap{font-size:clamp(2rem,8.4vw,8.5rem);line-height:.9;max-width:11ch}
+.s-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(10px,3vw,48px)}
+.big3{font-size:min(17.4vw,25svh)}
+.slide.c .cap{max-width:none;font-size:clamp(1.6rem,6vw,5.5rem)}
+
+/* prize rail */
+.p-st{display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3svh,34px);padding-top:calc(60px + env(safe-area-inset-top,0px))}
+.p-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.p-head h2{font-size:clamp(3rem,11vw,9rem)}
+.p-head p{font-weight:700;font-size:clamp(1.1rem,2.4vw,2rem);letter-spacing:-.02em}
+.track{--cw:min(94vw,56svh*1.433);display:flex;gap:clamp(24px,8vw,120px);padding-inline:calc((100vw - var(--cw))/2);will-change:transform;width:max-content}
+.card{flex:none;width:var(--cw);display:grid;gap:12px;will-change:transform}
+.tag{justify-self:start;background:var(--fg);color:var(--bg);font-weight:800;padding:.4em .9em;border-radius:999px;font-size:.9rem;letter-spacing:.02em}
+.count{font-weight:800;font-size:1rem;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+/* steps */
+.sec{padding-block:clamp(72px,14svh,160px)}
+.sec h2{font-size:clamp(3.2rem,13vw,11rem);margin-bottom:clamp(28px,6svh,72px)}
+.step{display:grid;grid-template-columns:clamp(70px,20vw,260px) 1fr;gap:clamp(8px,3vw,48px);align-items:center;
+  border-top:2px solid var(--fg);padding-block:clamp(18px,4svh,44px)}
+.step:last-of-type{border-bottom:2px solid var(--fg)}
+.st-n{font-size:clamp(5rem,19vw,16rem);font-weight:200;font-stretch:100%;line-height:.8;letter-spacing:-.05em;text-align:center}
+.st-t{font-weight:800;font-stretch:80%;letter-spacing:-.03em;font-size:clamp(1.7rem,5.2vw,4.6rem);line-height:.98;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.5svh,26px)}
+.chips small{width:100%;font-weight:700;font-size:.95rem}
+.chip{border:2px solid var(--fg);padding:.35em .85em;font-weight:800;font-stretch:80%;font-size:clamp(1.3rem,3vw,2.2rem);letter-spacing:-.02em;
+  transition:background .2s,color .2s,transform .3s cubic-bezier(.16,1,.3,1)}
+.chip:hover,.chip:focus-visible{background:var(--fg);color:var(--bg);transform:translateY(-3px) rotate(-2deg)}
+.steps-cta{margin-top:clamp(28px,5svh,56px)}
+
+/* dates */
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px)}
+.dates h3{font-size:clamp(1rem,1.8vw,1.4rem);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.dt{font-size:clamp(3.4rem,10.5vw,10rem)}
+.dates p{font-weight:700;font-size:clamp(1.05rem,2vw,1.6rem);margin-top:14px;max-width:26ch}
+.cd{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(10px,3vw,40px);margin-top:clamp(22px,4svh,44px);font-variant-numeric:tabular-nums}
+.cd b{display:block;font-size:clamp(2.6rem,7vw,6.2rem);font-weight:800;font-stretch:75%;letter-spacing:-.03em;line-height:.9}
+.cd span{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.cd-end{font-weight:800;font-size:clamp(1.4rem,3vw,2.4rem);margin-top:22px}
+
+/* rules */
+.rules{display:grid}
+.rule{border-top:2px solid var(--fg);padding-block:clamp(14px,2.6svh,26px);font-weight:700;letter-spacing:-.02em;font-size:clamp(1.15rem,2.2vw,1.8rem);max-width:none;will-change:opacity}
+.rule:last-child{border-bottom:2px solid var(--fg)}
+.rule.big{font-size:clamp(2.4rem,8vw,7rem);font-weight:800;font-stretch:75%;line-height:.9;letter-spacing:-.03em;padding-block:clamp(20px,4svh,44px)}
+.rule:not(.big){max-width:62ch}
+.rules-in{display:grid;gap:0}
+
+/* footer */
+.foot{padding-block:clamp(64px,12svh,140px) calc(clamp(32px,6svh,60px) + 70px)}
+.foot .m-logo{width:100%}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-top:clamp(32px,6svh,72px)}
+.foot h2{font-size:clamp(2.6rem,9vw,8rem)}
+.foot address{font-style:normal;font-weight:700;font-size:clamp(1rem,1.8vw,1.35rem);display:grid;gap:4px}
+
+@media (max-width:760px){
+  .hero-bot{grid-template-columns:1fr}
+  .dates{grid-template-columns:1fr}
+  .p-head{align-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .kin i{transition:none;transform:none}
+  .js .rv{transition:none;opacity:1;transform:none}
+  .mk,.badge svg{animation:none}
+  .fcta,.btn,.btn svg,.chip{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i70" viewBox="0 0 100 100"><g>
+      <ellipse cx="50" cy="22" rx="9" ry="20"/><ellipse cx="50" cy="22" rx="9" ry="20" transform="rotate(45 50 50)"/>
+      <ellipse cx="50" cy="22" rx="9" ry="20" transform="rotate(90 50 50)"/><ellipse cx="50" cy="22" rx="9" ry="20" transform="rotate(135 50 50)"/>
+      <ellipse cx="50" cy="22" rx="9" ry="20" transform="rotate(180 50 50)"/><ellipse cx="50" cy="22" rx="9" ry="20" transform="rotate(225 50 50)"/>
+      <ellipse cx="50" cy="22" rx="9" ry="20" transform="rotate(270 50 50)"/><ellipse cx="50" cy="22" rx="9" ry="20" transform="rotate(315 50 50)"/>
+      <circle cx="50" cy="50" r="14"/></g></symbol>
+    <symbol id="i80" viewBox="0 0 100 100"><path d="M50 6 L96 90 H4Z"/></symbol>
+    <symbol id="i90" viewBox="0 0 100 100"><path d="M6 62 Q20 22 35 62 T64 62 T94 62" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></symbol>
+    <symbol id="iy" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2Z"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+  </defs>
+</svg>
+
+<div class="bar" id="bar"></div>
+<header class="hdr">
+  <a href="#top" aria-label="Momoko Vintage"><span class="m-logo"></span></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="hu" aria-pressed="true">HU</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<a class="btn fcta" id="fcta" href="https://www.instagram.com/momoko_vintage/" target="_blank" rel="noopener"><span data-i="cta"></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main id="top">
+<!-- 1 · HERO -->
+<section class="hero" data-c="#F6BE3B">
+  <div class="g"><p class="eyebrow" data-i="eyebrow"></p></div>
+  <div class="rows" aria-hidden="true">
+    <div class="row"><div class="grp"><span class="wd">70s</span><svg class="mk"><use href="#i70"/></svg><span class="wd">70s</span><svg class="mk"><use href="#i70"/></svg></div></div>
+    <div class="row thin"><div class="grp"><span class="wd">80s</span><svg class="mk"><use href="#i80"/></svg><span class="wd">80s</span><svg class="mk"><use href="#i80"/></svg></div></div>
+    <div class="row"><div class="grp"><span class="wd">90s</span><svg class="mk"><use href="#i90"/></svg><span class="wd">90s</span><svg class="mk"><use href="#i90"/></svg></div></div>
+    <div class="row thin"><div class="grp"><span class="wd">Y2K</span><svg class="mk"><use href="#iy"/></svg><span class="wd">Y2K</span><svg class="mk"><use href="#iy"/></svg></div></div>
+    <div class="badge">
+      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+        <text><textPath href="#circ" data-i="badge"></textPath></text></svg>
+      <b>18+</b>
+    </div>
+  </div>
+  <div class="g hero-bot">
+    <h1 class="d kin" data-i="q"></h1>
+    <div class="hero-meta">
+      <p data-i="sub"></p>
+      <a class="btn" href="https://www.instagram.com/momoko_vintage/" target="_blank" rel="noopener"><span data-i="cta"></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+      <small data-i="age"></small>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · BIRTHDAY (pinned count-up) -->
+<section class="scene" id="bday" style="--len:3.3" data-cs="#FF7BB4,#B7A6FF,#3FD0C4" data-hold="0:.24,.40:.55,.74:1" aria-label="8 · 1 · 3×10.000 Ft">
+  <div class="stick">
+    <div class="slide a">
+      <div class="s-row"><span class="num d" id="n8">0</span><p class="cap kin manual" data-i="b1"></p></div>
+    </div>
+    <div class="slide b">
+      <div class="s-row"><span class="num d" id="n1">0</span><p class="cap kin manual" data-i="b2"></p></div>
+    </div>
+    <div class="slide c">
+      <p class="big3 d kin manual" data-i="big3"></p>
+      <p class="cap kin manual" data-i="b3"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PRIZE RAIL -->
+<section class="scene" id="prize" style="--len:4" data-c="#FF8F4A">
+  <div class="stick p-st">
+    <div class="g p-head">
+      <h2 class="d kin manual" data-i="ph"></h2>
+      <p data-i="pp"></p>
+    </div>
+    <div class="track" id="track">
+      <article class="card"><span class="tag" data-i="w1"></span><div class="voucher" role="img" data-i-label="vlabel"></div></article>
+      <article class="card"><span class="tag" data-i="w2"></span><div class="voucher" role="img" data-i-label="vlabel"></div></article>
+      <article class="card"><span class="tag" data-i="w3"></span><div class="voucher" role="img" data-i-label="vlabel"></div></article>
+    </div>
+    <div class="g"><span class="count" id="pcount">1 / 3</span></div>
+  </div>
+</section>
+
+<!-- 4 · HOW TO PLAY -->
+<section class="sec" data-c="#C8F26B">
+  <div class="g">
+    <h2 class="d kin" data-i="sh"></h2>
+    <div>
+      <div class="step rv"><span class="st-n" aria-hidden="true">1</span><p class="st-t" data-i="s1"></p></div>
+      <div class="step rv"><span class="st-n" aria-hidden="true">2</span><p class="st-t" data-i="s2"></p></div>
+      <div class="step rv"><span class="st-n" aria-hidden="true">3</span>
+        <div><p class="st-t" data-i="s3"></p>
+          <div class="chips"><small data-i="chips"></small>
+            <button type="button" class="chip" data-v="70s">70s</button><button type="button" class="chip" data-v="80s">80s</button>
+            <button type="button" class="chip" data-v="90s">90s</button><button type="button" class="chip" data-v="Y2K">Y2K</button></div></div></div>
+      <div class="step rv"><span class="st-n" aria-hidden="true">+</span><p class="st-t" data-i="s4"></p></div>
+    </div>
+    <div class="steps-cta rv"><a class="btn" href="https://www.instagram.com/momoko_vintage/" target="_blank" rel="noopener"><span data-i="cta"></span><svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 5 · DATES -->
+<section class="sec" data-c="#8FB6FF">
+  <div class="g dates">
+    <div class="rv">
+      <h3 data-i="dh1"></h3>
+      <p class="dt d kin" data-i="dd1"></p>
+      <p data-i="dp1"></p>
+      <div class="cd" id="cd" aria-live="off"><div><b id="cd-d">00</b><span data-i="cdd"></span></div><div><b id="cd-h">00</b><span data-i="cdh"></span></div><div><b id="cd-m">00</b><span data-i="cdm"></span></div><div><b id="cd-s">00</b><span data-i="cds"></span></div></div>
+      <p class="cd-end" id="cd-end" hidden data-i="cdend"></p>
+    </div>
+    <div class="rv" style="--d:.12s">
+      <h3 data-i="dh2"></h3>
+      <p class="dt d kin" data-i="dd2"></p>
+      <p data-i="dp2"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · RULES -->
+<section class="sec" data-c="#F6EEDC">
+  <div class="g">
+    <h2 class="d kin" data-i="rh"></h2>
+    <div class="rules" id="rules">
+      <p class="rule big" data-i="r0"></p>
+      <p class="rule" data-i="r1"></p>
+      <p class="rule" data-i="r2"></p>
+      <p class="rule" data-i="r3"></p>
+      <p class="rule" data-i="r4"></p>
+      <p class="rule" data-i="r5"></p>
+      <p class="rule" data-i="r6"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 7 · FOOTER -->
+<footer class="foot" data-c="#17120D" data-fg="#F6BE3B">
+  <div class="g">
+    <span class="m-logo" role="img" aria-label="Momoko Vintage"></span>
+    <div class="foot-row">
+      <h2 class="d kin" data-i="fh"></h2>
+      <div style="display:grid;gap:22px;justify-items:start">
+        <a class="btn" style="background:var(--fg);color:var(--bg)" href="https://www.instagram.com/momoko_vintage/" target="_blank" rel="noopener"><span data-i="cta"></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <address><span>Momoko Vintage</span><span>1088 Budapest, Krúdy utca 9</span><span>@momoko_vintage</span></address>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>1-Math.pow(1-t,3);
+const smooth=t=>t*t*(3-2*t);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const root=document.documentElement;
+root.classList.add('js');
+const N=' ';
+
+/* ---------- copy ---------- */
+const I18N={
+hu:{
+ eyebrow:'8 éves a bolt · 1 éves a Momoko Vintage', q:'Te melyik vagy?',
+ sub:'70s, 80s, 90s vagy Y2K? Nyerj egyet a 3 ajándékutalványból.', cta:'Játssz az Instagramon', age:'18 év felettiek játszhatnak.',
+ badge:'8 éves a bolt • 1 éves a Momoko Vintage • ',
+ b1:'éves a bolt', b2:'éves a Momoko Vintage', big3:'3×10.000'+N+'Ft', b3:'ajándékutalvánnyal ünnepeljük',
+ ph:'3 nyertes', pp:'egyenként 10.000'+N+'Ft', w1:'1. nyertes', w2:'2. nyertes', w3:'3. nyertes',
+ vlabel:'Momoko ajándékutalvány, 10 000 Ft, érvényes 2027.01.31-ig',
+ sh:'Így játszhatsz',
+ s1:'Kövesd a @momoko_vintage Instagram-oldalt', s2:'Lájkold a nyereményjáték posztot',
+ s3:'Írd meg kommentben az évtizedet, és jelöld meg, kivel jönnél válogatni', chips:'Koppints, és másold a kommentbe:',
+ s4:'Minden új barát új kommentben = újabb esély',
+ dh1:'Sorsolás', dd1:'2026. dec. 18.', dp1:'az Instagram storyban, 18:00-kor', cdd:'nap', cdh:'óra', cdm:'perc', cds:'mp', cdend:'A sorsolás lezárult.',
+ dh2:'Beváltás', dd2:'2027. jan. 31-ig', dp2:'a boltban: 1088 Budapest, Krúdy utca 9',
+ rh:'Szabályok',
+ r0:'Csak 18 év felettiek játszhatnak.',
+ r1:'Kövesd a @momoko_vintage oldalt, lájkold a posztot, írd meg kommentben az évtizedet, és jelöld meg, kivel jönnél válogatni.',
+ r2:'Minden új barát, akit új kommentben megjelölsz, újabb esélyt ad.',
+ r3:'3 nyertes kap egyenként 10.000'+N+'Ft értékű ajándékutalványt.',
+ r4:'A sorsolás 2026. december 18-án lesz az Instagram storyban.',
+ r5:'Az utalvány 2027. január 31-ig váltható be a boltban.',
+ r6:'Ha a választott darab olcsóbb az utalvány értékénél, a különbözetet nem tudjuk visszatéríteni.',
+ fh:'Várunk szeretettel!', copy:'Írd be a kommentbe: '
+},
+en:{
+ eyebrow:'The shop turns 8 · Momoko Vintage turns 1', q:'Which one are you?',
+ sub:'70s, 80s, 90s or Y2K? Win one of 3 gift vouchers.', cta:'Play on Instagram', age:'Players must be 18 or older.',
+ badge:'The shop is 8 • Momoko Vintage is 1 • ',
+ b1:'years of the shop', b2:'year of Momoko Vintage', big3:'3×10,000'+N+'HUF', b3:'in gift vouchers to celebrate',
+ ph:'3 winners', pp:'10,000'+N+'HUF each', w1:'winner 1', w2:'winner 2', w3:'winner 3',
+ vlabel:'Momoko gift voucher, 10,000 HUF, valid until 31 Jan 2027',
+ sh:'How to play',
+ s1:'Follow @momoko_vintage on Instagram', s2:'Like the giveaway post',
+ s3:'Comment your decade and tag who you would come thrifting with', chips:'Tap to copy it into your comment:',
+ s4:'Every new friend in a new comment = another chance',
+ dh1:'The draw', dd1:'18 Dec 2026', dp1:'in our Instagram story, at 18:00', cdd:'days', cdh:'hrs', cdm:'min', cds:'sec', cdend:'The draw is over.',
+ dh2:'Redeem', dd2:'until 31 Jan 2027', dp2:'in store: Krúdy utca 9, 1088 Budapest',
+ rh:'The rules',
+ r0:'Players must be 18 or older.',
+ r1:'Follow @momoko_vintage, like the post, comment your decade and tag who you would come thrifting with.',
+ r2:'Every new friend you tag in a new comment gives you another chance.',
+ r3:'3 winners each get a 10,000'+N+'HUF gift voucher.',
+ r4:'The draw happens on 18 December 2026 in our Instagram story.',
+ r5:'The voucher can be redeemed in the shop until 31 January 2027.',
+ r6:'If the item you pick costs less than the voucher, we cannot refund the difference.',
+ fh:'See you in the shop!', copy:'Type this in your comment: '
+}};
+let lang=/^hu/i.test(navigator.language||'hu')?'hu':'en';
+
+/* ---------- kinetic letter split ---------- */
+function split(el,text){
+  const wrap=document.createElement('span'); wrap.setAttribute('aria-hidden','true');
+  let i=0;
+  text.split(' ').forEach((w,wi,a)=>{
+    const ws=document.createElement('span'); ws.className='w';
+    [...w].forEach(ch=>{const c=document.createElement('i'); c.textContent=ch; c.style.setProperty('--i',i++); ws.appendChild(c)});
+    wrap.appendChild(ws); if(wi<a.length-1) wrap.appendChild(document.createTextNode(' '));
+  });
+  const sr=document.createElement('span'); sr.className='sr'; sr.textContent=text;
+  el.textContent=''; el.append(sr,wrap);
+}
+function setLang(l){
+  lang=l; root.lang=l; root.dataset.lang=l;
+  const t=I18N[l];
+  $$('[data-i]').forEach(el=>{const v=t[el.dataset.i]; if(v==null)return; el.classList.contains('kin')?split(el,v):(el.textContent=v)});
+  $$('[data-i-label]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.iLabel]));
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+  $$('.kin').forEach(el=>{ if(el.dataset.on==='1'){ void el.offsetWidth; el.classList.add('in') } });
+  tick(); if(ready) requestAnimationFrame(measure);
+}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+
+/* ---------- colour (OKLab) ---------- */
+const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+const gam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055;
+const toLab=h=>{const [r,g,b]=[1,3,5].map(i=>lin(parseInt(h.slice(i,i+2),16)/255));
+  const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+  return [.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+const fromLab=([L,a,b])=>{const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+  const c=[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];
+  return '#'+c.map(v=>Math.round(clamp(gam(clamp(v)))*255).toString(16).padStart(2,'0')).join('')};
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+
+/* ---------- layout cache ---------- */
+let vw=innerWidth,vh=innerHeight,maxScroll=1,ready=false,stops=[];
+const sections=$$('[data-c],[data-cs]').map(el=>({el,top:0,h:0,sh:0,stick:$('.stick',el),
+  cs:(el.dataset.cs||el.dataset.c).split(',').map(toLab),
+  fg:toLab(el.dataset.fg||'#17120D'),
+  hold:el.dataset.hold?el.dataset.hold.split(',').map(p=>p.split(':').map(Number)):null}));
+const rows=$$('.row').map((el,i)=>({el,dir:i%2?1:-1,base:[44,30,52,34][i],phase:0,gw:1}));
+const bday={el:$('#bday'),slides:$$('#bday .slide'),n8:$('#n8'),n1:$('#n1'),win:[[0,.34],[.30,.66],[.62,1]]};
+const prize={el:$('#prize'),track:$('#track'),cards:$$('#track .card'),count:$('#pcount'),shift:0,cx:[]};
+const rules=$$('#rules .rule').map(el=>({el,y:0,o:-1}));
+const foot=$('.foot'); let footTop=1e9;
+const sc=el=>sections.find(s=>s.el===el);
+
+function measure(){
+  vw=innerWidth; vh=innerHeight;
+  const sy=scrollY;
+  sections.forEach(s=>{const r=s.el.getBoundingClientRect(); s.top=r.top+sy; s.h=r.height; if(s.stick) s.sh=s.stick.offsetHeight});
+  maxScroll=Math.max(1,document.documentElement.scrollHeight-vh);
+  rows.forEach(r=>{const g=r.el.firstElementChild; r.gw=g.offsetWidth||1;
+    while(r.el.children.length*r.gw<vw+r.gw+8) r.el.appendChild(g.cloneNode(true));});
+  prize.shift=Math.max(0,prize.track.scrollWidth-vw);
+  prize.cx=prize.cards.map(c=>c.offsetLeft+c.offsetWidth/2);
+  rules.forEach(r=>{const b=r.el.getBoundingClientRect(); r.y=b.top+sy+b.height/2});
+  footTop=foot.getBoundingClientRect().top+sy;
+  prizeEnd=sc(prize.el).top-vh*.3;
+  buildStops();
+  ready=true;
+}
+function buildStops(){
+  stops=[]; let prev=0;
+  const push=(s0,s1,c,f)=>{s0=clamp(Math.max(s0,prev),0,maxScroll); s1=clamp(Math.max(s1,s0),0,maxScroll); stops.push({s0,s1,c,f}); prev=s1};
+  sections.forEach(s=>{
+    if(s.hold){const L=s.h-s.sh; s.hold.forEach((h,i)=>push(s.top+h[0]*L,s.top+h[1]*L,s.cs[i],s.fg))}
+    else{let a=s.top,b=s.top+s.h-vh; if(b<a){a=b=s.top+s.h/2-vh/2} push(a,b,s.cs[0],s.fg)}
+  });
+}
+let lastBg='',lastFg='',prizeEnd=1e9;
+function paintColor(y){
+  let c,f;
+  if(y<=stops[0].s0){c=stops[0].c;f=stops[0].f}
+  else{
+    for(let i=0;i<stops.length;i++){
+      const a=stops[i],b=stops[i+1];
+      if(y<=a.s1){c=a.c;f=a.f;break}
+      if(!b){c=a.c;f=a.f;break}
+      if(y<b.s0){const t=smooth(clamp((y-a.s1)/(b.s0-a.s1||1)));c=mix(a.c,b.c,t);f=mix(a.f,b.f,t);break}
+    }
+  }
+  const bg=fromLab(c),fg=fromLab(f);
+  if(bg!==lastBg){root.style.setProperty('--bg',bg);lastBg=bg}
+  if(fg!==lastFg){root.style.setProperty('--fg',fg);lastFg=fg}
+}
+
+/* ---------- scenes ---------- */
+let on8=-1,on1=-1;
+function runBirthday(cur){
+  const s=sc(bday.el); const L=s.h-s.sh; const p=clamp((cur-s.top)/L);
+  bday.slides.forEach((el,i)=>{
+    const [a,b]=bday.win[i]; const t=clamp((p-a)/(b-a));
+    const en=ease(clamp(t/.2)), ex=i<2?ease(clamp((t-.8)/.2)):0;
+    const op=en*(1-ex);
+    el.style.opacity=op.toFixed(3);
+    el.style.visibility=op<.01?'hidden':'visible';
+    el.style.transform=`translate3d(0,${((1-en)*9-ex*9).toFixed(2)}vh,0) scale(${(.8+.2*en+ex*.1).toFixed(4)})`;
+    const k=el._k||(el._k=$$('.kin',el)); const live=t>.05&&(i===2||t<.97);
+    k.forEach(e=>{ if(live&&!e.classList.contains('in')){e.classList.add('in');e.dataset.on='1'} else if(!live&&e.classList.contains('in')){e.classList.remove('in');e.dataset.on='0'} });
+    if(i===0){const v=Math.round(en*8); if(v!==on8){on8=v;bday.n8.textContent=v}}
+    if(i===1){const v=Math.round(en*1); if(v!==on1){on1=v;bday.n1.textContent=v}}
+  });
+}
+let lastCard=-1;
+function runPrize(cur){
+  const s=sc(prize.el); const L=s.h-s.sh; const p=clamp((cur-s.top)/L);
+  const x=-p*prize.shift;
+  prize.track.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`;
+  let near=0,best=1e9;
+  prize.cards.forEach((c,i)=>{
+    const d=(prize.cx[i]+x-vw/2)/vw;
+    const ad=Math.abs(d); if(ad<best){best=ad;near=i}
+    c.style.transform=`translate3d(0,${(Math.sin(d*2.4)*2+ad*3).toFixed(2)}vh,0) rotate(${(d*-9).toFixed(2)}deg) scale(${(1-Math.min(.14,ad*.22)).toFixed(3)})`;
+  });
+  if(near!==lastCard){lastCard=near;prize.count.textContent=(near+1)+' / '+prize.cards.length}
+  const hk=prize.hk||(prize.hk=$('.kin',prize.el));
+  if(!hk.classList.contains('in')&&cur>s.top-vh*.6){hk.classList.add('in');hk.dataset.on='1'}
+}
+
+/* ---------- main loop ---------- */
+let target=scrollY,cur=target,vel=0,last=performance.now(),t0=last;
+const bar=$('#bar'),fcta=$('#fcta');
+function frame(now){
+  const dt=Math.max(.001,Math.min(.05,(now-last)/1000)); last=now;
+  if(ready){
+    target=scrollY;
+    const prev=cur;
+    cur=RM?target:cur+(target-cur)*(1-Math.exp(-dt*13));
+    if(Math.abs(target-cur)<.05)cur=target;
+    const d=cur-prev;
+    vel+=((d/dt)-vel)*(1-Math.exp(-dt*9));
+    const ent=RM?1:ease(clamp((now-t0-250)/1500));
+    const sk=RM?0:clamp(-vel*.0024,-9,9);
+    rows.forEach(r=>{
+      r.phase+=(RM?0:r.base*dt)+d*.8;
+      const pos=((r.phase%r.gw)+r.gw)%r.gw;
+      let x=r.dir<0?-pos:pos-r.gw;
+      x+=-r.dir*Math.pow(1-ent,3)*vw*.8;
+      r.el.style.transform=`translate3d(${x.toFixed(2)}px,0,0) skewX(${sk.toFixed(2)}deg)`;
+    });
+    paintColor(cur);
+    runBirthday(cur); runPrize(cur);
+    const mid=cur+vh*.5;
+    rules.forEach(r=>{const o=(.38+.62*(1-clamp(Math.abs(r.y-mid)/(vh*.5)))).toFixed(2); if(o!==r.o){r.o=o;r.el.style.opacity=o}});
+    bar.style.transform=`scaleX(${clamp(cur/maxScroll).toFixed(4)})`;
+    const showC=cur>vh*.7&&cur<prizeEnd;
+    if(showC!==fcta._s){fcta._s=showC;fcta.classList.toggle('show',showC)}
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in'); if(e.target.classList.contains('kin'))e.target.dataset.on='1'; io.unobserve(e.target)}
+}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
+function observe(){ $$('.rv,.kin:not(.manual)').forEach(e=>io.observe(e)) }
+
+/* ---------- countdown ---------- */
+const DRAW=Date.UTC(2026,11,18,17,0,0); /* 18:00 Budapest (CET) */
+const p2=n=>String(n).padStart(2,'0');
+function tick(){
+  const ms=DRAW-Date.now();
+  const end=ms<=0;
+  $('#cd').hidden=end; $('#cd-end').hidden=!end;
+  if(end)return;
+  const s=Math.floor(ms/1000);
+  $('#cd-d').textContent=p2(Math.floor(s/86400));
+  $('#cd-h').textContent=p2(Math.floor(s%86400/3600));
+  $('#cd-m').textContent=p2(Math.floor(s%3600/60));
+  $('#cd-s').textContent=p2(s%60);
+}
+setInterval(tick,1000);
+
+/* ---------- decade chips ---------- */
+const toast=$('#toast'); let tt=0;
+$$('.chip').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.v;
+  try{navigator.clipboard.writeText(v).catch(()=>{})}catch(e){}
+  toast.textContent=I18N[lang].copy+v; toast.classList.add('show');
+  clearTimeout(tt); tt=setTimeout(()=>toast.classList.remove('show'),2200);
+}));
+
+/* ---------- boot ---------- */
+setLang(lang);
+observe();
+const rm=()=>requestAnimationFrame(measure);
+addEventListener('resize',rm);
+new ResizeObserver(rm).observe(document.body);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(rm);
+measure();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
