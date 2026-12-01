@@ -71,6 +71,16 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 .scroll i{display:block;width:1px;height:34px;background:currentColor;transform-origin:top;animation:drip 1.8s var(--ease) infinite}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+/* the headline: letters rise in one by one, then a slow weight wave runs through them */
+.hl{font-family:var(--disp);font-weight:800;font-stretch:75%;letter-spacing:-.04em;line-height:.9;white-space:nowrap;margin-left:-.04em}
+.hl .k > span{font-variation-settings:"wght" 800,"opsz" 96}
+.hero .sub{margin-top:14px;font:400 15px/1.5 var(--mono);letter-spacing:.04em;opacity:.75;max-width:44ch}
+@media (prefers-reduced-motion:no-preference){
+  .hl .k > span{animation:hl-rise .9s cubic-bezier(.22,.8,.2,1) calc(var(--i) * 45ms) both,hl-wave 3.8s ease-in-out calc(1.6s + var(--i) * 120ms) infinite}
+  @keyframes hl-rise{from{transform:translateY(110%);font-variation-settings:"wght" 200,"opsz" 96}to{transform:none;font-variation-settings:"wght" 800,"opsz" 96}}
+  @keyframes hl-wave{0%,55%,100%{font-variation-settings:"wght" 800,"opsz" 96}28%{font-variation-settings:"wght" 260,"opsz" 96}}
+}
+
 /* ---------- 2. the prize: letters rise and gain weight as you scroll ---------- */
 .prize{height:230vh}
 .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
@@ -175,8 +185,8 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
   <!-- 1 -->
   <section class="hero" data-bg="decade">
     <div class="top">
-      <p class="label pair" data-lang="hu"><span>nyereményjáték</span><span class="dim">8 éves a bolt, 1 éves a momoko vintage. ezt ünnepeljük!</span></p>
-      <p class="label pair" data-lang="en"><span>birthday giveaway</span><span class="dim">the shop is 8, momoko vintage is 1. let's celebrate!</span></p>
+      <div data-lang="hu"><h2 class="hl fit" aria-label="nyereményjáték"><span class="k" aria-hidden="true">nyereményjáték</span></h2><p class="sub">8 éves a bolt, 1 éves a momoko vintage. ezt ünnepeljük!</p></div>
+      <div data-lang="en"><h2 class="hl fit" aria-label="giveaway"><span class="k" aria-hidden="true">giveaway</span></h2><p class="sub">the shop is 8, momoko vintage is 1. let's celebrate!</p></div>
     </div>
     <div>
       <h1 class="decade" aria-label="70s, 80s, 90s, y2k"><span class="k" id="decade" aria-hidden="true"></span></h1>
@@ -185,7 +195,6 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
     </div>
     <div class="foot">
       <span class="label scroll"><i></i><span data-lang="hu">görgess</span><span data-lang="en">scroll</span></span>
-      <span class="label dim">2026.12.</span>
     </div>
   </section>
 
@@ -385,6 +394,7 @@ function fit() {
   });
 }
 const prizeLetters = [...document.querySelectorAll('.big .k')].flatMap(letters);
+document.querySelectorAll('.hl .k').forEach(k => letters(k).forEach((s, i) => s.style.setProperty('--i', i)));
 
 /* scroll: colour of the section in the middle of the screen + scrubbed motion */
 const zones = [...document.querySelectorAll('[data-bg]')];
