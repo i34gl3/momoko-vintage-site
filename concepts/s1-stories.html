@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nyereményjáték – Momoko Vintage</title>
+<meta name="theme-color" content="#E8A33D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
 <style>
-/* SIMPLE 1: swipe stories. Five full-screen cards you swipe sideways (CSS scroll-snap), story-style progress bars,
-   parallax between cards, no page scrolling at all. */
+/* Swipe stories, kinetic. Five full-screen cards you swipe sideways (CSS scroll-snap). Everything moves:
+   letters rise and swell in with weight, a wave runs through the headline, the swipe itself leans the type (velocity skew),
+   digits roll like an odometer, the voucher floats and follows the pointer, a giant ghost ticker runs behind the date. */
 :root{--f:"Bricolage Grotesque","Bricolage",system-ui,sans-serif;--pad:clamp(20px,4.6vw,68px);--ink:#141413;--cream:#F0ECE4;
-  --e70:#E8A33D;--e80:#FF5C9A;--e90:#1E5B4F;--ey2k:#C3BDFF;--coral:#FF6F61}
+  --e70:#E8A33D;--e80:#FF5C9A;--e90:#1E5B4F;--ey2k:#C3BDFF;--coral:#FF6F61;--ez:cubic-bezier(.22,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 body{font:500 clamp(17px,1.5vw,21px)/1.45 var(--f);color:var(--ink);background:var(--ink);-webkit-font-smoothing:antialiased}
@@ -19,17 +21,24 @@ a{color:inherit}
 :focus-visible{outline:2.5px solid currentColor;outline-offset:4px}
 .logo{display:block;width:clamp(96px,10vw,130px);aspect-ratio:1200/368;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat}
 
+/* ---- kinetic letters: every headline is split into letters that rise and gain weight when its card arrives ---- */
+.sp{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:0 .06em .16em 0;margin:0 -.06em -.16em 0}
+.sp i{display:inline-block;font-style:normal;transform:translateY(118%);font-variation-settings:"wght" 200;
+  transition:transform .95s var(--ez) calc(var(--i) * 38ms + var(--d,0) * 1ms),font-variation-settings .95s var(--ez) calc(var(--i) * 38ms + var(--d,0) * 1ms)}
+.slide.on .sp i{transform:none;font-variation-settings:"wght" var(--w,800)}
+.fu{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ez) calc(var(--d,0) * 1ms),transform .8s var(--ez) calc(var(--d,0) * 1ms)}
+.slide.on .fu{opacity:1;transform:none}
+
 /* the deck */
-.deck{display:flex;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck{--v:0;display:flex;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .deck::-webkit-scrollbar{display:none}
 .slide{--o:0;flex:0 0 100vw;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;padding:clamp(88px,12vh,120px) var(--pad) clamp(84px,12vh,110px);display:flex;flex-direction:column;justify-content:center}
 .s1{background:var(--e70);animation:heroc 8s infinite}
 .s2{background:var(--coral)}.s3{background:var(--e80)}.s4{background:var(--e90);color:var(--cream)}.s5{background:var(--ey2k)}
 @keyframes heroc{0%,20%{background-color:var(--e70);color:var(--ink)}28%,45%{background-color:var(--e80);color:var(--ink)}53%,70%{background-color:var(--e90);color:var(--cream)}78%,95%{background-color:var(--ey2k);color:var(--ink)}100%{background-color:var(--e70);color:var(--ink)}}
-/* parallax: every slide gets --o (-1 left of screen, 0 on screen, 1 right of screen) */
-.px1{transform:translateX(calc(var(--o) * -26vw))}
-.px2{transform:translateX(calc(var(--o) * -12vw))}
-.fade{opacity:calc(1 - var(--o) * var(--o) * 1.2)}
+/* parallax between cards plus lean with the swipe speed (--v) */
+.px1{transform:translateX(calc(var(--o) * -30vw)) skewX(calc(var(--v) * -12deg))}
+.px2{transform:translateX(calc(var(--o) * -12vw)) skewX(calc(var(--v) * -8deg))}
 
 /* chrome: progress bars, floating pills, arrows */
 .bars{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));left:var(--pad);right:var(--pad);display:flex;gap:6px}
@@ -41,7 +50,8 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:56px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--cream);font:800 clamp(18px,1.6vw,22px)/1 var(--f);text-decoration:none;border:0;cursor:pointer;
   transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 0 0 7px rgb(20 20 19 / .16)}.btn:active{transform:scale(.97)}
-.btn svg{transition:transform .35s}.btn:hover svg{transform:translateX(5px)}
+.btn svg{animation:nudge 1.8s ease-in-out infinite}.btn:hover svg{animation:none;transform:translateX(5px)}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(7px)}}
 .cta-fix{position:fixed;z-index:20;left:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));background:var(--cream);color:var(--ink);box-shadow:0 8px 28px rgb(0 0 0 / .22);transition:opacity .3s,transform .4s,visibility .3s}
 .cta-fix.off{opacity:0;transform:translateY(24px);visibility:hidden}
 .nav{position:fixed;z-index:20;right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px}
@@ -58,35 +68,55 @@ a{color:inherit}
 .era span:nth-child(1){animation-delay:0s}.era span:nth-child(2){animation-delay:-6s}.era span:nth-child(3){animation-delay:-4s}.era span:nth-child(4){animation-delay:-2s}
 @keyframes era{0%{transform:translateY(160%);opacity:0;font-variation-settings:"wght" 200}3%{opacity:1}7%{transform:none;font-variation-settings:"wght" 800}22%{transform:none;opacity:1;font-variation-settings:"wght" 800}24.5%{opacity:0}29%,100%{transform:translateY(-170%);opacity:0;font-variation-settings:"wght" 200}}
 .ask{font-weight:800;font-stretch:80%;font-size:clamp(28px,4.4vw,60px);letter-spacing:-.03em;line-height:1;margin-bottom:18px}
-.swipe{position:absolute;right:var(--pad);top:50%;display:flex;align-items:center;gap:10px;font-weight:700;opacity:.8;animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+.swipe{position:absolute;right:var(--pad);top:50%;display:flex;align-items:center;gap:10px;font-weight:700;animation:nudge 1.8s ease-in-out infinite}
 @media(max-width:700px){.swipe{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  /* a weight wave runs through the headline once it has landed */
+  .s1.on h1 .sp i{animation:wave 3.8s ease-in-out calc(1.8s + var(--i) * 110ms) infinite}
+  @keyframes wave{0%,55%,100%{font-variation-settings:"wght" 800}28%{font-variation-settings:"wght" 260}}
+}
 
 /* 2 prize + voucher */
 .s2{justify-content:flex-start}
 .s2 .big{font-weight:800;font-stretch:75%;font-size:min(15vw,22vh);line-height:.85;letter-spacing:-.03em;white-space:nowrap}
-.s2 .big small{font-size:.26em;letter-spacing:0;margin-left:.15em}
+.s2 .big small{font-size:.26em;letter-spacing:0;margin-left:.15em;display:inline-block}
 .s2 .sub{font-weight:700;font-size:clamp(18px,2vw,28px);margin-top:1.5vh}
-.s2 img{position:absolute;right:4vw;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 74px);width:min(56vw,720px,calc((100svh - 330px) * 1.43));height:auto;transform:rotate(-5deg) translateX(calc(var(--o) * -16vw))}
-@media(max-width:700px){.s2 .big{font-size:min(22vw,16vh)}.s2 img{width:96vw;right:2vw;bottom:17vh}}
+.vw{position:absolute;right:4vw;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 74px);width:min(56vw,720px,calc((100svh - 330px) * 1.43));animation:bob 5.5s ease-in-out infinite}
+.vw img{display:block;width:100%;height:auto;--tx:0;--ty:0;transform:translateX(calc(var(--o) * -18vw)) rotate(calc(-5deg + var(--o) * 6deg)) perspective(1200px) rotateY(calc(var(--tx) * 9deg)) rotateX(calc(var(--ty) * -9deg));
+  opacity:0;transition:opacity .9s var(--ez) .5s}
+.s2.on .vw img{opacity:1}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+.ring{position:absolute;top:15vh;right:var(--pad);width:clamp(120px,14vw,200px);aspect-ratio:1;animation:spin 18s linear infinite}
+.ring svg{width:100%;height:100%;overflow:visible}.ring text{font:800 14px var(--f);font-stretch:80%;letter-spacing:.05em;fill:currentColor}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.s2 .big{font-size:min(22vw,16vh)}.vw{width:96vw;right:2vw;bottom:17vh}.ring{display:none}}
 
 /* 3 steps */
-.s3 .it{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,40px);align-items:center;padding:clamp(10px,2.4vh,26px) 0;border-top:1.5px solid rgb(20 20 19 / .25);
-  opacity:0;transform:translateX(60px);transition:opacity .7s cubic-bezier(.2,.7,.1,1),transform .7s cubic-bezier(.2,.7,.1,1)}
-.s3 .it:last-child{border-bottom:1.5px solid rgb(20 20 19 / .25)}
-.s3.on .it{opacity:1;transform:none}.s3.on .it:nth-child(2){transition-delay:.12s}.s3.on .it:nth-child(3){transition-delay:.24s}
+.s3 .it{position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,40px);align-items:center;padding:clamp(10px,2.4vh,26px) 0}
+.s3 .it::before,.s3 .it:last-child::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:rgb(20 20 19 / .3);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ez) calc(var(--d,0) * 1ms)}
+.s3 .it::before{top:0}.s3 .it:last-child::after{bottom:0}
+.s3.on .it::before,.s3.on .it:last-child::after{transform:none}
 .s3 em{font:800 clamp(56px,11vw,150px)/.8 var(--f);font-style:normal;font-stretch:75%;letter-spacing:-.03em}
 .s3 p{font-weight:800;font-stretch:82%;font-size:clamp(26px,4.6vw,66px);line-height:1;letter-spacing:-.03em}
+.s3 .kin{--w:800}
 .s3 small{display:block;margin-top:8px;font-size:clamp(16px,1.5vw,20px);font-weight:600;letter-spacing:0;font-stretch:100%}
 
 /* 4 dates + countdown */
+.s4 .mqw{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) translateX(calc(var(--o) * -40vw));pointer-events:none}
+.s4 .mq{display:flex;width:max-content;animation:mq 26s linear infinite}
+.s4 .mq span{font:800 min(34vh,40vw)/1 var(--f);font-stretch:75%;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2px rgb(240 236 228 / .13);padding-right:.35em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.s4 .in{position:relative}
 .s4 .mon{font-weight:800;font-stretch:82%;font-size:clamp(24px,3.4vw,46px);line-height:1}
-.s4 .day{font-weight:800;font-stretch:75%;font-size:min(34vw,36vh);line-height:.85;letter-spacing:-.04em;margin:.02em 0 .04em -.03em}
+.s4 .day{font-weight:800;font-stretch:75%;font-size:min(34vw,34vh);line-height:.85;letter-spacing:-.04em;margin:.02em 0 .04em -.03em}
 .s4 .time{font-weight:700;font-size:clamp(18px,2vw,28px)}
 .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,28px);margin-top:3vh;max-width:760px}
 .clock div{border-top:2px solid currentColor;padding-top:8px}
-.clock b{display:block;font:800 clamp(40px,7vw,88px)/.95 var(--f);font-stretch:75%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--e70)}
-.clock span{font-weight:700;font-size:15px}
+.clock b{display:flex;font:800 clamp(40px,7vw,88px)/1 var(--f);font-stretch:75%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--e70)}
+.cd-d{display:block;height:1em;overflow:hidden}
+.cd-col{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.3,1.15,.5,1)}
+.cd-col > span{display:block;height:1em}
+.clock span.u{font-weight:700;font-size:15px}
 .s4 .ics{display:inline-block;margin-top:10px;font-weight:700;min-height:44px;line-height:44px;text-underline-offset:4px}
 
 /* 5 go + rules */
@@ -94,13 +124,14 @@ a{color:inherit}
 .s5 .go{font-weight:800;font-stretch:75%;font-size:clamp(40px,8vw,110px);letter-spacing:-.03em;line-height:.9;margin-bottom:3vh}
 .rules{margin-top:5vh;max-width:1100px}
 .rules h2{font-weight:800;font-stretch:80%;font-size:clamp(24px,2.6vw,36px);margin-bottom:10px}
-.rl{display:grid;grid-template-columns:minmax(120px,12rem) 1fr;gap:4px 22px;padding:12px 0;border-top:1.5px solid rgb(20 20 19 / .22)}
+.rl{display:grid;grid-template-columns:44px minmax(110px,11rem) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1.5px solid rgb(20 20 19 / .22)}
+.rl .n{font-weight:700;opacity:.55}
 .rl h3{font-weight:800;font-stretch:85%;font-size:clamp(17px,1.5vw,21px)}
 .rl p{font-size:clamp(15px,1.15vw,17px);line-height:1.5}
 .rl a{font-weight:700}
 .foot{margin-top:18px;font-weight:700;font-size:14px;padding-bottom:30px}
-@media(max-width:700px){.rl{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.era span:first-child{transform:none;opacity:1}.s3 .it{opacity:1;transform:none}}
+@media(max-width:700px){.rl{grid-template-columns:36px 1fr}.rl p{grid-column:1 / -1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.era span:first-child{transform:none;opacity:1}.sp i{transform:none;font-variation-settings:"wght" var(--w,800)}.fu,.vw img{opacity:1;transform:none}.s3 .it::before,.s3 .it:last-child::after{transform:none}}
 </style>
 </head>
 <body>
@@ -111,51 +142,53 @@ a{color:inherit}
 <main class="deck" id="deck">
 
 <section class="slide s1" aria-label="nyereményjáték">
-  <h1 class="px2" data-hu="nyereményjáték" data-en="giveaway">nyereményjáték</h1>
+  <h1 class="px2 kin" data-hu="nyereményjáték" data-en="giveaway">nyereményjáték</h1>
   <div class="stage px1" aria-hidden="true"><div class="era"><span>70s</span><span>80s</span><span>90s</span><span>y2k</span></div></div>
-  <p class="ask px2" data-hu="te melyik vagy?" data-en="which one are you?">te melyik vagy?</p>
-  <p class="swipe" aria-hidden="true"><span data-hu="húzd" data-en="swipe">húzd</span><svg width="26" height="16" viewBox="0 0 26 16"><path d="M0 8h24M17 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></p>
+  <p class="ask px2 kin" style="--d:700" data-hu="te melyik vagy?" data-en="which one are you?">te melyik vagy?</p>
+  <p class="swipe fu" style="--d:1300" aria-hidden="true"><span data-hu="húzd" data-en="swipe">húzd</span><svg width="26" height="16" viewBox="0 0 26 16"><path d="M0 8h24M17 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></p>
 </section>
 
 <section class="slide s2" aria-label="a nyeremény">
   <div class="px2">
-    <div class="big">3×10 000<small>Ft</small></div>
-    <p class="sub" data-hu="ajándékutalvány, 3 nyertes" data-en="gift vouchers, 3 winners">ajándékutalvány, 3 nyertes</p>
+    <div class="big"><span class="kin" data-hu="3×10 000" data-en="3×10 000">3×10 000</span><small class="fu" style="--d:700">Ft</small></div>
+    <p class="sub fu" style="--d:500" data-hu="ajándékutalvány, 3 nyertes" data-en="gift vouchers, 3 winners">ajándékutalvány, 3 nyertes</p>
   </div>
-  <img id="vimg" src="img/voucher-hu.webp" data-src-hu="img/voucher-hu.webp" data-src-en="img/voucher-en.webp" width="1440" height="1005" alt="Momoko Vintage gift voucher">
+  <div class="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="ring" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0"/></defs><text><textPath href="#ring" textLength="496">3 × 10 000 Ft / gift card / ajándékutalvány / </textPath></text></svg></div>
+  <div class="vw"><img id="vimg" src="img/voucher-hu.webp" data-src-hu="img/voucher-hu.webp" data-src-en="img/voucher-en.webp" width="1440" height="1005" alt="Momoko Vintage gift voucher"></div>
 </section>
 
 <section class="slide s3" aria-label="így játszhatsz">
   <div class="px2">
-    <div class="it"><em>1</em><p data-hu="kövesd a @momoko_vintage oldalt" data-en="follow @momoko_vintage">kövesd a @momoko_vintage oldalt</p></div>
-    <div class="it"><em>2</em><p data-hu="lájkold a játék posztját" data-en="like the giveaway post">lájkold a játék posztját</p></div>
-    <div class="it"><em>3</em><p><span data-hu="kommenteld az érád, és jelölj meg egy barátot" data-en="comment your era and tag a friend">kommenteld az érád, és jelölj meg egy barátot</span><small data-hu="minden új barát új kommentben újabb esély" data-en="every new friend in a new comment is another chance">minden új barát új kommentben újabb esély</small></p></div>
+    <div class="it"><em class="kin" data-hu="1" data-en="1">1</em><p class="kin" style="--d:150" data-hu="kövesd a @momoko_vintage oldalt" data-en="follow @momoko_vintage">kövesd a @momoko_vintage oldalt</p></div>
+    <div class="it" style="--d:200"><em class="kin" style="--d:200" data-hu="2" data-en="2">2</em><p class="kin" style="--d:350" data-hu="lájkold a játék posztját" data-en="like the giveaway post">lájkold a játék posztját</p></div>
+    <div class="it" style="--d:400"><em class="kin" style="--d:400" data-hu="3" data-en="3">3</em><p><span class="kin" style="--d:550" data-hu="kommenteld az érád, és jelölj meg egy barátot" data-en="comment your era and tag a friend">kommenteld az érád, és jelölj meg egy barátot</span><small class="fu" style="--d:1100" data-hu="minden új barát új kommentben újabb esély" data-en="every new friend in a new comment is another chance">minden új barát új kommentben újabb esély</small></p></div>
   </div>
 </section>
 
 <section class="slide s4" aria-label="sorsolás">
-  <div class="px2">
-    <p class="mon" data-hu="december" data-en="december">december</p>
-    <p class="day">18</p>
-    <p class="time" data-hu="18:00, sorsolás instagram storyban" data-en="18:00, draw on instagram stories">18:00, sorsolás instagram storyban</p>
-    <div class="clock" role="timer">
-      <div><b id="cd">00</b><span data-hu="nap" data-en="days">nap</span></div><div><b id="ch">00</b><span data-hu="óra" data-en="hours">óra</span></div>
-      <div><b id="cm">00</b><span data-hu="perc" data-en="min">perc</span></div><div><b id="cs">00</b><span data-hu="mp" data-en="sec">mp</span></div>
+  <div class="mqw" aria-hidden="true"><div class="mq"><span>12.18.</span><span>12.18.</span><span>12.18.</span><span>12.18.</span><span>12.18.</span><span>12.18.</span><span>12.18.</span><span>12.18.</span></div></div>
+  <div class="px2 in">
+    <p class="mon kin" data-hu="december" data-en="december">december</p>
+    <p class="day kin" style="--d:200" data-hu="18" data-en="18">18</p>
+    <p class="time fu" style="--d:700" data-hu="18:00, sorsolás instagram storyban" data-en="18:00, draw on instagram stories">18:00, sorsolás instagram storyban</p>
+    <div class="clock fu" style="--d:900" role="timer" aria-label="countdown">
+      <div><b id="cd">00</b><span class="u" data-hu="nap" data-en="days">nap</span></div><div><b id="ch">00</b><span class="u" data-hu="óra" data-en="hours">óra</span></div>
+      <div><b id="cm">00</b><span class="u" data-hu="perc" data-en="min">perc</span></div><div><b id="cs">00</b><span class="u" data-hu="mp" data-en="sec">mp</span></div>
     </div>
-    <a class="ics" id="ics" download="momoko-sorsolas.ics" href="#" data-hu="naptárba" data-en="add to calendar">naptárba</a>
+    <a class="ics fu" style="--d:1100" id="ics" download="momoko-sorsolas.ics" href="#" data-hu="naptárba" data-en="add to calendar">naptárba</a>
   </div>
 </section>
 
 <section class="slide s5" aria-label="szabályok">
-  <a class="btn go-btn" href="https://www.instagram.com/momoko_vintage/" rel="noopener" style="align-self:flex-start;margin-bottom:3vh"><span data-hu="játssz az instagramon" data-en="enter on instagram">játssz az instagramon</span><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="fu" style="align-self:flex-start;margin-bottom:3vh"><a class="btn" href="https://www.instagram.com/momoko_vintage/" rel="noopener"><span data-hu="játssz az instagramon" data-en="enter on instagram">játssz az instagramon</span><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></div>
   <div class="rules">
-    <h2 data-hu="játékszabályzat" data-en="giveaway rules">játékszabályzat</h2>
+    <h2 class="kin" style="--w:800" data-hu="játékszabályzat" data-en="giveaway rules">játékszabályzat</h2>
   <div class="rl"><span class="n">01</span><h3 data-hu="Szervező" data-en="Organiser">Szervező</h3><p><span data-hu="Momoko Vintage, 1088 Budapest, Krúdy utca 9." data-en="Momoko Vintage, Krúdy utca 9, 1088 Budapest.">Momoko Vintage, 1088 Budapest, Krúdy utca 9.</span> <a href="mailto:info@momokovintage.com">info@momokovintage.com</a></p></div>
   <div class="rl"><span class="n">02</span><h3 data-hu="Ki játszhat" data-en="Who can play">Ki játszhat</h3><p data-hu="18 éven felüli személy." data-en="Anyone aged 18 or over.">18 éven felüli személy.</p></div>
   <div class="rl"><span class="n">03</span><h3 data-hu="Részvétel" data-en="How to enter">Részvétel</h3><p data-hu="Kövesd a @momoko_vintage oldalt, lájkold a játék posztját, és kommentben írd meg az érádat (70s / 80s / 90s / y2k) és jelölj meg egy barátot. Minden új barát új kommentben újabb esély." data-en="Follow @momoko_vintage, like the giveaway post, and comment your era (70s / 80s / 90s / y2k) and tag a friend. Every new friend in a new comment is another chance.">Kövesd a @momoko_vintage oldalt, lájkold a játék posztját, és kommentben írd meg az érádat (70s / 80s / 90s / y2k) és jelölj meg egy barátot. Minden új barát új kommentben újabb esély.</p></div>
   <div class="rl"><span class="n">04</span><h3 data-hu="Nyeremény" data-en="Prize">Nyeremény</h3><p data-hu="3 db 10 000 Ft értékű ajándékutalvány, a Krúdy u. 9. alatti boltban váltható be 2027. január 31-ig, egy vásárlás során. Készpénzre nem váltható, maradékösszeg nem jár vissza." data-en="3 gift vouchers worth 10,000 HUF each, redeemable at the shop (Krúdy u. 9) by January 31, 2027, in a single purchase. Not exchangeable for cash, no change is given.">3 db 10 000 Ft értékű ajándékutalvány, a Krúdy u. 9. alatti boltban váltható be 2027. január 31-ig, egy vásárlás során. Készpénzre nem váltható, maradékösszeg nem jár vissza.</p></div>
   <div class="rl"><span class="n">05</span><h3 data-hu="Sorsolás" data-en="Draw">Sorsolás</h3><p data-hu="2026. december 18-án 18:00-kor, véletlenszerű online sorsolóval a jogosult kommentek közül. Az eredményt instagram storyban tesszük közzé. 3 nyertest és 2 pótnyertest sorsolunk; a nyertes 72 órán belül jelentkezzen, különben a pótnyertes lép a helyére." data-en="On December 18, 2026 at 18:00, with a random online picker from all valid comments. The result is shared on Instagram stories. 3 winners and 2 reserves are drawn; a winner must reply within 72 hours, otherwise a reserve takes their place.">2026. december 18-án 18:00-kor, véletlenszerű online sorsolóval a jogosult kommentek közül. Az eredményt instagram storyban tesszük közzé. 3 nyertest és 2 pótnyertest sorsolunk; a nyertes 72 órán belül jelentkezzen, különben a pótnyertes lép a helyére.</p></div>
-    <p class="foot">momoko vintage, 1088 budapest, krúdy utca 9.</p>
+    <p class="foot fu" style="--d:900">momoko vintage, 1088 budapest, krúdy utca 9.</p>
   </div>
 </section>
 </main>
@@ -165,42 +198,74 @@ a{color:inherit}
 
 <script type="module">
 import { lang, countdown, pad } from './common.js';
-lang();
+const root = document.documentElement;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+
+/* split every .kin headline into rising letters; rebuilt whenever the language changes */
+function split(el) {
+  const l = root.lang === 'en' ? 'en' : 'hu';
+  const text = el.dataset[l] ?? el.dataset.hu ?? el.textContent;
+  el.setAttribute('aria-label', text); el.textContent = '';
+  let i = 0;
+  text.split(/(\s+)/).forEach(tok => {
+    if (!tok) return;
+    if (/^\s+$/.test(tok)) { el.append(' '); return; }
+    const w = document.createElement('span'); w.className = 'sp'; w.setAttribute('aria-hidden', 'true');
+    [...tok].forEach(ch => { const c = document.createElement('i'); c.textContent = ch; c.style.setProperty('--i', i++); w.appendChild(c); });
+    el.appendChild(w);
+  });
+}
 const vimg = document.getElementById('vimg');
-document.addEventListener('lang', e => { vimg.src = vimg.dataset['src' + (e.detail === 'en' ? 'En' : 'Hu')]; });
-countdown(({ d, h, m, s }) => { cd.textContent = pad(d); ch.textContent = pad(h); cm.textContent = pad(m); cs.textContent = pad(s); });
+document.addEventListener('lang', e => {
+  vimg.src = vimg.dataset['src' + (e.detail === 'en' ? 'En' : 'Hu')];
+  document.querySelectorAll('.kin').forEach(split);
+});
+lang();
+document.querySelectorAll('.rl').forEach((r, i) => { r.classList.add('fu'); r.style.setProperty('--d', 250 + i * 90); });
+
+/* odometer countdown: every digit is a column that rolls, staggered right to left */
+const rows = { d: cd, h: ch, m: cm, s: cs };
+Object.values(rows).forEach(r => { r.textContent = ''; for (let k = 0; k < 2; k++) r.insertAdjacentHTML('beforeend', '<span class="cd-d"><span class="cd-col">' + [0,1,2,3,4,5,6,7,8,9].map(n => `<span>${n}</span>`).join('') + '</span></span>'); });
+let first = true;
+const setCd = (row, v) => [...pad(v)].forEach((ch, i) => { const col = row.children[i].firstChild; col.style.transitionDelay = (first ? 0 : (1 - i) * 90) + 'ms'; col.style.transform = `translateY(${-(+ch)}em)`; });
+countdown(({ d, h, m, s }) => { setCd(rows.d, d); setCd(rows.h, h); setCd(rows.m, m); setCd(rows.s, s); first = false; });
 const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Momoko Vintage//EN\r\nBEGIN:VEVENT\r\nUID:giveaway-2026@momokovintage.com\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261218T170000Z\r\nDTEND:20261218T173000Z\r\nSUMMARY:Momoko Vintage nyeremenyjatek sorsolas / giveaway draw\r\nEND:VEVENT\r\nEND:VCALENDAR';
 document.getElementById('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
 
-/* deck: parallax offsets, story progress bars, navigation */
+/* deck: parallax offsets, swipe velocity, story progress bars, navigation */
 const deck = document.getElementById('deck'), slides = [...deck.children], bars = [...document.querySelectorAll('.bars i')];
 const prev = document.getElementById('prev'), next = document.getElementById('next'), ctaFix = document.getElementById('ctaFix');
-let cur = 0;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = -1, lastX = 0, vel = 0, decaying = false;
 function update() {
   const w = deck.clientWidth, x = deck.scrollLeft, p = x / w;
-  slides.forEach((s, i) => { s.style.setProperty('--o', (i - p).toFixed(3)); });
-  bars.forEach((b, i) => b.style.setProperty('--f', Math.max(0, Math.min(1, p - i + 1)).toFixed(3)));
+  const dv = (x - lastX) / w; lastX = x; if (!still) vel += (clamp(dv * 14, -1, 1) - vel) * .35;
+  deck.style.setProperty('--v', vel.toFixed(3));
+  slides.forEach((s, i) => s.style.setProperty('--o', (i - p).toFixed(3)));
+  bars.forEach((b, i) => b.style.setProperty('--f', clamp(p - i + 1).toFixed(3)));
   const idx = Math.round(p);
   if (idx !== cur) { cur = idx; slides.forEach((s, i) => s.classList.toggle('on', i === cur)); }
   document.body.style.setProperty('--bar', cur === 3 ? 'var(--cream)' : 'var(--ink)');
   prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
   ctaFix.classList.toggle('off', cur === 0 || cur === slides.length - 1);
+  if (!decaying && Math.abs(vel) > .002) { decaying = true; requestAnimationFrame(decay); }
 }
-const go = d => { const i = Math.max(0, Math.min(slides.length - 1, cur + d)); deck.scrollTo({ left: i * deck.clientWidth, behavior: 'smooth' }); };
+function decay() { vel *= .88; if (Math.abs(vel) < .002) { vel = 0; decaying = false; deck.style.setProperty('--v', 0); return; } deck.style.setProperty('--v', vel.toFixed(3)); requestAnimationFrame(decay); }
+const go = d => { const i = clamp(cur + d, 0, slides.length - 1); deck.scrollTo({ left: i * deck.clientWidth, behavior: 'smooth' }); };
 deck.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
 prev.onclick = () => go(-1); next.onclick = () => go(1);
 addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
-/* mouse wheel / trackpad: one card per gesture (vertical wheel moves sideways); the rules card keeps its own vertical scroll */
 let lock = 0;
 deck.addEventListener('wheel', e => {
   const inner = e.target.closest('.s5');
   if (inner && Math.abs(e.deltaY) > Math.abs(e.deltaX) && inner.scrollHeight > inner.clientHeight + 4) { const atTop = inner.scrollTop <= 0 && e.deltaY < 0, atEnd = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 2 && e.deltaY > 0; if (!atTop && !atEnd) return; }
-  const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* native sideways swipe */
-  e.preventDefault(); if (Date.now() < lock || Math.abs(d) < 8) return; lock = Date.now() + 650; go(d > 0 ? 1 : -1);
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  e.preventDefault(); if (Date.now() < lock || Math.abs(e.deltaY) < 8) return; lock = Date.now() + 650; go(e.deltaY > 0 ? 1 : -1);
 }, { passive: false });
+/* the voucher leans toward the pointer */
+if (!still) addEventListener('pointermove', e => { vimg.style.setProperty('--tx', ((e.clientX / innerWidth - .5) * 2).toFixed(3)); vimg.style.setProperty('--ty', ((e.clientY / innerHeight - .5) * 2).toFixed(3)); }, { passive: true });
 addEventListener('resize', update);
-update(); slides[0].classList.add('on');
+update();
 </script>
 </body>
 </html>
