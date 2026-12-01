@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept A – hue dial</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<style>
+/* CONCEPT A: no WebGL. Pure CSS scroll-driven animation (animation-timeline), @property, oklch,
+   view transitions for the language switch. One hue dial turns with the scroll and recolours everything. */
+@property --h{syntax:"<number>";inherits:true;initial-value:70}
+@property --c{syntax:"<number>";inherits:true;initial-value:.17}
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+:root{
+  --f:"Bricolage Grotesque","Bricolage",system-ui,sans-serif;
+  --pad:clamp(18px,4.4vw,64px);
+  --bg:oklch(.86 var(--c) var(--h));
+  --fg:oklch(.2 .05 var(--h));
+  --acc:oklch(.62 .24 calc(var(--h) + 150));
+  animation:dial linear both;animation-timeline:scroll(root);
+}
+@keyframes dial{
+  0%{--h:70;--c:.17}   /* 70s amber */
+  22%{--h:350;--c:.19} /* 80s pink */
+  45%{--h:170;--c:.12} /* 90s green */
+  68%{--h:285;--c:.15} /* y2k lilac */
+  84%{--h:30;--c:.2}   /* coral */
+  100%{--h:70;--c:.17}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:500 clamp(16px,1.5vw,20px)/1.45 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html:not([lang=en]) [data-l=en],html[lang=en] [data-l=hu]{display:none}
+a{color:inherit}
+
+/* header: plain, scrolls away */
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);z-index:5;font-weight:700}
+header b{font-weight:800;font-stretch:75%;font-size:28px;letter-spacing:-.025em}
+header button{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:99px;padding:6px 16px;cursor:pointer}
+
+/* 1 hero: weight and width of the word follow the scroll */
+.hero{min-height:100svh;display:grid;align-content:center;padding:100px var(--pad) 60px;view-transition-name:hero}
+.hero h1{font-weight:800;font-stretch:75%;font-size:min(23vw,34vh);line-height:.84;letter-spacing:-.025em;
+  animation:wt linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+@keyframes wt{from{font-variation-settings:"wght" 800,"wdth" 75}to{font-variation-settings:"wght" 200,"wdth" 100;transform:translateX(-4vw)}}
+.era{position:relative;height:1.05em;font:800 min(18vw,26vh)/1 var(--f);font-stretch:75%;letter-spacing:-.025em;color:var(--acc);overflow:hidden}
+.era span{position:absolute;inset:0;transform:translateY(105%);animation:era 6s var(--e,steps(1)) infinite}
+.era span:nth-child(1){animation-delay:0s}.era span:nth-child(2){animation-delay:1.5s}.era span:nth-child(3){animation-delay:3s}.era span:nth-child(4){animation-delay:4.5s}
+@keyframes era{0%{transform:translateY(105%)}4%,22%{transform:none}26%,100%{transform:translateY(-105%)}}
+.hero p{margin-top:2vh;font-size:clamp(20px,2.4vw,32px);font-weight:600;max-width:24ch}
+.cue{position:absolute;left:var(--pad);bottom:24px;font-weight:700;display:flex;gap:10px;align-items:center}
+.cue i{width:2px;height:34px;background:currentColor;transform-origin:top;animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 2 prize: a circle opens as it enters; the numerals grow with the scroll */
+.prize{height:240svh;position:relative}
+.prize .st{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:0 var(--pad);background:var(--fg);color:var(--bg);
+  clip-path:circle(var(--r,4%) at 50% 50%);animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes open{from{clip-path:circle(2% at 50% 50%)}to{clip-path:circle(80% at 50% 50%)}}
+.prize h2{font-weight:800;font-stretch:75%;font-size:min(26vw,38vh);line-height:.85;letter-spacing:-.025em;white-space:nowrap;
+  animation:grow linear both;animation-timeline:view();animation-range:entry 30% cover 70%}
+@keyframes grow{from{transform:scale(.35) rotate(-6deg);font-variation-settings:"wght" 200}to{transform:none;font-variation-settings:"wght" 800}}
+.prize small{display:block;text-align:center;font-size:clamp(20px,2.6vw,36px);font-weight:600;margin-top:2vh}
+
+/* 3 how: cards stack and shrink as the next one arrives */
+.how{padding:16vh var(--pad) 10vh}
+.how h3{font-weight:700;font-size:clamp(16px,1.4vw,20px);margin-bottom:5vh}
+.card{position:sticky;top:12vh;display:grid;grid-template-columns:auto 1fr;gap:3vw;align-items:start;padding:clamp(22px,4vw,56px);margin-bottom:6vh;min-height:42vh;border-radius:28px;
+  background:oklch(.93 .09 calc(var(--h) + var(--o)));color:oklch(.22 .05 calc(var(--h) + var(--o)));
+  animation:sink linear both;animation-timeline:view();animation-range:exit-crossing 0% exit 100%;transform-origin:50% 0}
+.card:nth-of-type(1){--o:40}.card:nth-of-type(2){--o:110}.card:nth-of-type(3){--o:200}
+@keyframes sink{to{transform:scale(.9);filter:brightness(.92)}}
+.card em{font:800 clamp(60px,12vw,170px)/.8 var(--f);font-style:normal;font-stretch:75%;letter-spacing:-.025em}
+.card p{font-weight:700;font-stretch:85%;font-size:clamp(28px,5vw,72px);line-height:1;letter-spacing:-.035em}
+.card small{display:block;margin-top:14px;font-size:clamp(16px,1.6vw,22px);font-weight:500;letter-spacing:0;line-height:1.35}
+
+/* 4 dates: sideways run on the vertical scroll */
+.dates{height:320svh}
+.dates .st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;background:var(--acc);color:var(--fg)}
+.run{display:flex;gap:10vw;padding:0 var(--pad);width:max-content;animation:run linear both;animation-timeline:view();animation-range:contain 0% contain 100%}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw))}}
+.run div{white-space:nowrap}
+.run b{display:block;font:800 min(34vw,48vh)/.85 var(--f);font-stretch:75%;letter-spacing:-.04em}
+.run span{display:block;font-weight:700;font-size:clamp(20px,2.4vw,32px);margin-top:12px}
+
+/* 5 countdown */
+.count{min-height:100svh;display:grid;align-content:center;padding:12vh var(--pad)}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw}
+.clock b{display:block;font:800 min(20vw,32vh)/.95 var(--f);font-stretch:75%;letter-spacing:-.025em;font-variant-numeric:tabular-nums;
+  animation:rise linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
+.clock div:nth-child(2) b{animation-range:entry 20% entry 100%}.clock div:nth-child(3) b{animation-range:entry 30% entry 110%}.clock div:nth-child(4) b{animation-range:entry 40% entry 120%}
+@keyframes rise{from{transform:translateY(40%) skewY(8deg);opacity:0}to{transform:none;opacity:1}}
+.clock span{font-weight:700}
+@media(max-width:700px){.clock{grid-template-columns:1fr 1fr;row-gap:3vh}}
+
+/* 6 end */
+.end{min-height:100svh;display:grid;align-content:space-between;padding:12vh var(--pad) 28px;background:var(--fg);color:var(--bg)}
+.end a.go{font:800 min(15vw,24vh)/.9 var(--f);font-stretch:75%;letter-spacing:-.025em;text-decoration:none;display:block;transition:letter-spacing .5s,font-variation-settings .5s}
+.end a.go:hover{letter-spacing:-.02em;font-variation-settings:"wght" 400}
+.end nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700}
+
+/* language switch cross-fades the page */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+
+@supports not (animation-timeline:scroll()){
+  .prize,.dates{height:auto}.prize .st,.dates .st{position:static;height:auto;clip-path:none;padding:12vh var(--pad)}.run{animation:none;flex-direction:column;gap:6vh}.card{position:static}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important}.era span:first-child{transform:none}.prize,.dates{height:auto}.prize .st,.dates .st{position:static;height:auto;clip-path:none;padding:12vh var(--pad)}.run{flex-direction:column;gap:6vh}}
+</style>
+</head>
+<body>
+<header><b>momoko</b><button id="lang" type="button">en</button></header>
+
+<section class="hero">
+  <h1 data-hu="nyeremény­játék" data-en="giveaway">nyeremény­játék</h1>
+  <div class="era" aria-hidden="true"><span>70s</span><span>80s</span><span>90s</span><span>y2k</span></div>
+  <p data-hu="8 éves a bolt, 1 éves a momoko vintage. te melyik vagy?" data-en="the shop is 8, momoko vintage is 1. which one are you?">8 éves a bolt, 1 éves a momoko vintage. te melyik vagy?</p>
+  <div class="cue"><i></i><span data-hu="görgess" data-en="scroll">görgess</span></div>
+</section>
+
+<section class="prize"><div class="st"><div>
+  <h2>3×10 000</h2>
+  <small data-hu="forintos ajándékutalvány, három nyertes" data-en="HUF gift vouchers, three winners">forintos ajándékutalvány, három nyertes</small>
+</div></div></section>
+
+<section class="how">
+  <h3 data-hu="így játszhatsz" data-en="how to enter">így játszhatsz</h3>
+  <div class="card"><em>1</em><p data-hu="kövesd a @momoko_vintage oldalt" data-en="follow @momoko_vintage">kövesd a @momoko_vintage oldalt</p></div>
+  <div class="card"><em>2</em><p data-hu="lájkold a játék posztját" data-en="like the giveaway post">lájkold a játék posztját</p></div>
+  <div class="card"><em>3</em><p><span data-hu="kommenteld az érát, és jelöld meg, kivel jönnél válogatni" data-en="comment your era and tag who you'd shop with">kommenteld az érát, és jelöld meg, kivel jönnél válogatni</span><small data-hu="minden új barát új kommentben újabb esély" data-en="every new friend in a new comment is another chance">minden új barát új kommentben újabb esély</small></p></div>
+</section>
+
+<section class="dates"><div class="st"><div class="run">
+  <div><b>12.18.</b><span data-hu="sorsolás 18:00" data-en="draw 18:00">sorsolás 18:00</span></div>
+  <div><b>01.31.</b><span data-hu="beváltható" data-en="redeemable">beváltható</span></div>
+  <div><b data-hu="hajrá!" data-en="go!">hajrá!</b></div>
+</div></div></section>
+
+<section class="count">
+  <p style="font-weight:700;margin-bottom:3vh" data-hu="a sorsolásig" data-en="until the draw">a sorsolásig</p>
+  <div class="clock" role="timer">
+    <div><b id="cd">00</b><span data-hu="nap" data-en="days">nap</span></div><div><b id="ch">00</b><span data-hu="óra" data-en="hours">óra</span></div>
+    <div><b id="cm">00</b><span data-hu="perc" data-en="min">perc</span></div><div><b id="cs">00</b><span data-hu="mp" data-en="sec">mp</span></div>
+  </div>
+</section>
+
+<section class="end">
+  <a class="go" href="https://www.instagram.com/momoko_vintage/" data-hu="játssz az instagramon →" data-en="enter on instagram →">játssz az instagramon →</a>
+  <nav><a href="/nyeremenyjatek/" data-hu="játékszabályzat" data-en="giveaway rules">játékszabályzat</a><span>momoko vintage, 1088 budapest, krúdy utca 9.</span></nav>
+</section>
+
+<script type="module">
+import { lang, countdown, pad } from './common.js';
+lang();
+countdown(({ d, h, m, s }) => { cd.textContent = pad(d); ch.textContent = pad(h); cm.textContent = pad(m); cs.textContent = pad(s); });
+</script>
+</body>
+</html>

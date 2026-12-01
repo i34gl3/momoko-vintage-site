@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept C – three vouchers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+/* CONCEPT C: three real 3D gift vouchers (three.js, physical material, environment light, confetti).
+   The camera flies along a path with the scroll, the vouchers fan, flip and stack, and the page background
+   and ink colour glide between eras in sync. DOM text sits on top and changes colour with the scene. */
+:root{--f:"Bricolage Grotesque","Bricolage",system-ui,sans-serif;--pad:clamp(18px,4.4vw,64px);--bg:#E8A33D;--fg:#141413}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:600 clamp(16px,1.5vw,20px)/1.4 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+main,header{position:relative;z-index:2}
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad)}
+header b{font:800 28px var(--f);font-stretch:75%;letter-spacing:-.025em}
+header button{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:99px;padding:6px 16px;cursor:pointer}
+section{min-height:130svh;padding:110px var(--pad) 60px;display:flex;flex-direction:column}
+.big{font-family:var(--f);font-weight:800;font-stretch:75%;letter-spacing:-.025em;line-height:.86;white-space:nowrap}
+.big .k{display:inline-flex;overflow:hidden;padding:.04em 0 .12em;margin-bottom:-.12em}
+.big .k i{font-style:normal;display:inline-block;transform:translateY(calc((1 - var(--k,1)) * 110%));font-variation-settings:"wght" calc(200 + 600 * var(--k,1))}
+.s1{justify-content:flex-start}
+.s1 .big{font-size:min(18.5vw,26vh)}
+.sub{margin-top:2.5vh;font-size:clamp(20px,2.4vw,32px);max-width:22ch;font-weight:600}
+.s2{justify-content:flex-end;align-items:flex-start}
+.s2 .big{font-size:min(24vw,34vh)}
+.lab{font-weight:700;margin-bottom:2vh}
+.s3{justify-content:center;align-items:flex-end;text-align:right}
+.s3 .steps{max-width:min(560px,92vw);display:grid;gap:3vh}
+.s3 p.st{font-weight:800;font-stretch:80%;font-size:clamp(30px,4.6vw,64px);line-height:.98;letter-spacing:-.04em;opacity:var(--k,1);transform:translateY(calc((1 - var(--k,1)) * 30px))}
+.s3 small{display:block;font-size:clamp(16px,1.5vw,20px);font-weight:600;letter-spacing:0;margin-top:1vh;line-height:1.35}
+.s4{justify-content:center}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw;margin-top:2vh}
+.clock b{display:block;font:800 min(18vw,28vh)/.95 var(--f);font-stretch:75%;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.dates{display:flex;gap:4vw;flex-wrap:wrap;margin-top:4vh;font-weight:800;font-stretch:80%;font-size:clamp(34px,6vw,88px);letter-spacing:-.04em;line-height:1}
+.dates small{display:block;font-size:clamp(16px,1.5vw,20px);font-weight:600;letter-spacing:0}
+@media(max-width:700px){.clock{grid-template-columns:1fr 1fr;row-gap:3vh}}
+.s5{justify-content:space-between;min-height:100svh}
+.go{font:800 min(15vw,24vh)/.9 var(--f);font-stretch:75%;letter-spacing:-.025em;text-decoration:none;color:inherit;display:block;margin-top:auto;transition:letter-spacing .5s,font-variation-settings .5s}
+.go:hover{letter-spacing:-.02em;font-variation-settings:"wght" 400}
+.s5 nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700;margin-top:6vh}
+.s5 nav a{color:inherit}
+.hint{position:absolute;right:var(--pad);bottom:24px;font-weight:700;opacity:.7;font-size:14px}
+@media (prefers-reduced-motion:reduce){.big .k i,.s3 p.st{transform:none;font-variation-settings:"wght" 800;opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><b>momoko</b><button id="lang" type="button">en</button></header>
+<main>
+<section class="s1">
+  <h1 class="big" id="h1" aria-label="nyereményjáték" data-hu="nyereményjáték" data-en="giveaway"></h1>
+  <p class="sub" data-hu="8 éves a bolt, 1 éves a momoko vintage. te melyik vagy?" data-en="the shop is 8, momoko vintage is 1. which one are you?"></p>
+</section>
+<section class="s2">
+  <p class="lab" data-hu="a nyeremény" data-en="the prize"></p>
+  <div class="big" id="prize" aria-label="3×10 000"></div>
+  <p class="sub" data-hu="forintos ajándékutalvány, három nyertes, beváltás 2027.01.31.-ig" data-en="HUF gift vouchers, three winners, redeemable until January 31, 2027"></p>
+</section>
+<section class="s3">
+  <p class="lab" data-hu="így játszhatsz" data-en="how to enter"></p>
+  <div class="steps">
+    <p class="st" data-s><span data-hu="kövesd a @momoko_vintage oldalt" data-en="follow @momoko_vintage"></span></p>
+    <p class="st" data-s><span data-hu="lájkold a játék posztját" data-en="like the giveaway post"></span></p>
+    <p class="st" data-s><span data-hu="kommenteld az érát, és jelöld meg, kivel jönnél válogatni" data-en="comment your era and tag who you'd shop with"></span><small data-hu="minden új barát új kommentben újabb esély" data-en="every new friend in a new comment is another chance"></small></p>
+  </div>
+</section>
+<section class="s4">
+  <p class="lab" data-hu="a sorsolásig" data-en="until the draw"></p>
+  <div class="clock" role="timer">
+    <div><b id="cd">00</b><span data-hu="nap" data-en="days"></span></div><div><b id="ch">00</b><span data-hu="óra" data-en="hours"></span></div>
+    <div><b id="cm">00</b><span data-hu="perc" data-en="min"></span></div><div><b id="cs">00</b><span data-hu="mp" data-en="sec"></span></div>
+  </div>
+  <div class="dates"><div>12.18.<small data-hu="sorsolás 18:00" data-en="draw 18:00"></small></div><div>01.31.<small data-hu="beváltható" data-en="redeemable"></small></div></div>
+</section>
+<section class="s5">
+  <a class="go" href="https://www.instagram.com/momoko_vintage/" data-hu="játssz az instagramon →" data-en="enter on instagram →"></a>
+  <nav><a href="/nyeremenyjatek/" data-hu="játékszabályzat" data-en="giveaway rules"></a><span>momoko vintage, 1088 budapest, krúdy utca 9.</span></nav>
+</section>
+</main>
+<p class="hint">drag the vouchers</p>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { lang, countdown, pad } from './common.js';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - x, 3), smooth = x => x * x * (3 - 2 * x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const rootEl = document.documentElement;
+
+/* ---- type ---- */
+const letters = (el, text) => { el.textContent = ''; const k = document.createElement('span'); k.className = 'k'; k.setAttribute('aria-hidden', 'true');
+  [...text].forEach(c => { const i = document.createElement('i'); i.textContent = c === ' ' ? ' ' : c; k.appendChild(i); }); el.appendChild(k); return [...k.children]; };
+const h1 = document.getElementById('h1'), prize = document.getElementById('prize');
+let hl = [], pl = [];
+const build = () => { const l = rootEl.lang === 'en' ? 'en' : 'hu'; hl = letters(h1, h1.dataset[l]); h1.setAttribute('aria-label', h1.dataset[l]); pl = letters(prize, l === 'en' ? '3×10,000' : '3×10 000'); };
+lang(); document.addEventListener('lang', build); build();
+countdown(({ d, h, m, s }) => { cd.textContent = pad(d); ch.textContent = pad(h); cm.textContent = pad(m); cs.textContent = pad(s); });
+
+/* ---- scene ---- */
+const cv = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 6); scene.add(key);
+
+/* voucher faces drawn on a canvas, once the font is there */
+const VC = [['#FF6F61', '#141413'], ['#FF5C9A', '#141413'], ['#C3BDFF', '#141413']];
+function face(i, bg, fg, w = 1024, h = 640) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.strokeStyle = fg; g.globalAlpha = .18; g.lineWidth = 3;
+  for (let k = 0; k < 9; k++) { g.beginPath(); g.arc(w * .86, h * .2, 60 + k * 54, 0, Math.PI * 2); g.stroke(); } g.globalAlpha = 1;
+  g.fillStyle = fg; g.textBaseline = 'alphabetic';
+  g.font = '800 64px "Bricolage Grotesque","Bricolage",sans-serif'; g.fillText('momoko vintage', 56, 110);
+  g.font = '800 250px "Bricolage Grotesque","Bricolage",sans-serif'; g.fillText('10 000', 44, 400);
+  g.font = '700 54px "Bricolage Grotesque","Bricolage",sans-serif'; g.fillText('forint ajándékutalvány', 56, 480);
+  g.font = '600 34px "Bricolage Grotesque","Bricolage",sans-serif'; g.fillText('no. ' + (i + 1) + ' / 3     krúdy utca 9.', 56, 580);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function roundedCard(w, h, r, d) { const s = new THREE.Shape(); const x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 3, curveSegments: 16 }); g.translate(0, 0, -d / 2);
+  /* uv for the front face: map the shape bounds to 0..1 */
+  const pos = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + w / 2) / w, (pos.getY(i) + h / 2) / h); return g; }
+const W = 1.6, H = W * .625;
+const cards = VC.map(([bg, fg], i) => {
+  const geo = roundedCard(W, H, .09, .035);
+  const edge = new THREE.MeshPhysicalMaterial({ color: bg, roughness: .35, metalness: .1, clearcoat: 1, clearcoatRoughness: .15 });
+  const m = new THREE.Mesh(geo, [new THREE.MeshPhysicalMaterial({ map: face(i, bg, fg), roughness: .3, clearcoat: 1, clearcoatRoughness: .08 }), edge]);
+  const g = new THREE.Group(); g.add(m); scene.add(g); return { g, m, bg, i }; });
+document.fonts.ready.then(() => { cards.forEach(c => { c.m.material[0].map = face(c.i, ...VC[c.i]); c.m.material[0].needsUpdate = true; }); });
+
+/* confetti: one instanced mesh, falls and spins; bursts when the prize arrives */
+const N = 220, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(.06, .035), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), N);
+const cd0 = [...Array(N)].map(() => ({ x: (Math.random() - .5) * 8, y: Math.random() * 6 - 3, z: (Math.random() - .5) * 4 - 1, s: Math.random() * .7 + .3, r: Math.random() * 6, v: Math.random() * .5 + .2 }));
+const CCOL = ['#FF6F61', '#FF5C9A', '#C3BDFF', '#E8A33D', '#1E5B4F', '#F0ECE4'].map(c => new THREE.Color(c));
+cd0.forEach((p, i) => conf.setColorAt(i, CCOL[i % 6])); scene.add(conf);
+const dummy = new THREE.Object3D();
+
+/* eras: background + ink per scroll stop */
+const STOPS = [
+  { bg: '#E8A33D', fg: '#141413' }, /* 70s */
+  { bg: '#FF5C9A', fg: '#141413' }, /* 80s */
+  { bg: '#1E5B4F', fg: '#F0ECE4' }, /* 90s */
+  { bg: '#C3BDFF', fg: '#141413' }, /* y2k */
+  { bg: '#141413', fg: '#FF6F61' }
+];
+const SC = STOPS.map(s => ({ bg: new THREE.Color(s.bg), fg: new THREE.Color(s.fg) }));
+const cb = new THREE.Color(), cf = new THREE.Color();
+
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+/* drag to spin the cards a little (pointer), springs back */
+let px = 0, py = 0, tpx = 0, tpy = 0, drag = false, dx0 = 0, dy0 = 0;
+addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; drag = true; dx0 = e.clientX; dy0 = e.clientY; });
+addEventListener('pointerup', () => { drag = false; tpx = 0; tpy = 0; });
+addEventListener('pointermove', e => { if (drag) { tpx = clamp((e.clientX - dx0) / 220, -1.4, 1.4); tpy = clamp((e.clientY - dy0) / 220, -1, 1); } else { tpx = (e.clientX / innerWidth - .5) * .5; tpy = (e.clientY / innerHeight - .5) * .3; } }, { passive: true });
+
+const secs = [...document.querySelectorAll('main section')], steps = [...document.querySelectorAll('[data-s]')];
+let ssc = 0, last = performance.now(), hlDone = false;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
+  const max = rootEl.scrollHeight - innerHeight, sc = max > 0 ? scrollY / max : 0; ssc += (sc - ssc) * .08;
+  px += (tpx - px) * .08; py += (tpy - py) * .08;
+  /* colour: position among the 5 stops */
+  const f = ssc * (STOPS.length - 1), i = Math.min(STOPS.length - 2, Math.floor(f)), k = smooth(f - i);
+  cb.copy(SC[i].bg).lerp(SC[i + 1].bg, k); cf.copy(SC[i].fg).lerp(SC[i + 1].fg, k);
+  rootEl.style.setProperty('--bg', '#' + cb.getHexString()); rootEl.style.setProperty('--fg', '#' + cf.getHexString());
+  /* camera path + voucher choreography, one phase per section */
+  const u = ssc * 4; /* 0..4 */
+  camera.position.set(Math.sin(u * 1.1) * 1.2, .3 + Math.sin(u * .7) * .4, 6.2 - Math.sin(clamp(u / 2) * Math.PI) * 1.3); camera.lookAt(0, 0, 0);
+  cards.forEach((c, n) => {
+    const o = n - 1; /* -1,0,1 */
+    /* phase A (hero): fanned deck on the right; B (prize): spread in a row; C (steps): stacked left; D: orbit; E: stacked, flat */
+    const A = new THREE.Vector3(1.5 + o * .2, -.75 - o * .22, -o * .25), rA = new THREE.Euler(-.15, -.45 + o * .12, o * .12 + .1);
+    const B = new THREE.Vector3(o * 1.95, .2, 0), rB = new THREE.Euler(0, 0, o * -.08);
+    const C = new THREE.Vector3(-1.9 + o * .2, o * -.2, o * -.3), rC = new THREE.Euler(.1, .5 + o * .1, .08 * o);
+    const D = new THREE.Vector3(o * 2.0, 1.75 + Math.sin(t + n) * .08, -.5), rD = new THREE.Euler(Math.sin(t * .6 + n) * .25, Math.sin(t * .5 + n * 1.3) * .5, o * .06);
+    const E = new THREE.Vector3(0, -.2 + o * .08, 1 + o * .12), rE = new THREE.Euler(-.05, 0, .02 * o);
+    const P = [A, B, C, D, E], R = [rA, rB, rC, rD, rE];
+    const fi = Math.min(3, Math.floor(u)), ft = smooth(u - fi - 0) * 0 + smooth(clamp(u - fi));
+    c.g.position.lerpVectors(P[fi], P[fi + 1], ft);
+    c.g.rotation.set(lerp(R[fi].x, R[fi + 1].x, ft) + py * .5, lerp(R[fi].y, R[fi + 1].y, ft) + px, lerp(R[fi].z, R[fi + 1].z, ft));
+    c.g.position.y += Math.sin(t * 1.1 + n * 1.7) * .06; c.g.rotation.z += Math.sin(t * .9 + n) * .02;
+    const s = innerWidth < 700 ? .62 : 1; c.g.scale.setScalar(s); if (innerWidth < 700) c.g.position.x *= .45;
+  });
+  /* confetti: drifts down, wraps; brighter near the prize section */
+  const burst = clamp(1 - Math.abs(u - 1) * 1.4);
+  for (let q = 0; q < N; q++) { const p = cd0[q]; const y = ((p.y - t * p.v * (.4 + burst * 2)) % 6 + 9) % 6 - 3;
+    dummy.position.set(p.x, y, p.z); dummy.rotation.set(p.r + t * p.s * 2, p.r * 2 + t * p.s, p.r); dummy.scale.setScalar(.35 + burst * 1.1); dummy.updateMatrix(); conf.setMatrixAt(q, dummy.matrix); }
+  conf.instanceMatrix.needsUpdate = true;
+  renderer.render(scene, camera);
+  /* DOM motion */
+  const pr = secs[1].getBoundingClientRect(), pp = clamp((innerHeight - pr.top) / (innerHeight * 1.0));
+  pl.forEach((s, i2) => s.style.setProperty('--k', ease(clamp(pp * 2.4 - i2 * .12)).toFixed(3)));
+  if (!hlDone && hl.length) { hl.forEach((s, i2) => { s.style.setProperty('--k', 0); s.style.transition = `transform 1s cubic-bezier(.22,.8,.2,1) ${i2 * 45}ms,font-variation-settings 1s ${i2 * 45}ms`; requestAnimationFrame(() => s.style.setProperty('--k', 1)); }); hlDone = true; }
+  steps.forEach(s => { const r = s.getBoundingClientRect(); s.style.setProperty('--k', ease(clamp((innerHeight * .95 - r.top) / (innerHeight * .35))).toFixed(3)); });
+  requestAnimationFrame(frame);
+}
+document.addEventListener('lang', () => { hlDone = false; });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
