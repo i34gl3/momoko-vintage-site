@@ -75,7 +75,7 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ============ 2 prize: a circle opens, the numerals grow ============ */
-.prize{height:210svh;position:relative}
+.prize{height:170svh;position:relative}
 .prize .st{position:sticky;top:0;height:100svh;display:grid;place-items:center;text-align:center;padding:0 var(--pad);background:var(--fg);color:var(--bg);
   clip-path:circle(2% at 50% 50%);animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 @keyframes open{to{clip-path:circle(75% at 50% 50%)}}
@@ -87,9 +87,9 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
 .prize p{font-weight:600;font-size:clamp(20px,2.6vw,38px);margin-top:3vh;max-width:30ch;margin-inline:auto;line-height:1.2}
 
 /* ============ 3 how: cards stack and sink ============ */
-.how{padding:16vh var(--pad) 12vh}
+.how{padding:12vh var(--pad) 8vh}
 .how .lab{margin-bottom:5vh}
-.card{position:sticky;top:11vh;display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(24px,4vw,60px);margin-bottom:5vh;min-height:44vh;border-radius:32px;
+.card{position:sticky;top:11vh;display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(24px,4vw,60px);margin-bottom:5vh;min-height:34vh;border-radius:32px;
   background:oklch(.94 .08 calc(var(--h) + var(--o)));color:oklch(.22 .05 calc(var(--h) + var(--o)));
   animation:sink linear both;animation-timeline:view();animation-range:exit-crossing 0% exit 100%;transform-origin:50% 0}
 .card:nth-of-type(1){--o:40}.card:nth-of-type(2){--o:110}.card:nth-of-type(3){--o:200}
@@ -98,26 +98,8 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
 .card p{font-weight:800;font-stretch:82%;font-size:clamp(30px,5.2vw,78px);line-height:1;letter-spacing:-.03em;align-self:center}
 .card small{display:block;margin-top:16px;font-size:clamp(17px,1.6vw,23px);font-weight:600;letter-spacing:0;line-height:1.35;font-stretch:100%}
 
-/* ============ 4 eras: four full-screen panels stack up ============ */
-.eras{position:relative}
-.ep{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:9vh var(--pad) 5vh;overflow:hidden;
-  animation:epsink linear both;animation-timeline:view();animation-range:exit-crossing 0% exit 100%;transform-origin:50% 100%}
-@keyframes epsink{to{transform:scale(.94);filter:brightness(.9);border-radius:36px}}
-.ep:nth-child(1){background:var(--e70);color:var(--ink)}.ep:nth-child(2){background:var(--e80);color:var(--ink)}
-.ep:nth-child(3){background:var(--e90);color:var(--cream)}.ep:nth-child(4){background:var(--ey2k);color:var(--ink)}
-.ep .no{display:flex;justify-content:space-between;font-weight:700;font-size:clamp(15px,1.3vw,18px)}
-.ep b{align-self:center;font-weight:800;font-stretch:100%;font-size:min(58vw,56vh);line-height:.82;letter-spacing:-.04em;margin-left:-.03em;
-  animation:epw linear both;animation-timeline:view();animation-range:entry 5% cover 50%}
-@keyframes epw{from{font-variation-settings:"wght" 200;transform:translateX(18%)}to{font-variation-settings:"wght" 800;transform:none}}
-.epf{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.ep p{font-weight:800;font-stretch:82%;font-size:clamp(24px,3.4vw,48px);letter-spacing:-.025em;line-height:1.05;max-width:18ch}
-.copy{display:inline-flex;align-items:center;gap:.6em;min-height:56px;padding:0 26px;border-radius:99px;border:0;cursor:pointer;background:currentColor;font:800 clamp(18px,1.6vw,22px)/1 var(--f);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-.copy span{color:var(--pbg)}
-.copy:hover{transform:translateY(-3px)}.copy:active{transform:scale(.97)}
-.ep:nth-child(1){--pbg:var(--e70)}.ep:nth-child(2){--pbg:var(--e80)}.ep:nth-child(3){--pbg:var(--e90)}.ep:nth-child(4){--pbg:var(--ey2k)}
-
 /* ============ 5 the voucher: your card, no background, tilting in ============ */
-.vch{position:relative;min-height:135svh;display:grid;justify-items:center;align-content:center;gap:5vh;padding:16vh var(--pad);overflow:hidden}
+.vch{position:relative;min-height:115svh;display:grid;justify-items:center;align-content:center;gap:5vh;padding:12vh var(--pad);overflow:hidden}
 .vch h2{font-weight:800;font-stretch:75%;font-size:clamp(46px,11vw,170px);line-height:.88;letter-spacing:-.03em;text-align:center}
 .vch img{display:block;width:min(92vw,960px);height:auto;will-change:transform;transform-origin:50% 60%;animation:tilt linear both;animation-timeline:view();animation-range:entry 10% exit 90%}
 @keyframes tilt{
@@ -132,7 +114,7 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ============ 6 dates: two days, both fully visible ============ */
-.dates{padding:16vh var(--pad) 14vh;background:var(--acc);color:var(--ink)}
+.dates{padding:12vh var(--pad) 10vh;background:var(--acc);color:var(--ink)}
 .dates .lab{margin-bottom:6vh}
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
 .d{border-top:3px solid currentColor;padding-top:18px;animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
@@ -146,7 +128,7 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
 @media(max-width:700px){.dgrid{grid-template-columns:1fr;gap:6vh}.d b{font-size:min(46vw,32vh)}}
 
 /* ============ 7 countdown ============ */
-.count{min-height:100svh;display:grid;align-content:center;padding:12vh var(--pad);background:var(--fg);color:var(--bg)}
+.count{min-height:80svh;display:grid;align-content:center;padding:10vh var(--pad);background:var(--fg);color:var(--bg)}
 .count .lab{margin-bottom:5vh}
 .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,32px)}
 .clock div{border-top:2px solid currentColor;padding-top:14px}
@@ -157,13 +139,13 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
 .count .until{margin-top:5vh;font-weight:700;opacity:.85}
 @media(max-width:700px){.clock{grid-template-columns:1fr 1fr;row-gap:4vh}.clock b{font-size:min(36vw,22vh)}}
 
-/* floating play button: appears after the hero, steps aside on the era panels and at the final CTA */
+/* floating play button: appears after the hero, steps aside on the hero and at the final CTA */
 .fab{background:var(--cream);color:var(--ink);position:fixed;z-index:9;right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));box-shadow:0 8px 28px rgb(0 0 0 / .22);transition:opacity .35s,transform .45s cubic-bezier(.3,1.3,.5,1),visibility .35s}
 .fab.off{opacity:0;transform:translateY(30px);visibility:hidden}
 @media(max-width:560px){.fab{left:var(--pad);right:var(--pad)}}
 
 /* ============ 8 end ============ */
-.end{min-height:100svh;display:grid;align-content:space-between;gap:8vh;padding:12vh var(--pad) 30px;background:var(--bg);color:var(--fg)}
+.end{min-height:90svh;display:grid;align-content:space-between;gap:6vh;padding:10vh var(--pad) 30px;background:var(--bg);color:var(--fg)}
 .end .logo{width:clamp(150px,20vw,300px)}
 .end a.go{font:800 min(14vw,22vh)/.9 var(--f);font-stretch:75%;letter-spacing:-.03em;text-decoration:none;display:block;transition:letter-spacing .5s,font-variation-settings .5s}
 .end a.go:hover{letter-spacing:0;font-variation-settings:"wght" 400}
@@ -173,13 +155,13 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
 
 @supports not (animation-timeline:scroll()){
-  .prize,.dates{height:auto}.prize .st{position:static;height:auto;clip-path:none;padding:12vh var(--pad)}.card,.ep{position:static}.ep{height:auto;min-height:70svh}
+  .prize,.dates{height:auto}.prize .st{position:static;height:auto;clip-path:none;padding:12vh var(--pad)}.card{position:static}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important}
   .era span:first-child{transform:none}
   .prize{height:auto}.prize .st{position:static;height:auto;clip-path:none;padding:14vh var(--pad)}
-  .card,.ep{position:static}.ep{height:auto;min-height:70svh}
+  .card{position:static}
 }
 </style>
 </head>
@@ -219,13 +201,6 @@ html:not([lang=en]) .only-en,html[lang=en] .only-hu{display:none}
   <div class="card"><em>1</em><p data-hu="kövesd a @momoko_vintage oldalt" data-en="follow @momoko_vintage">kövesd a @momoko_vintage oldalt</p></div>
   <div class="card"><em>2</em><p data-hu="lájkold a játék posztját" data-en="like the giveaway post">lájkold a játék posztját</p></div>
   <div class="card"><em>3</em><p><span data-hu="kommenteld az érát, és jelöld meg, kivel jönnél válogatni" data-en="comment your era and tag who you'd shop with">kommenteld az érát, és jelöld meg, kivel jönnél válogatni</span><small data-hu="minden új barát új kommentben újabb esély" data-en="every new friend in a new comment is another chance">minden új barát új kommentben újabb esély</small></p></div>
-</section>
-
-<section class="eras" aria-label="70s 80s 90s y2k" id="eras">
-  <div class="ep"><div class="no"><span>01 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>70s</b><div class="epf"><p data-hu="melyik évtized te vagy? írd a kommentbe" data-en="which decade are you? put it in your comment">melyik évtized te vagy? írd a kommentbe</p><button class="copy" type="button" data-copy="70s"><span class="cl" data-hu="másold: 70s" data-en="copy: 70s">másold: 70s</span></button></div></div>
-  <div class="ep"><div class="no"><span>02 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>80s</b><div class="epf"><p data-hu="melyik évtized te vagy? írd a kommentbe" data-en="which decade are you? put it in your comment">melyik évtized te vagy? írd a kommentbe</p><button class="copy" type="button" data-copy="80s"><span class="cl" data-hu="másold: 80s" data-en="copy: 80s">másold: 80s</span></button></div></div>
-  <div class="ep"><div class="no"><span>03 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>90s</b><div class="epf"><p data-hu="melyik évtized te vagy? írd a kommentbe" data-en="which decade are you? put it in your comment">melyik évtized te vagy? írd a kommentbe</p><button class="copy" type="button" data-copy="90s"><span class="cl" data-hu="másold: 90s" data-en="copy: 90s">másold: 90s</span></button></div></div>
-  <div class="ep"><div class="no"><span>04 / 04</span><span data-hu="kommenteld az érád" data-en="comment your era">kommenteld az érád</span></div><b>y2k</b><div class="epf"><p data-hu="melyik évtized te vagy? írd a kommentbe" data-en="which decade are you? put it in your comment">melyik évtized te vagy? írd a kommentbe</p><button class="copy" type="button" data-copy="y2k"><span class="cl" data-hu="másold: y2k" data-en="copy: y2k">másold: y2k</span></button></div></div>
 </section>
 
 <section class="vch">
@@ -279,17 +254,10 @@ countdown(({ d, h, m, s }) => { cd.textContent = pad(d); ch.textContent = pad(h)
 /* pause / play the hero animation (WCAG 2.2.2) */
 const pauseBtn = document.getElementById('pause'), hero = document.querySelector('.hero');
 pauseBtn.addEventListener('click', () => { const on = pauseBtn.getAttribute('aria-pressed') !== 'true'; pauseBtn.setAttribute('aria-pressed', on); hero.classList.toggle('paused', on); });
-/* copy the era word, ready to paste into the Instagram comment */
-document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
-  const w = btn.dataset.copy, lab = btn.querySelector('.cl');
-  try { await navigator.clipboard.writeText(w); } catch { const t = document.createElement('textarea'); t.value = w; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-  const en = document.documentElement.lang === 'en'; lab.textContent = en ? 'copied, now paste it in the comment' : 'kimásolva, illeszd be a kommentbe';
-  clearTimeout(btn._t); btn._t = setTimeout(() => { lab.textContent = en ? 'copy: ' + w : 'másold: ' + w; }, 2200);
-}));
 /* the floating button hides while the hero, the era panels or the final CTA are on screen */
 const fab = document.querySelector('.fab'), hide = new Set();
 const fio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target)); fab.classList.toggle('off', hide.size > 0); }, { threshold: .25 });
-['.hero', '.eras', '.end'].forEach(q => fio.observe(document.querySelector(q)));
+['.hero', '.end'].forEach(q => fio.observe(document.querySelector(q)));
 /* add the draw to the calendar */
 const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Momoko Vintage//EN\r\nBEGIN:VEVENT\r\nUID:giveaway-2026@momokovintage.com\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261218T170000Z\r\nDTEND:20261218T173000Z\r\nSUMMARY:Momoko Vintage nyeremenyjatek sorsolas / giveaway draw\r\nURL:https://momokovintage.com/nyeremenyjatek/\r\nEND:VEVENT\r\nEND:VCALENDAR';
 document.getElementById('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
