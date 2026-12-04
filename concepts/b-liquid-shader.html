@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept B – liquid colour</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<style>
+/* CONCEPT B: the whole page is one WebGL fragment shader (domain-warped noise). The palette walks through
+   70s / 80s / 90s / y2k with the scroll, the pointer stirs the liquid, and the type is white with
+   mix-blend-mode:difference so it inverts against whatever colour flows underneath. */
+:root{--f:"Bricolage Grotesque","Bricolage",system-ui,sans-serif;--pad:clamp(18px,4.4vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#E8A33D;overflow-x:clip}
+body{font:600 clamp(16px,1.5vw,20px)/1.4 var(--f);color:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.ink{mix-blend-mode:difference}
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);z-index:5}
+header b{font:800 28px var(--f);font-stretch:75%;letter-spacing:-.025em}
+header button{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:99px;padding:6px 16px;cursor:pointer}
+section{min-height:100svh;padding:110px var(--pad) 60px;display:flex;flex-direction:column;justify-content:center}
+.big{font-family:var(--f);font-weight:800;font-stretch:75%;letter-spacing:-.025em;line-height:.86;white-space:nowrap}
+.big .k{display:inline-flex;overflow:hidden;padding:.04em 0 .12em;margin-bottom:-.12em}
+.big .k i{font-style:normal;display:inline-block;transform:translateY(calc((1 - var(--k,1)) * 110%));font-variation-settings:"wght" calc(200 + 600 * var(--k,1))}
+.h1{font-size:min(18.5vw,30vh)}
+.sub{margin-top:3vh;font-size:clamp(20px,2.4vw,32px);max-width:24ch;font-weight:600}
+.era{font-size:min(26vw,40vh)}
+.lab{font-weight:700;margin-bottom:2vh}
+.steps{display:grid;gap:3vh}
+.steps p{font-weight:800;font-stretch:80%;font-size:clamp(34px,7vw,104px);line-height:.95;letter-spacing:-.04em;transform:translateX(calc((1 - var(--k,1)) * -12vw));opacity:var(--k,1)}
+.steps small{display:block;font-size:clamp(16px,1.6vw,22px);font-weight:600;letter-spacing:0;margin-top:1vh;line-height:1.35}
+.dates{overflow:hidden}
+.dates .row{display:flex;gap:8vw;width:max-content;will-change:transform}
+.dates b{display:block;font:800 min(32vw,46vh)/.85 var(--f);font-stretch:75%;letter-spacing:-.04em}
+.dates span{display:block;font-weight:700;font-size:clamp(20px,2.4vw,32px);margin-top:10px}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw}
+.clock b{display:block;font:800 min(20vw,32vh)/.95 var(--f);font-stretch:75%;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.clock{grid-template-columns:1fr 1fr;row-gap:3vh}}
+.go{font:800 min(15vw,24vh)/.9 var(--f);font-stretch:75%;letter-spacing:-.025em;text-decoration:none;color:inherit;display:block;transition:letter-spacing .5s,font-variation-settings .5s}
+.go:hover{letter-spacing:-.02em;font-variation-settings:"wght" 400}
+.end{justify-content:space-between}
+.end nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700}
+.end nav a{color:inherit}
+.fail{background:linear-gradient(120deg,#E8A33D,#FF5C9A,#C3BDFF)}
+@media (prefers-reduced-motion:reduce){.big .k i,.steps p{transform:none;font-variation-settings:"wght" 800;opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="ink"><b>momoko</b><button id="lang" type="button">en</button></header>
+
+<main class="ink">
+<section>
+  <h1 class="big h1" id="h1" data-hu="nyereményjáték" data-en="giveaway" aria-label="nyereményjáték"></h1>
+  <p class="sub" data-hu="a bolt 10 éves lett, régi nevünket, a typo showroom-ot 1 éve cseréltük momoko vintage-re. te melyik vagy?" data-en="the shop turned 10, and a year ago we swapped our old name, typo showroom, for momoko vintage. which one are you?"></p>
+  <div class="big era" id="era" aria-hidden="true"></div>
+</section>
+<section>
+  <p class="lab" data-hu="a nyeremény" data-en="the prize"></p>
+  <div class="big" id="prize" style="font-size:min(25vw,38vh)" aria-label="3×10 000"></div>
+  <p class="sub" data-hu="forintos ajándékutalvány, három nyertes, beváltás 2027.01.31.-ig" data-en="HUF gift vouchers, three winners, redeemable until January 31, 2027"></p>
+</section>
+<section>
+  <p class="lab" data-hu="így játszhatsz" data-en="how to enter"></p>
+  <div class="steps">
+    <p data-s><span data-hu="01 kövesd a @momoko_vintage oldalt" data-en="01 follow @momoko_vintage"></span></p>
+    <p data-s><span data-hu="02 lájkold a játék posztját" data-en="02 like the giveaway post"></span></p>
+    <p data-s><span data-hu="03 kommenteld az érát, és jelöld meg, kivel jönnél válogatni" data-en="03 comment your era and tag who you'd shop with"></span><small data-hu="minden új barát új kommentben újabb esély" data-en="every new friend in a new comment is another chance"></small></p>
+  </div>
+</section>
+<section class="dates" id="dates">
+  <div class="row" id="row">
+    <div><b>12.18.</b><span data-hu="sorsolás 18:00" data-en="draw 18:00"></span></div>
+    <div><b>01.31.</b><span data-hu="beváltható" data-en="redeemable"></span></div>
+    <div><b data-hu="hajrá!" data-en="go!"></b></div>
+  </div>
+</section>
+<section>
+  <p class="lab" data-hu="a sorsolásig" data-en="until the draw"></p>
+  <div class="clock" role="timer">
+    <div><b id="cd">00</b><span data-hu="nap" data-en="days"></span></div><div><b id="ch">00</b><span data-hu="óra" data-en="hours"></span></div>
+    <div><b id="cm">00</b><span data-hu="perc" data-en="min"></span></div><div><b id="cs">00</b><span data-hu="mp" data-en="sec"></span></div>
+  </div>
+</section>
+<section class="end">
+  <a class="go" href="https://www.instagram.com/momoko_vintage/" data-hu="játssz az instagramon →" data-en="enter on instagram →"></a>
+  <nav><a href="/nyeremenyjatek/" data-hu="játékszabályzat" data-en="giveaway rules"></a><span>momoko vintage, 1088 budapest, krúdy utca 9.</span></nav>
+</section>
+</main>
+
+<script type="module">
+import { lang, countdown, pad } from './common.js';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - x, 3);
+
+/* ---- type: split into rising letters ---- */
+function letters(el, text) { el.textContent = ''; const k = document.createElement('span'); k.className = 'k'; k.setAttribute('aria-hidden', 'true');
+  [...text].forEach(c => { const i = document.createElement('i'); i.textContent = c === ' ' ? ' ' : c; k.appendChild(i); }); el.appendChild(k); return [...k.children]; }
+let hl = [], pl = [], el2 = [];
+const h1 = document.getElementById('h1'), prize = document.getElementById('prize'), era = document.getElementById('era');
+const ERAS = ['70s', '80s', '90s', 'y2k']; let ei = 0;
+const buildType = () => { hl = letters(h1, root_l() === 'en' ? 'giveaway' : 'nyereményjáték'); h1.setAttribute('aria-label', h1.dataset[root_l()]); pl = letters(prize, '3×10 000'); };
+const root_l = () => document.documentElement.lang === 'en' ? 'en' : 'hu';
+lang();
+document.addEventListener('lang', () => { buildType(); });
+buildType();
+const showEra = () => { const l = letters(era, ERAS[ei]); l.forEach((s, j) => { s.style.setProperty('--k', 0); s.style.transition = `transform .8s cubic-bezier(.22,.8,.2,1) ${j * 60}ms, font-variation-settings .8s ${j * 60}ms`; });
+  era.offsetWidth; l.forEach(s => s.style.setProperty('--k', 1)); targetPal = ei; };
+let targetPal = 0;
+showEra(); if (!still) setInterval(() => { ei = (ei + 1) % 4; showEra(); }, 2600);
+
+countdown(({ d, h, m, s }) => { cd.textContent = pad(d); ch.textContent = pad(h); cm.textContent = pad(m); cs.textContent = pad(s); });
+
+/* ---- WebGL liquid ---- */
+const cv = document.getElementById('gl'); const gl = cv.getContext('webgl', { antialias: false, powerPreference: 'high-performance' });
+const PAL = [[0.91, 0.64, 0.24, 1.0, 0.36, 0.45], [1.0, 0.36, 0.60, 0.77, 0.74, 1.0], [0.12, 0.36, 0.31, 0.94, 0.93, 0.89], [0.76, 0.74, 1.0, 1.0, 0.44, 0.38]];
+let prog, uni = {};
+if (gl) {
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;uniform vec2 R;uniform float t,sc;uniform vec2 m;uniform vec3 A,B,C,D;uniform float mix1;
+  vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(dot(h2(i),f),dot(h2(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(h2(i+vec2(0,1)),f-vec2(0,1)),dot(h2(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){
+    vec2 uv=gl_FragCoord.xy/R.xy;vec2 p=(gl_FragCoord.xy-.5*R.xy)/R.y;
+    vec2 q=vec2(fbm(p*1.6+vec2(0.,t*.07)),fbm(p*1.6+vec2(5.2,1.3)-t*.05));
+    vec2 mp=(m-.5*R.xy)/R.y;float md=length(p-mp);
+    p+=normalize(p-mp+1e-4)*exp(-md*5.)*.12;
+    float f=fbm(p*1.4+2.4*q+vec2(sc*3.,t*.04));
+    float g=fbm(p*2.2-1.8*q+vec2(t*.06,sc*2.));
+    vec3 col=mix(A,B,smoothstep(-.35,.45,f));
+    col=mix(col,C,smoothstep(.0,.6,g)*.85);
+    col=mix(col,D,smoothstep(.25,.75,length(q)*1.2+f*.5)*.8);
+    col+=.05*(n(gl_FragCoord.xy*.9+t)); /* fine grain */
+    gl_FragColor=vec4(col,1.);}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  ['R', 't', 'sc', 'm', 'A', 'B', 'C', 'D'].forEach(k => uni[k] = gl.getUniformLocation(prog, k));
+} else document.body.classList.add('fail'), document.documentElement.classList.add('fail');
+
+/* four palettes (3 colours each); the shader blends between neighbours as you scroll, the era word nudges it too */
+const PALS = [
+  [[.91,.64,.24],[1,.36,.18],[.98,.86,.55],[.55,.18,.1]],   /* 70s amber */
+  [[1,.36,.6],[.78,.1,.5],[1,.8,.88],[.45,.05,.3]],         /* 80s pink */
+  [[.12,.36,.31],[.05,.2,.18],[.75,.88,.55],[.9,.9,.78]],   /* 90s green */
+  [[.76,.74,1],[.45,.4,.95],[1,.75,.9],[.3,.9,.95]],         /* y2k lilac */
+  [[1,.44,.38],[.9,.2,.3],[1,.82,.5],[.3,.05,.12]]           /* coral */
+];
+const mixv = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const palAt = x => { const f = clamp(x) * (PALS.length - 1), i = Math.min(PALS.length - 2, Math.floor(f)), t = ease(f - i); return PALS[i].map((c, j) => mixv(c, PALS[i + 1][j], t)); };
+
+let mx = innerWidth / 2, my = innerHeight / 2, smx = mx, smy = my;
+addEventListener('pointermove', e => { mx = e.clientX; my = innerHeight - e.clientY; }, { passive: true });
+const steps = [...document.querySelectorAll('[data-s]')], row = document.getElementById('row'), datesSec = document.getElementById('dates');
+const prizeSec = prize.closest('section');
+let sc = 0, ssc = 0, last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const max = document.documentElement.scrollHeight - innerHeight; sc = max > 0 ? scrollY / max : 0; ssc += (sc - ssc) * .06;
+  smx += (mx - smx) * .08; smy += (my - smy) * .08;
+  const dpr = Math.min(devicePixelRatio, 1.5), w = Math.floor(innerWidth * dpr * .6), h = Math.floor(innerHeight * dpr * .6);
+  if (gl) { if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    const P = palAt(ssc); gl.uniform2f(uni.R, w, h); gl.uniform1f(uni.t, now / 1000); gl.uniform1f(uni.sc, ssc); gl.uniform2f(uni.m, smx * dpr * .6, smy * dpr * .6);
+    gl.uniform3fv(uni.A, P[0]); gl.uniform3fv(uni.B, P[1]); gl.uniform3fv(uni.C, P[2]); gl.uniform3fv(uni.D, P[3]); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  /* DOM: scrubbed letters and steps */
+  const pr = prizeSec.getBoundingClientRect(), pp = clamp((innerHeight - pr.top) / (innerHeight * 1.1));
+  pl.forEach((s, i) => s.style.setProperty('--k', ease(clamp(pp * 2.2 - i * .1)).toFixed(3)));
+  hl.forEach((s, i) => { if (!s._in) { s._in = 1; s.style.setProperty('--k', 0); s.style.transition = `transform 1s cubic-bezier(.22,.8,.2,1) ${i * 45}ms,font-variation-settings 1s ${i * 45}ms`; requestAnimationFrame(() => s.style.setProperty('--k', 1)); } });
+  steps.forEach((s, i) => { const r = s.getBoundingClientRect(); s.style.setProperty('--k', ease(clamp((innerHeight * .95 - r.top) / (innerHeight * .4))).toFixed(3)); });
+  const dr = datesSec.getBoundingClientRect(), dp = clamp((innerHeight - dr.top) / (innerHeight + dr.height));
+  row.style.transform = `translateX(${(-dp * Math.max(0, row.scrollWidth - innerWidth * .8) * 1.1 + innerWidth * .1).toFixed(1)}px)`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
