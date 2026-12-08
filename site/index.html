@@ -283,7 +283,7 @@ html:not(.js) .page{background:var(--fb)}
       <a href="#latogass" data-go="2"><span data-lang="hu">nyitvatartás</span><span data-lang="en">opening hours</span></a>
       <a href="#ujratoltes" data-go="3"><span data-lang="hu">újratöltés</span><span data-lang="en">restock</span></a>
       <a href="#kovess" data-go="5"><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></a>
-      <a href="nyeremenyjatek/index.html" data-gw><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span></a>
+      <a href="nyeremenyjatek/" data-gw><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Nyelv / Language">
       <button type="button" id="btn-hu" aria-pressed="true">hu</button>
@@ -391,7 +391,7 @@ html:not(.js) .page{background:var(--fb)}
       <p class="label" data-r><span data-lang="hu">írj vagy hívj</span><span data-lang="en">write or call</span></p>
       <p class="contact" data-r style="--d:.1s"><a href="tel:+36306170265">+36&nbsp;30&nbsp;617&nbsp;0265</a><a href="mailto:info@momokovintage.com">info@momokovintage.com</a></p>
       <div class="f-mid" data-r style="--d:.25s">
-        <a class="link" href="nyeremenyjatek/index.html" data-gw><span data-lang="hu">nyereményjáték: 3×10 000 Ft</span><span data-lang="en">giveaway: 3×10,000 HUF</span></a>
+        <a class="link" href="nyeremenyjatek/" data-gw><span data-lang="hu">nyereményjáték: 3×10 000 Ft</span><span data-lang="en">giveaway: 3×10,000 HUF</span></a>
         <button class="top-btn" type="button" data-go="0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i><span data-lang="hu">vissza az elejére</span><span data-lang="en">back to the start</span></button>
       </div>
       <div class="f-bottom" data-r style="--d:.35s">
@@ -408,7 +408,7 @@ html:not(.js) .page{background:var(--fb)}
 
 <!-- the giveaway, one press away from every page -->
 <aside aria-label="nyereményjáték / giveaway">
-<a class="float" href="nyeremenyjatek/index.html" data-gw>
+<a class="float" href="nyeremenyjatek/" data-gw>
   <span>
     <b data-lang="hu" data-ph="0 1">nyereményjáték</b><b data-lang="en" data-ph="0 1">giveaway</b>
     <b data-lang="hu" data-ph="2">legutóbbi nyereményjáték</b><b data-lang="en" data-ph="2">latest giveaway</b>
@@ -710,7 +710,7 @@ function setLang(l) {
   root.lang = l;
   bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
   document.title = l === 'en' ? 'Momoko Vintage – vintage and designer secondhand shop in Budapest' : 'Momoko Vintage – vintage és designer second hand bolt Budapesten';
-  document.querySelectorAll('[data-gw]').forEach(a => a.setAttribute('href', 'nyeremenyjatek/index.html' + (l === 'en' ? '#en' : '')));
+  document.querySelectorAll('[data-gw]').forEach(a => a.setAttribute('href', 'nyeremenyjatek/' + (l === 'en' ? '#en' : '')));
   document.getElementById('gPrev').setAttribute('aria-label', l === 'en' ? 'Previous photo' : 'Előző fotó');
   document.getElementById('gNext').setAttribute('aria-label', l === 'en' ? 'Next photo' : 'Következő fotó');
   photoAlts(l); fit(); shop(); countPhotos(); kinetic(cur, true);

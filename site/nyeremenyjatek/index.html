@@ -169,14 +169,14 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
 <body>
 
 <header class="bar">
-  <a href="../index.html" data-home aria-label="Momoko Vintage"><span class="logo"></span></a>
+  <a href="../" data-home aria-label="Momoko Vintage"><span class="logo"></span></a>
   <p class="status closed" data-status><i></i><span data-st></span><small data-when></small></p>
   <div class="bar-end">
     <nav aria-label="menü">
-      <a href="../index.html#fotok" data-page="fotok"><span data-lang="hu">fotók</span><span data-lang="en">photos</span></a>
-      <a href="../index.html#latogass" data-page="latogass"><span data-lang="hu">nyitvatartás</span><span data-lang="en">opening hours</span></a>
-      <a href="../index.html#ujratoltes" data-page="ujratoltes"><span data-lang="hu">újratöltés</span><span data-lang="en">restock</span></a>
-      <a href="../index.html#kovess" data-page="kovess"><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></a>
+      <a href="../#fotok" data-page="fotok"><span data-lang="hu">fotók</span><span data-lang="en">photos</span></a>
+      <a href="../#latogass" data-page="latogass"><span data-lang="hu">nyitvatartás</span><span data-lang="en">opening hours</span></a>
+      <a href="../#ujratoltes" data-page="ujratoltes"><span data-lang="hu">újratöltés</span><span data-lang="en">restock</span></a>
+      <a href="../#kovess" data-page="kovess"><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></a>
       <a href="#" aria-current="page"><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Nyelv / Language">
@@ -301,7 +301,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
 
 <footer data-bg="#F0ECE4" data-fg="#141413">
   <span>momoko vintage, 1088 budapest, krúdy utca 9.</span>
-  <a href="../index.html" data-home>momokovintage.com</a>
+  <a href="../" data-home>momokovintage.com</a>
 </footer>
 
 <script>
@@ -316,8 +316,8 @@ const ease = x => 1 - Math.pow(1 - x, 3);
 const bHu = document.getElementById('btn-hu'), bEn = document.getElementById('btn-en');
 const setLang = l => { root.lang = l; bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
   document.title = l === 'en' ? 'Giveaway – Momoko Vintage' : 'Nyereményjáték – Momoko Vintage';
-  document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '../index.html' + (l === 'en' ? '#en' : '')));
-  document.querySelectorAll('[data-page]').forEach(a => a.setAttribute('href', '../index.html#' + (l === 'en' ? 'en-' : '') + a.dataset.page));
+  document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '../' + (l === 'en' ? '#en' : '')));
+  document.querySelectorAll('[data-page]').forEach(a => a.setAttribute('href', '../#' + (l === 'en' ? 'en-' : '') + a.dataset.page));
   document.querySelector('.cd').setAttribute('aria-label', l === 'en' ? 'countdown to the draw' : 'visszaszámlálás a sorsolásig');
   openStatus(); fit(); tick(); };
 bHu.onclick = () => { history.replaceState(null, '', '#hu'); setLang('hu'); };
