@@ -99,7 +99,7 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 .step{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:28px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .step .label{padding-top:.9em}
 .say{font-weight:600;font-stretch:85%;font-size:clamp(30px,6.6vw,84px);letter-spacing:-.035em;line-height:1.02}
-.say .w{opacity:.16;will-change:opacity}
+.say .w{opacity:.16}
 .say .w.on{opacity:1}
 .say small{display:block;margin-top:14px;font:400 17px/1.5 var(--disp);font-stretch:92%;letter-spacing:0;opacity:.82}
 .cta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;padding:22px 24px;text-decoration:none;
@@ -384,7 +384,7 @@ function fit() {
     el.style.fontSize = '100px'; el.classList.add('measure');
     const box = el.parentElement, pad = parseFloat(getComputedStyle(box).paddingLeft) * 2;
     const w = Math.max(...[...el.querySelectorAll('.k')].map(k => k.getBoundingClientRect().width));
-    el.style.fontSize = Math.min(100 * (box.clientWidth - pad) / w, innerHeight * .34) + 'px'; el.classList.remove('measure');
+    el.style.fontSize = Math.min(100 * (box.clientWidth - pad) / w, VH * .34) + 'px'; el.classList.remove('measure');
   });
 }
 const prizeLetters = [...document.querySelectorAll('.big .k')].flatMap(letters);
@@ -393,38 +393,49 @@ const prizeLetters = [...document.querySelectorAll('.big .k')].flatMap(letters);
 const zones = [...document.querySelectorAll('[data-bg]')];
 const prize = document.querySelector('.prize'), dates = document.querySelector('.dates');
 const sayWords = [...document.querySelectorAll('.say')];
-function progress(sec) { const r = sec.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
+/* the screen height for the scroll maths: the small viewport (100svh, as the pinned panels), so it does not change
+   when a phone's address bar slides away mid-scroll */
+const vhProbe = Object.assign(document.createElement('div'), { ariaHidden: 'true' });
+vhProbe.style.cssText = 'position:absolute;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+body.appendChild(vhProbe);
+let VH = vhProbe.offsetHeight || innerHeight, VW = innerWidth;
+/* touch scrolling is already smooth: draw straight away there; on a mouse wheel, glide between its steps */
+const GLIDE = matchMedia('(pointer: fine)').matches ? .075 : 1;
+function progress(sec) { const r = sec.getBoundingClientRect(); return clamp(-r.top / (r.height - VH)); }
 /* scroll handler: section colour + target positions (reads only, no style writes) */
 const T = { p: 0, a: 0, d: 0, w: sayWords.map(() => 0) };
 const C = { p: 0, a: 0, d: 0, w: sayWords.map(() => 0) };
 function tick() {
-  const mid = innerHeight * .5;
+  const mid = VH * .5;
   const z = zones.find(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
   if (z && z !== current) {
     current = z.dataset.bg === 'decade' ? 'decade' : z;
     if (current === 'decade') paint(DEC[di][1], DEC[di][2]); else paint(z.dataset.bg, z.dataset.fg);
   }
   /* the amount rises as soon as the section comes into view, not only once it is pinned */
-  { const r = prize.getBoundingClientRect(); T.p = clamp((innerHeight * .75 - r.top) / (r.height - innerHeight * .25)); }
+  { const r = prize.getBoundingClientRect(); T.p = clamp((VH * .75 - r.top) / (r.height - VH * .25)); }
   T.a = clamp((T.p - .45) / .25);
   T.d = progress(dates);
-  T.w = sayWords.map(el => { const r = el.getBoundingClientRect(); return clamp((innerHeight * .78 - r.top) / (r.height + innerHeight * .25)); });
+  T.w = sayWords.map(el => { const r = el.getBoundingClientRect(); return clamp((VH * .78 - r.top) / (r.height + VH * .25)); });
 }
-/* every frame: ease the drawn values toward the targets, so the motion glides instead of jumping */
+/* every frame: move the drawn values toward the targets; write a style only when its value changed */
+const sayW = sayWords.map(el => [...el.querySelectorAll('.w')]);
+const put = (el, prop, v) => { if (el.__v?.[prop] !== v) { (el.__v ??= {})[prop] = v; el.style.setProperty(prop, v); } };
 function render() {
-  const k = .075;
-  C.p += (T.p - C.p) * k; C.a += (T.a - C.a) * k; C.d += (T.d - C.d) * k;
-  C.w = C.w.map((v, i) => v + (T.w[i] - v) * k);
-  prizeLetters.forEach((s, i) => s.style.setProperty('--k', ease(clamp(C.p * 4 - i * .16)).toFixed(4)));
-  prize.style.setProperty('--a', C.a.toFixed(4));
-  sayWords.forEach((el, i) => { const ws = el.querySelectorAll('.w'); ws.forEach((w, j) => { w.style.opacity = (.16 + .84 * clamp(C.w[i] * ws.length - j)).toFixed(3); }); });
+  const k = GLIDE, near = (a, b) => Math.abs(a - b) < .0005 ? b : a + (b - a) * k;
+  C.p = near(C.p, T.p); C.a = near(C.a, T.a); C.d = near(C.d, T.d);
+  C.w = C.w.map((v, i) => near(v, T.w[i]));
+  prizeLetters.forEach((s, i) => put(s, '--k', ease(clamp(C.p * 4 - i * .16)).toFixed(3)));
+  put(prize, '--a', C.a.toFixed(3));
+  sayW.forEach((ws, i) => { if (ws[0].offsetParent) ws.forEach((w, j) => put(w, 'opacity', (.16 + .84 * clamp(C.w[i] * ws.length - j)).toFixed(2))); });
   const tr = [...dates.querySelectorAll('.track')].find(t => t.offsetParent);
-  if (tr) tr.style.transform = `translateX(${(-C.d * Math.max(0, tr.scrollWidth - innerWidth)).toFixed(1)}px)`;
+  if (tr) put(tr, 'transform', `translateX(${(-C.d * Math.max(0, tr.scrollWidth - innerWidth)).toFixed(1)}px)`);
 }
 (function frame() { if (!still) render(); requestAnimationFrame(frame); })();
 let ticking = false;
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { tick(); ticking = false; }); } }, { passive: true });
-addEventListener('resize', () => { fit(); tick(); });
+/* a phone's address bar sliding in or out changes only the height: keep the layout, refit only for a new width */
+addEventListener('resize', () => { VH = vhProbe.offsetHeight || innerHeight; if (innerWidth !== VW) { VW = innerWidth; fit(); } tick(); });
 addEventListener('hashchange', () => setLang(location.hash === '#en' ? 'en' : 'hu'));
 document.fonts.ready.then(() => { fit(); tick(); });
 setLang(location.hash === '#en' ? 'en' : 'hu');
