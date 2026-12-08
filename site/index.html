@@ -1,17 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F6F3EC">
-<title>Momoko Vintage – vintage és designer second hand bolt Budapesten</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Momoko Vintage</title>
 <meta name="description" content="Válogatott vintage és modern klasszikusok: ruhák, cipők, táskák és kiegészítők a Palotanegyedben. Budapest, Krúdy utca 9. Minden hétfőn heti újratöltés.">
+<meta name="theme-color" content="#4D1821">
 <link rel="canonical" href="https://momokovintage.com/">
-<link rel="alternate" hreflang="hu" href="https://momokovintage.com/">
-<link rel="alternate" hreflang="en" href="https://momokovintage.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://momokovintage.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="icon" type="image/png" href="/img/logo.png">
+<link rel="icon" type="image/png" href="img/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://momokovintage.com/">
 <meta property="og:site_name" content="Momoko Vintage">
@@ -54,933 +51,681 @@
   "sameAs": ["https://www.instagram.com/momoko_vintage/", "https://www.facebook.com/momokovintage", "https://www.tiktok.com/@momoko_vintage"]
 }
 </script>
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Courier Prime, self-hosted: only downloaded on devices without Courier New (mostly Android) */
-@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/courier-prime-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/courier-prime-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/courier-prime-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/courier-prime-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+/* Bricolage Grotesque, self-hosted (SIL Open Font License, fonts/OFL.txt) */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;
+  src:url(fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;
+  src:url(fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Momoko Vintage main page: full-screen pages on one flowing colour field. One typeface: Bricolage Grotesque. */
+:root{
+  color-scheme:light;
+  --ink:#141413;--paper:#F0ECE4;--burg:#4D1821;--coral:#FF6F61;
+  --fg:var(--paper);--inv:var(--burg);
+  --pad:clamp(16px,4.4vw,56px);
+  --padL:max(var(--pad),env(safe-area-inset-left,0px));
+  --padR:max(var(--pad),env(safe-area-inset-right,0px));
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --out:cubic-bezier(.16,1,.3,1);
+  --rise:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--burg);color:var(--fg);font:400 17px/1.5 var(--disp);font-stretch:95%;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:color .9s var(--ease)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.band{padding-left:var(--padL);padding-right:var(--padR)}
+.label{font:500 14px/1.35 var(--disp);font-stretch:88%;letter-spacing:.02em}
+.dim{opacity:.82}
+.logo{display:block;width:118px;aspect-ratio:1225/376;background:currentColor;
+  -webkit-mask:url(img/logo-paper.png) center/contain no-repeat;mask:url(img/logo-paper.png) center/contain no-repeat}
+.arrow{flex:none;transition:transform .3s var(--ease)}
+.k{display:inline-flex;overflow:hidden;line-height:.9;padding:.04em 0}
+.k > span{display:inline-block;will-change:transform}
 
-/* Momoko Vintage, Nov 2026.
-   One voice: lower case like the logo, bold courier, off-white / white / black,
-   square corners. The one loud element is the restock countdown. */
-:root {
-  --paper: #F6F3EC;
-  --white: #FFFFFF;
-  --ink: #141413;
-  --stone: #8B877D;
-  --olive: #6F7140;
-  --bg: var(--paper);
-  --fg: var(--ink);
-  --soft: #6E6A62;
-  --line: #DDD8CD;
-  --font: "Courier New", "Courier Prime", Courier, monospace;
-  --pad: clamp(1rem, 4vw, 2.75rem);
-}
-.dark { --bg: var(--ink); --fg: var(--paper); --soft: #A8A49B; --line: #3A3936; }
-.white { --bg: var(--white); --line: #E6E2D9; }
+/* ---------- the living colour field, behind every page ---------- */
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-2}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-* { box-sizing: border-box; border-radius: 0; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font);
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-section, footer, header { background: var(--bg); color: var(--fg); }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
-.wrap { width: min(1280px, 100%); margin-inline: auto; padding-inline: var(--pad); }
+/* ---------- header, page dots, giveaway button: fixed over the deck ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:18px}
+.status{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--disp);font-stretch:88%}
+.status i,.now i{width:9px;height:9px;border-radius:50%;background:#3FD07A;box-shadow:0 0 0 3px color-mix(in srgb,#3FD07A 30%,transparent)}
+.status.closed i,.now.closed i{background:currentColor;opacity:.5;box-shadow:none}
+.status small{font-weight:400;font-size:15px;opacity:.82}
+/* logo left, open/closed status in the centre, menu and language right */
+.bar > a{justify-self:start}
+.bar-end{justify-self:end;display:flex;align-items:center;gap:22px;min-width:max-content}
+.bar nav{display:flex;gap:22px;font:500 15px var(--disp);font-stretch:88%}
+.bar nav a{text-decoration:none;padding:8px 0;opacity:.82;transition:opacity .3s}
+.bar nav a:hover,.bar nav a[aria-current="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.lang{display:flex;gap:2px;font:600 15px var(--disp);font-stretch:88%}
+.lang button{background:none;border:0;padding:8px 6px;cursor:pointer;opacity:.82}
+.lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 
-.logo {
-  display: block;
-  aspect-ratio: 1740 / 534;
-  background: currentColor;
-  -webkit-mask: url("/img/logo.png") no-repeat left center / contain;
-  mask: url("/img/logo.png") no-repeat left center / contain;
-}
+.dots{position:fixed;z-index:20;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.dots button{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:5px 6px;font:500 13px var(--disp);font-stretch:88%}
+.dots button span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s var(--out);white-space:nowrap}
+.dots button:hover span,.dots button:focus-visible span{opacity:1;transform:none}
+.dots button i{display:block;width:8px;height:8px;border-radius:4px;background:currentColor;opacity:.4;transition:height .6s var(--out),opacity .3s}
+.dots button[aria-current="true"] i{height:28px;opacity:1}
+.count{position:fixed;z-index:20;left:var(--padL);bottom:calc(22px + env(safe-area-inset-bottom,0px));font:700 15px/1 var(--disp);font-stretch:80%;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.count .progress{display:inline-block;vertical-align:middle;width:56px;height:2px;margin:0 10px;background:color-mix(in srgb,currentColor 30%,transparent);position:relative;overflow:hidden}
+.count .progress b{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .9s var(--out)}
 
-/* ---------- Pinned top bar ---------- */
-.top {
-  position: sticky; top: 0; z-index: 30;
-  background: rgba(246, 243, 236, 0.97);
-  border-bottom: 1px solid var(--line);
-}
-.top .wrap {
-  display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center;
-  gap: 0.75rem; height: 60px;
-}
-.top-home { justify-self: start; transition: opacity 0.3s, visibility 0.3s; }
-.top.at-top .top-home { opacity: 0; visibility: hidden; }
-.top-logo { width: 104px; color: var(--ink); }
-.status {
-  margin: 0; justify-self: center; display: inline-flex; align-items: center; gap: 0.5rem;
-  font-size: 0.9375rem; white-space: nowrap; min-width: 0;
-}
-.status .dot { width: 9px; height: 9px; background: var(--olive); flex: none; }
-.status.closed .dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
-.status .st-when { color: var(--soft); }
-.lang {
-  justify-self: end;
-  font: inherit; font-size: 0.875rem; color: inherit; background: none; border: 0;
-  padding: 0.5rem 0 0.5rem 0.5rem; margin-left: 0.25rem; cursor: pointer;
-  border-left: 1px solid var(--line); padding-left: 0.85rem;
-}
-@media (hover: hover) { .lang:hover { text-decoration: underline; text-underline-offset: 5px; } }
+/* a light frame on a 25% tint of the text colour, the colour field blurred behind it */
+.float{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;min-height:56px;text-decoration:none;color:var(--fg);
+  background:color-mix(in srgb,var(--fg) 25%,transparent);border:1px solid color-mix(in srgb,var(--fg) 55%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:0 10px 30px -14px rgba(0,0,0,.35);transition:background-color .9s var(--ease),color .9s var(--ease),border-color .9s var(--ease);animation:in .8s .8s var(--out) both}
+.float:hover{background:color-mix(in srgb,var(--fg) 34%,transparent)}
+@keyframes in{from{transform:translateY(140%)}}
+.float span{display:flex;flex-direction:column;line-height:1.05}
+.float b{font:800 21px/1 var(--disp);font-stretch:78%;letter-spacing:-.01em}
+.float small{font:500 13px/1.2 var(--disp);font-stretch:88%;margin-top:3px}
+.float:hover .arrow,.row:hover .arrow,.btn:hover .arrow{transform:translateX(6px)}
 
-/* ---------- Big logo ---------- */
-.brand { padding-block: 2rem 1.75rem; }
-.brand-title { margin: 0; }
-.brand-logo { width: 100%; margin-inline: auto; color: var(--ink); -webkit-mask-position: center; mask-position: center; }
+/* ---------- the deck: one page on screen at a time ---------- */
+.page{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html:not(.js) .page{background:var(--fb)}
+.js,.js body{height:100%;overflow:hidden}
+.js .page{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  visibility:hidden;opacity:0;transform:translateY(16vh) scale(.98);
+  transition:transform 1.1s var(--out),opacity .7s var(--ease),visibility 0s linear 1.1s}
+.js .page::-webkit-scrollbar{display:none}
+.js .page.past{transform:translateY(-12vh) scale(.97)}
+.js .page.on{visibility:visible;opacity:1;transform:none;transition:transform 1.1s var(--out) .12s,opacity .8s var(--ease) .12s,visibility 0s}
+/* inside a page, the parts rise in one after another */
+.js .page [data-r]{opacity:0;transform:translateY(46px);transition:opacity .5s var(--ease),transform .6s var(--out)}
+.js .page.on [data-r]{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--d,0s),transform 1.2s var(--out) var(--d,0s)}
+.inner{width:100%}
 
-/* ---------- Photos ---------- */
-.gallery { padding-bottom: 0.25rem; }
-.track {
-  --gap: 8px;
-  display: flex; gap: var(--gap);
-  overflow-x: auto; scroll-snap-type: x mandatory;
-  padding-inline: var(--pad); scroll-padding-inline: var(--pad);
-  scrollbar-width: none; outline: none;
-}
-.track::-webkit-scrollbar { display: none; }
-.slide {
-  flex: 0 0 84%; margin: 0; scroll-snap-align: start;
-  aspect-ratio: 4 / 5; background: #E8E3D8; overflow: hidden;
-}
-.slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-/* the poster video fills its 4:5 frame exactly in every browser (Safari sizes a video 2:1 until it loads) */
-.slide.is-video { position: relative; background: #E8E3D8 center / cover no-repeat; }
-.slide video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; background: transparent; }
-.g-bar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding-top: 0.85rem; min-height: 40px;
-}
-.g-count { font-size: 0.875rem; color: var(--soft); font-variant-numeric: tabular-nums; }
-.g-btns { display: none; gap: 0.5rem; }
-.g-btn {
-  width: 44px; height: 44px; display: inline-grid; place-items: center;
-  background: transparent; color: var(--ink); border: 1px solid var(--ink);
-  cursor: pointer; padding: 0;
-}
-.g-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-@media (hover: hover) { .g-btn:hover { background: var(--ink); color: var(--paper); } }
+/* rolling digits */
+.cd{display:flex;gap:clamp(10px,3vw,48px);flex-wrap:wrap}
+.cu{display:flex;flex-direction:column}
+.cd-row{display:flex;font-weight:800;font-stretch:75%;line-height:1;letter-spacing:-.03em;font-size:clamp(72px,14vw,210px)}
+.cd-d{display:block;height:1em;overflow:hidden}
+.cd-col{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.3,1.15,.5,1)}
+.cd-col > span{display:block;height:1em;text-align:center}
+.cd-lbl{font:500 15px/1.4 var(--disp);font-stretch:88%;margin-top:6px}
 
-/* one load moment: photos settle in after the logo */
-@media (prefers-reduced-motion: no-preference) {
-  .slide { animation: settle 0.6s cubic-bezier(.16,1,.3,1) both; }
-  .slide:nth-child(2) { animation-delay: 0.06s; }
-  .slide:nth-child(3) { animation-delay: 0.12s; }
-  @keyframes settle { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-}
+.btn{display:inline-flex;align-items:center;gap:18px;min-height:58px;padding:16px 24px;background:currentColor;text-decoration:none;
+  font-weight:700;font-stretch:85%;font-size:clamp(19px,2vw,25px);letter-spacing:-.02em}
+.btn b,.btn svg{color:var(--inv);font-weight:inherit;transition:color .9s var(--ease)}
+.link{font:500 17px var(--disp);font-stretch:88%;padding:10px 0;text-underline-offset:5px;text-decoration-thickness:1px}
+.title{font-weight:800;font-stretch:75%;font-size:clamp(48px,8vw,112px);letter-spacing:-.04em;line-height:.9;margin-top:10px}
 
-/* ---------- Intro: centred statement ---------- */
-.intro { padding-block: 3.5rem 4.5rem; text-align: center; }
-.intro-inner { display: flex; flex-direction: column; align-items: center; }
-.lede {
-  margin: 0; max-width: 18ch;
-  font-size: clamp(1.875rem, 7.4vw, 4rem); line-height: 1.08; letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-.lede-sub {
-  margin: 1.25rem 0 0; max-width: 34ch; color: var(--soft);
-  font-size: clamp(1rem, 2.4vw, 1.25rem); line-height: 1.4; text-wrap: balance;
-}
-.address {
-  display: inline-block; margin: 3rem 0 0; padding: 0.9rem 0;
-  border-block: 1px solid var(--ink);
-  font-size: clamp(1.0625rem, 3.6vw, 1.5rem); line-height: 1.35; letter-spacing: -0.01em;
-}
-.address span { white-space: nowrap; }
-.hours { list-style: none; margin: 1.75rem 0 2.25rem; padding: 0; width: min(100%, 21rem); text-align: left; }
-.hours li {
-  display: flex; justify-content: space-between; gap: 1rem;
-  padding: 0.35rem 0; color: var(--soft); font-variant-numeric: tabular-nums;
-}
-.hours li.today { color: var(--ink); }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 52px; padding: 0.9rem 2rem;
-  border: 1px solid var(--fg); background: var(--fg); color: var(--bg);
-  font-size: 0.9375rem; text-decoration: none;
-  transition: background 0.2s, color 0.2s;
-}
-@media (hover: hover) { .btn:hover { background: transparent; color: var(--fg); } }
+/* 1. logo and lede */
+.p-brand h1 .logo{width:100%;max-width:1240px}
+.lede{margin-top:clamp(24px,4vh,48px);font-weight:700;font-stretch:80%;font-size:clamp(34px,5.6vw,84px);letter-spacing:-.035em;line-height:1;max-width:18ch}
+.lede .k{line-height:1.02;padding:.06em 0;margin-bottom:-.1em}
+.lede .k > span{transition:transform .9s var(--rise),font-variation-settings .9s var(--rise)}
+.lede2{margin-top:14px;font-weight:500;font-stretch:90%;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.015em;line-height:1.2}
+.p-brand .label{margin-top:5vh}
 
-/* ---------- Restock: live countdown, the loud element ---------- */
-.restock { padding-block: 3rem 3.25rem; text-align: center; }
-.restock-inner { display: flex; flex-direction: column; align-items: center; }
-.restock h2 {
-  margin: 0; font-size: clamp(1.375rem, 5.2vw, 2.5rem); line-height: 1.15;
-  letter-spacing: -0.03em; color: var(--paper); text-wrap: balance;
-}
-.restock-label { margin: 1.5rem 0 0.6rem; color: var(--soft); font-size: 0.875rem; }
-.clock {
-  display: flex; justify-content: center; align-items: flex-start; gap: 0.08em;
-  font-size: clamp(1.75rem, 7.5vw, 3.25rem); line-height: 1; margin: 0;
-}
-.unit { display: flex; flex-direction: column; align-items: center; }
-.num {
-  display: block; font-variant-numeric: tabular-nums; letter-spacing: -0.05em;
-  color: var(--paper); will-change: transform;
-}
-.lbl { margin-top: 0.45rem; font-size: 0.75rem; letter-spacing: 0; color: var(--soft); }
-.sep { color: var(--soft); opacity: 0.45; letter-spacing: -0.05em; }
-.restock-today {
-  margin: 1.5rem 0 0; font-size: clamp(2rem, 9vw, 3.75rem); line-height: 1; letter-spacing: -0.04em; color: var(--paper);
-}
-.restock-today small { display: block; margin-top: 0.6rem; font-size: 0.9375rem; letter-spacing: 0; color: var(--soft); }
-@media (prefers-reduced-motion: no-preference) {
-  .num.tick { animation: tick 0.42s cubic-bezier(.16,1,.3,1); }
-  @keyframes tick {
-    from { transform: translate3d(0, -0.28em, 0); opacity: 0; }
-    to { transform: none; opacity: 1; }
-  }
-}
+/* 2. photos */
+.strip{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:4vh;
+  padding-left:var(--padL);padding-right:var(--padR);scroll-padding-left:var(--padL)}
+.strip::-webkit-scrollbar{display:none}
+.slide{flex:none;width:min(calc((100vw - var(--padL) - var(--padR) - 2 * clamp(10px,1.4vw,18px)) / 3),calc((100svh - 360px) * .8));aspect-ratio:1080/1350;
+  scroll-snap-align:start;position:relative;overflow:hidden;background:var(--c);box-shadow:0 30px 50px -30px rgba(20,20,19,.5)}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.missing img{display:none}
+.slide.missing::after{content:attr(data-n);position:absolute;left:18px;bottom:14px;font:800 clamp(56px,7vw,120px)/.85 var(--disp);font-stretch:75%;color:var(--f);letter-spacing:-.04em}
+.slide.missing::before{content:"";position:absolute;left:18px;top:20px;width:38%;aspect-ratio:1225/376;background:var(--f);
+  -webkit-mask:url(img/logo-paper.png) left/contain no-repeat;mask:url(img/logo-paper.png) left/contain no-repeat}
+.g-bar{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.g-btns{display:flex;gap:8px}
+.g-btn{width:48px;height:48px;display:grid;place-items:center;background:none;border:1.5px solid currentColor;cursor:pointer}
+.g-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.g-btn:hover{background:currentColor}
+.g-btn:hover svg{color:var(--inv)}
 
-/* ---------- Follow ---------- */
-.follow { padding-block: 4rem 4.5rem; text-align: center; }
-.follow h2 { margin: 0; font-size: 1rem; color: var(--soft); font-weight: 700; }
-.handle {
-  display: inline-block; margin: 0.5rem 0 2.25rem;
-  font-size: clamp(1.75rem, 8.2vw, 4.25rem); line-height: 1.05; letter-spacing: -0.04em;
-  text-decoration: none; background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 3px; background-repeat: no-repeat; background-position: 0 100%;
-  transition: background-size 0.45s cubic-bezier(.2,.8,.2,1);
-}
-@media (hover: hover) { .handle:hover { background-size: 100% 3px; } }
-.social-links { border-top: 1px solid var(--line); text-align: left; }
-.s-link {
-  display: flex; align-items: center; gap: 0.9rem;
-  padding: 1.15rem 0.25rem; border-bottom: 1px solid var(--line);
-  text-decoration: none; font-size: 1.0625rem;
-  transition: background 0.25s, color 0.25s, padding 0.25s;
-}
-.s-link span { flex: 1; }
-.s-link svg.brand-icon { width: 20px; height: 20px; fill: currentColor; flex: none; }
-.s-link .arrow { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; flex: none; transition: transform 0.25s; }
-@media (hover: hover) {
-  a.s-link:hover { background: var(--ink); color: var(--white); padding-inline: 1rem; }
-  a.s-link:hover .arrow { transform: translate(2px, -2px); }
-}
-a.s-link:active { background: var(--ink); color: var(--white); }
-.s-soon { color: var(--stone); }
+/* 3. visit */
+.p-visit h2{font-weight:800;font-stretch:75%;font-size:clamp(52px,7vw,108px);letter-spacing:-.045em;line-height:.88;margin-top:12px}
+.where{margin-top:14px;font-weight:500;font-stretch:90%;font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.15}
+.now{margin-top:22px;display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:85%;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.02em}
+.p-visit .btn{margin-top:24px}
+.hours{list-style:none;margin-top:36px;border-top:1px solid currentColor}
+.hours li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.hours li:not(.today) > *{opacity:.6}
+.hours li span{font-weight:600;font-stretch:85%;font-size:clamp(23px,3.2vw,42px);letter-spacing:-.025em;line-height:1.05}
+.hours li b{font-weight:800;font-stretch:75%;font-size:clamp(27px,4.2vw,58px);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.hours li small{display:block;font:500 14px var(--disp);font-stretch:88%;margin-top:4px;opacity:.85}
 
-/* ---------- Footer ---------- */
-footer { padding-block: 4rem 1.75rem; text-align: center; }
-.contact { display: grid; gap: 0.35rem; justify-items: center; margin: 0; }
-.contact a {
-  font-size: clamp(1.125rem, 4.6vw, 2.125rem); line-height: 1.3; letter-spacing: -0.02em;
-  text-decoration: none; overflow-wrap: anywhere;
-}
-@media (hover: hover) { .contact a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } }
-.back-top {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 0.75rem;
-  margin: 3.5rem 0 3rem; padding: 0; border: 0; background: none; color: var(--fg);
-  font: inherit; font-size: 0.9375rem; cursor: pointer;
-}
-.back-top .sq {
-  width: 56px; height: 56px; display: grid; place-items: center;
-  border: 1px solid var(--fg); transition: background 0.25s, color 0.25s, transform 0.35s cubic-bezier(.2,.8,.2,1);
-}
-.back-top .sq { will-change: transform; }
-@media (hover: hover) { .back-top:hover .sq { background: var(--fg); color: var(--bg); transform: translateY(-4px); } }
-.f-bottom {
-  display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
-  padding-top: 1.25rem; border-top: 1px solid var(--line);
-  color: var(--soft); font-size: 0.875rem;
-}
-.f-bottom p { margin: 0; }
+/* 4. restock */
+.today-big{margin-top:4vh;font:800 clamp(96px,22vw,320px)/.82 var(--disp);font-stretch:75%;letter-spacing:-.05em}
+.today-big small{display:block;margin-top:16px;font:600 clamp(22px,3vw,40px)/1.1 var(--disp);font-stretch:85%;letter-spacing:-.02em}
+.p-restock .cd{margin-top:4vh}
 
-/* floating back-to-top: spring in, scroll progress drawn inside the square */
-.to-top {
-  position: fixed; z-index: 40;
-  right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom));
-  width: 52px; height: 52px; padding: 0; border: 0; cursor: pointer;
-  background: var(--ink); color: var(--paper);
-  display: grid; place-items: center;
-  opacity: 0; transform: translate3d(0, 24px, 0) scale(0.8); pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.55s cubic-bezier(.34,1.56,.64,1);
-  will-change: transform, opacity; -webkit-tap-highlight-color: transparent;
-}
-.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-.to-top.show:active { transform: scale(0.9); transition-duration: 0.12s; }
-.to-top .ring { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); fill: none; }
-.to-top .ring rect { stroke-width: 1.5; }
-.to-top .ring .bg { stroke: rgba(246, 243, 236, 0.22); }
-.to-top .ring .bar { stroke: var(--paper); stroke-dasharray: 100; stroke-dashoffset: 100; }
-.arr { display: grid; place-items: center; overflow: hidden; position: relative; width: 20px; height: 20px; }
-.arr svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; will-change: transform; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .to-top:hover .arr svg, .back-top:hover .arr svg { animation: arrow-loop 0.55s cubic-bezier(.76,0,.24,1); }
-  @keyframes arrow-loop {
-    0% { transform: translate3d(0, 0, 0); }
-    45% { transform: translate3d(0, -120%, 0); }
-    46% { transform: translate3d(0, 120%, 0); }
-    100% { transform: translate3d(0, 0, 0); }
-  }
-}
+/* 5. ten years */
+.big{font-weight:800;font-stretch:75%;letter-spacing:-.03em;white-space:nowrap;line-height:.86;margin-left:-.04em}
+.big .k > span{transition:transform 1s var(--out),font-variation-settings 1s var(--out)}
+.after{margin-top:22px;max-width:30ch;font-weight:600;font-stretch:85%;font-size:clamp(24px,3.4vw,44px);letter-spacing:-.03em;line-height:1.08}
 
-/* logo overlay: ink curtain + gliding logo (back to top, and once per visit on load).
-   Transform-only: the curtain slides while its inner layer slides back the same amount,
-   so the light logo inside stays put and is cut exactly at the curtain edge, over a dark
-   copy outside it. Every moving part is its own GPU layer; nothing repaints. */
-.veil { position: fixed; inset: 0; z-index: 100; visibility: hidden; overflow: hidden; pointer-events: none; }
-.veil.on { visibility: visible; pointer-events: auto; }
-.veil-panel, .veil-inner { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
-.veil-panel { background: var(--ink); transform: translate3d(0, 100%, 0); }
-.veil-inner { transform: translate3d(0, -100%, 0); }
-.veil-mask { position: absolute; left: 0; top: 0; width: 0; overflow: hidden; will-change: transform; }
-.veil-logo {
-  width: 100%; pointer-events: none;
-  -webkit-mask-position: center; mask-position: center;
-  will-change: transform; backface-visibility: hidden;
-}
-.veil-light { color: var(--paper); }
-.veil-dark { position: absolute; left: 0; top: 0; width: 0; color: var(--ink); opacity: 0; }
-html.intro { overflow: hidden; }
-html.intro .veil { visibility: visible; }
-html.intro .veil { pointer-events: auto; }
-html.intro .veil-panel, html.intro .veil-inner { transform: none; }
-html.intro .brand-logo { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .gallery.replay .slide { animation: settle 0.7s cubic-bezier(.16,1,.3,1) both; }
-  .gallery.replay .slide:nth-child(1) { animation-delay: 0.32s; }
-  .gallery.replay .slide:nth-child(2) { animation-delay: 0.38s; }
-  .gallery.replay .slide:nth-child(3) { animation-delay: 0.44s; }
-}
+/* 6. follow */
+.p-follow h2.fit{margin-top:2vh;line-height:1}
+.handle{display:inline-flex;align-items:center;gap:.14em;font-weight:800;font-stretch:75%;letter-spacing:-.04em;line-height:1;white-space:nowrap;text-decoration:none}
+.handle svg{width:.6em;height:.6em;flex:none;fill:currentColor;transition:transform .6s var(--out)}
+.handle:hover svg{transform:rotate(-8deg) scale(1.06)}
+.handle .k{line-height:1.02;padding:.06em 0 .1em}
+.handle .k > span{transition:transform .9s var(--rise),font-variation-settings .9s var(--rise)}
+.rows{margin-top:4vh;border-top:1px solid currentColor;display:grid;grid-template-columns:minmax(0,1fr)}
+.row{display:grid;grid-template-columns:32px minmax(0,1fr) 26px;align-items:center;gap:18px;padding:14px 0;text-decoration:none;
+  border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);font-weight:700;font-stretch:85%;font-size:clamp(23px,2.8vw,36px);letter-spacing:-.025em;line-height:1.05}
+.row.soon{font-weight:500}
+.row.soon > span:last-child{opacity:.82}
+/* the icons stand on their own, no ring */
+.ic{width:32px;height:32px;display:grid;place-items:center}
+.ic svg{width:28px;height:28px;fill:currentColor;transition:transform .4s var(--out)}
+.row:hover .ic svg{transform:scale(1.12) rotate(-6deg)}
 
-/* ---------- Desktop ---------- */
-@media (min-width: 760px) {
-  .top .wrap { height: 64px; }
-  .top-logo { width: 116px; }
-  .brand { padding-block: 2.5rem 2.25rem; }
-  .brand-logo { width: min(100%, 30vh * 3.26); }
-  .track { --gap: 6px; padding-inline: 0; scroll-padding-inline: 0; }
-  .slide { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
-  /* the row is sized so three 4:5 tiles fit under the logo on the first screen (set by the carousel script) */
-  .track { max-width: var(--row-w, none); margin-inline: auto; }
-  .g-bar { width: min(var(--row-w, 1280px), 100%); padding-inline: 0; }
-  .g-btns { display: flex; }
-  .intro { padding-block: 6rem 7rem; }
-  .restock { padding-block: 4rem 4.25rem; }
-  .follow { padding-block: 6rem 6.5rem; }
-  .social-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-left: 1px solid var(--line); }
-  .s-link { padding: 1.5rem 1.25rem; border-right: 1px solid var(--line); }
-  @media (hover: hover) { a.s-link:hover { padding-inline: 1.25rem; } }
-  footer { padding-block: 6rem 2rem; }
-  .to-top { right: 24px; bottom: 24px; }
+/* 7. contact */
+.contact{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-weight:700;font-stretch:78%;font-size:clamp(26px,7.2vw,110px);letter-spacing:-.04em;line-height:1}
+.contact a{text-decoration:none;white-space:nowrap}
+.contact a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.f-mid{margin-top:6vh;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top-btn{display:inline-flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;font:600 17px var(--disp);font-stretch:85%}
+.top-btn i{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid currentColor}
+.top-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.f-bottom{margin-top:26px;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:15px;opacity:.85}
+
+@media (min-width:900px){
+  .bar .logo{width:138px}
+  .p-visit .inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:5vw;align-items:center}
+  .p-visit .hours{margin-top:0}
+  .rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
+  .page.band{padding-right:max(var(--padR),96px)}
 }
-@media (max-width: 460px) {
-  .top .wrap { gap: 0.6rem; }
-  .top-logo { width: 68px; }
-  .status { font-size: 0.875rem; gap: 0.4rem; }
-  .lang { font-size: 0.8125rem; border-left: 0; margin-left: 0; padding-left: 0.4rem; }
+/* the text menu needs this much room to leave the status centred */
+@media (max-width:1400px){
+  .bar nav{display:none}
 }
-@media (max-width: 370px) {
-  .top-logo { width: 62px; }
-  .status { font-size: 0.8125rem; }
-  .lang { font-size: 0.78rem; }
+@media (max-width:760px){
+  .slide{width:min(72vw,calc((100svh - 330px) * .8))}
+  .bar .status small{display:none}
+  .float{left:max(16px,env(safe-area-inset-left,0px));justify-content:space-between}
+  .count{display:none}
+  .dots{right:max(4px,env(safe-area-inset-right,0px))}
+  .dots button{padding:4px}
+  .page.band{padding-right:max(var(--padR),34px)}
+  .row{grid-template-columns:28px minmax(0,1fr) 22px;gap:14px}
+  .ic{width:28px;height:28px}
+  .ic svg{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  body,.float,.btn b,.btn svg{transition:none}
+  .float{animation:none}
+  .js .page,.js .page.on,.js .page [data-r],.js .page.on [data-r],.lede .k > span,.big .k > span,.handle .k > span,.cd-col{transition:none}
 }
 </style>
-<script>
-/* show the logo overlay once per visit, before first paint */
-(function () {
-  try {
-    var d = document.documentElement;
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (sessionStorage.getItem('mv-intro')) return;
-    sessionStorage.setItem('mv-intro', '1');
-    d.classList.add('intro');
-    setTimeout(function () { d.classList.remove('intro'); }, 4500);
-  } catch (e) {}
-})();
-</script>
 </head>
 <body>
-<div class="veil" id="veil" aria-hidden="true">
-  <span class="logo veil-logo veil-dark" id="veilDark"></span>
-  <div class="veil-panel" id="veilPanel"><div class="veil-inner" id="veilInner"><span class="veil-mask" id="veilMask"><span class="logo veil-logo veil-light" id="veilLight"></span></span></div></div>
-</div>
+<svg hidden><symbol id="arrow" viewBox="0 0 26 16"><path d="M0 8h24M17 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain"></div>
 
-<header class="top at-top">
-  <div class="wrap">
-    <a class="top-home" href="#top" aria-label="Momoko Vintage"><span class="logo top-logo" aria-hidden="true"></span></a>
-    <p class="status" id="openStatus" hidden><span class="dot" aria-hidden="true"></span><span class="st-state"></span><span class="st-when"></span></p>
-    <button class="lang" type="button" id="langBtn" aria-label="Switch to English">en</button>
+<header class="bar band">
+  <a href="#bolt" data-go="0" aria-label="Momoko Vintage"><span class="logo"></span></a>
+  <p class="status closed" data-status><i></i><span data-st></span><small data-when></small></p>
+  <div class="bar-end">
+    <nav aria-label="menü">
+      <a href="#fotok" data-go="1"><span data-lang="hu">fotók</span><span data-lang="en">photos</span></a>
+      <a href="#latogass" data-go="2"><span data-lang="hu">nyitvatartás</span><span data-lang="en">opening hours</span></a>
+      <a href="#ujratoltes" data-go="3"><span data-lang="hu">újratöltés</span><span data-lang="en">restock</span></a>
+      <a href="#kovess" data-go="5"><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></a>
+      <a href="nyeremenyjatek/index.html" data-gw><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Nyelv / Language">
+      <button type="button" id="btn-hu" aria-pressed="true">hu</button>
+      <button type="button" id="btn-en" aria-pressed="false">en</button>
+    </div>
   </div>
 </header>
 
-<main id="top">
-  <section class="brand" id="brand">
-    <div class="wrap">
-      <h1 class="brand-title"><span class="sr-only">Momoko Vintage</span><span class="logo brand-logo" aria-hidden="true"></span></h1>
+<main id="deck">
+  <!-- 1: logo and lede, as on the live site -->
+  <section class="page band p-brand on" id="bolt" data-name="bolt|shop" style="--fb:#4D1821">
+    <div class="inner">
+      <h1><span class="sr">Momoko Vintage</span><span class="logo" aria-hidden="true"></span></h1>
+      <p class="lede" data-lang="hu">Válogatott vintage és modern klasszikusok.</p>
+      <p class="lede" data-lang="en">Curated vintage and modern classics.</p>
+      <p class="lede2" data-lang="hu" data-r style="--d:.5s">Ruhák, cipők, táskák és kiegészítők.</p>
+      <p class="lede2" data-lang="en" data-r style="--d:.5s">Clothing, footwear, bags and accessories.</p>
+      <p class="label" data-lang="hu" data-r style="--d:.65s">1088 Budapest, Krúdy utca 9, Palotanegyed</p>
+      <p class="label" data-lang="en" data-r style="--d:.65s">1088 Budapest, Krúdy st. 9, Palace Quarter</p>
     </div>
   </section>
 
-  <section class="gallery" aria-roledescription="carousel" aria-label="Momoko Vintage fotók" data-en-label="Momoko Vintage photos">
-    <div class="track" id="track" tabindex="0"></div>
-    <div class="wrap g-bar" id="gBar">
-      <span class="g-count" id="gCount" aria-live="polite"></span>
-      <div class="g-btns" id="gBtns">
-        <button class="g-btn" type="button" id="gPrev" aria-label="Előző fotó" data-en-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
-        <button class="g-btn" type="button" id="gNext" aria-label="Következő fotó" data-en-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+  <!-- 2: photos -->
+  <section class="page" id="fotok" data-name="fotók|photos" style="--fb:#F0ECE4" aria-roledescription="carousel" aria-label="Momoko Vintage fotók">
+    <div class="band">
+      <p class="label" data-r><span data-lang="hu">a boltból</span><span data-lang="en">from the shop</span></p>
+      <h2 class="title" data-r style="--d:.08s"><span data-lang="hu">az eheti újratöltésből</span><span data-lang="en">from this week's restock</span></h2>
+    </div>
+    <div class="strip" id="strip" tabindex="0" data-r style="--d:.18s"></div>
+    <div class="g-bar band" data-r style="--d:.28s">
+      <span class="label" id="gCount" aria-live="polite"></span>
+      <div class="g-btns">
+        <button class="g-btn" type="button" id="gPrev" aria-label="Előző fotó"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+        <button class="g-btn" type="button" id="gNext" aria-label="Következő fotó"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
       </div>
     </div>
   </section>
 
-  <section class="intro" aria-label="Momoko Vintage">
-    <div class="wrap intro-inner">
-      <p class="lede" data-en="Curated vintage and modern classics.">Válogatott vintage és modern klasszikusok.</p>
-      <p class="lede-sub" data-en="Clothing, footwear, bags and accessories.">Ruhák, cipők, táskák és kiegészítők.</p>
-      <p class="address" data-en="&lt;span&gt;1088 Budapest,&lt;/span&gt; &lt;span&gt;Krúdy st. 9, Palace Quarter&lt;/span&gt;"><span>1088 Budapest,</span> <span>Krúdy utca 9, Palotanegyed</span></p>
-      <ul class="hours">
-        <li><span data-en="monday–friday">hétfő–péntek</span><span>11:00–20:00</span></li>
-        <li><span data-en="saturday">szombat</span><span>10:00–19:00</span></li>
-        <li><span data-en="sunday">vasárnap</span><span>12:00–18:00</span></li>
+  <!-- 3: visit -->
+  <section class="page band p-visit" id="latogass" data-name="nyitvatartás|opening hours" style="--fb:#4D1821">
+    <div class="inner">
+      <div>
+        <p class="label" data-r><span data-lang="hu">látogass el</span><span data-lang="en">visit us</span></p>
+        <h2 data-r style="--d:.08s"><span data-lang="hu">Krúdy utca 9.</span><span data-lang="en">Krúdy st. 9</span></h2>
+        <p class="where" data-r style="--d:.16s"><span data-lang="hu">1088 Budapest, Palotanegyed</span><span data-lang="en">1088 Budapest, Palace Quarter</span></p>
+        <p class="now closed" data-status data-r style="--d:.24s"><i></i><span data-st></span><span data-when class="dim"></span></p>
+        <a class="btn" data-r style="--d:.32s" href="https://www.google.com/maps/search/?api=1&amp;query=Momoko%20Vintage%2C%20Kr%C3%BAdy%20utca%209%2C%201088%20Budapest" rel="noopener">
+          <b data-lang="hu">útvonaltervezés</b><b data-lang="en">get directions</b>
+          <svg class="arrow" width="26" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <ul class="hours" id="hours">
+        <li data-r style="--d:.2s"><span><span data-lang="hu">hétfő–péntek</span><span data-lang="en">monday–friday</span><small data-today></small></span><b>11:00–20:00</b></li>
+        <li data-r style="--d:.3s"><span><span data-lang="hu">szombat</span><span data-lang="en">saturday</span><small data-today></small></span><b>10:00–19:00</b></li>
+        <li data-r style="--d:.4s"><span><span data-lang="hu">vasárnap</span><span data-lang="en">sunday</span><small data-today></small></span><b>12:00–18:00</b></li>
       </ul>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Momoko%20Vintage%2C%20Kr%C3%BAdy%20utca%209%2C%201088%20Budapest" target="_blank" rel="noopener" data-en="get directions">útvonaltervezés</a>
     </div>
   </section>
 
-  <section class="restock dark" aria-labelledby="restock-title">
-    <div class="wrap restock-inner">
-      <h2 id="restock-title" data-en="weekly restock">heti újratöltés hétfőnként</h2>
-      <div id="restockCount" hidden>
-        <p class="restock-label" data-en="next">következő</p>
-        <div class="clock" role="timer" id="clock">
-          <div class="unit"><span class="num" data-u="d">00</span><span class="lbl" data-en="days">nap</span></div>
-          <span class="sep" aria-hidden="true">:</span>
-          <div class="unit"><span class="num" data-u="h">00</span><span class="lbl" data-en="hours">óra</span></div>
-          <span class="sep" aria-hidden="true">:</span>
-          <div class="unit"><span class="num" data-u="m">00</span><span class="lbl" data-en="min">perc</span></div>
-          <span class="sep" aria-hidden="true">:</span>
-          <div class="unit"><span class="num" data-u="s">00</span><span class="lbl" data-en="sec">mp</span></div>
+  <!-- 4: weekly restock -->
+  <section class="page band p-restock" id="ujratoltes" data-name="újratöltés|restock" style="--fb:#141413" aria-labelledby="rs-title">
+    <div class="inner">
+      <p class="label" data-r><span data-lang="hu">minden hétfőn nyitástól</span><span data-lang="en">every monday from opening</span></p>
+      <h2 class="title" id="rs-title" data-r style="--d:.08s"><span data-lang="hu">heti újratöltés</span><span data-lang="en">weekly restock</span></h2>
+      <div id="rsCount" data-r style="--d:.2s">
+        <div class="cd" role="timer" data-clock="rs">
+          <div class="cu"><div class="cd-row" data-u="d"></div><span class="cd-lbl" data-lang="hu">nap</span><span class="cd-lbl" data-lang="en">days</span></div>
+          <div class="cu"><div class="cd-row" data-u="h"></div><span class="cd-lbl" data-lang="hu">óra</span><span class="cd-lbl" data-lang="en">hours</span></div>
+          <div class="cu"><div class="cd-row" data-u="m"></div><span class="cd-lbl" data-lang="hu">perc</span><span class="cd-lbl" data-lang="en">min</span></div>
+          <div class="cu"><div class="cd-row" data-u="s"></div><span class="cd-lbl" data-lang="hu">mp</span><span class="cd-lbl" data-lang="en">sec</span></div>
         </div>
       </div>
-      <p class="restock-today" id="restockToday" hidden><span data-en="today">ma van</span><small data-en="fresh pieces are in, come by">friss darabok várnak, gyere be</small></p>
+      <p class="today-big" id="rsToday" hidden><span data-lang="hu">ma van</span><span data-lang="en">today</span>
+        <small data-lang="hu">friss darabok várnak, gyere be</small><small data-lang="en">fresh pieces are in, come by</small></p>
     </div>
   </section>
 
-  <script>
-  /* Photo carousel. Every photo in POOL can be browsed (swipe or arrows).
-     The photo shown first changes every 3 days.
-     This list is rewritten automatically when new photos are uploaded. */
-  (function () {
-    /* POOL:START */
-    var POOL = [
-    'p-202612061012-01.webp',
-    'p-202612061012-02.webp',
-    'p-202612061012-03.webp',
-    'p-202612061012-04.webp',
-    'p-202612061012-05.webp',
-    'p-202612061012-06.webp'
-    ];
-    var START = Date.UTC(2026, 11, 6);
-    /* POOL:END */
-    /* A poster shown first on phones and in the middle on desktop until the given day (sale, event).
-       Kept outside POOL so new photo uploads don't remove it; after `until` it hides itself. */
-    /* none right now. To show a poster: var FEATURE = { name: 'sale-YYYYMMDD-mono.webp', video: 'sale-YYYYMMDD-motion.mp4' (optional),
-       until: Date.UTC(YYYY, M-1, D), alt: { hu: '…', en: '…' } }; */
-    /* Gift cards (6 Dec 2026): shown until 1 Feb 2027, the day after the vouchers expire. */
-    var FEATURE = { name: 'feature-20261206-giftcard.webp', until: Date.UTC(2027, 1, 1),
-      alt: { hu: 'Momoko Vintage ajándékkártya', en: 'Momoko Vintage gift card' } };
-    var track = document.getElementById('track');
-    var count = document.getElementById('gCount');
-    var btns = document.getElementById('gBtns');
-    var n = POOL.length;
-    if (!track || !n) return;
+  <!-- 5: ten years -->
+  <section class="page band" id="rolunk" data-name="rólunk|about us" style="--fb:#FF6F61">
+    <div class="inner">
+      <p class="label" data-r><span data-lang="hu">rólunk</span><span data-lang="en">about us</span></p>
+      <h2 class="big fit" data-lang="hu" data-vh=".42"><span class="k">10 év</span></h2>
+      <h2 class="big fit" data-lang="en" data-vh=".42"><span class="k">10 years</span></h2>
+      <p class="after" data-lang="hu" data-r style="--d:.45s">Tíz éves a boltunk, itt a Palotanegyedben. Korábban Typo Showroom volt a nevünk, és egy éves az új nevünk, a Momoko Vintage!</p>
+      <p class="after" data-lang="en" data-r style="--d:.45s">Our shop is ten years old, right here in the Palace Quarter. We used to be called Typo Showroom, and our new name, Momoko Vintage, turns one!</p>
+    </div>
+  </section>
 
-    var now = new Date();
-    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-    var first = Math.max(0, Math.floor((today - START) / 86400000 / 3)) % n;
-    var order = POOL.slice(first).concat(POOL.slice(0, first));
-    var wide = false;
-    if (FEATURE && today < FEATURE.until) {
-      /* phones (one photo at a time): first slide; desktop (three in a row): the middle one */
-      wide = window.matchMedia && window.matchMedia('(min-width: 760px)').matches;
-      order.splice(wide ? Math.min(1, order.length) : 0, 0, FEATURE.name);
-      n = order.length;
-    }
+  <!-- 6: follow -->
+  <section class="page band p-follow" id="kovess" data-name="kövess minket|follow us" style="--fb:#C3BDFF" aria-labelledby="fl-title">
+    <div class="inner">
+      <p class="label" id="fl-title" data-r><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></p>
+      <h2 class="fit" data-vh=".24"><a class="handle" href="https://www.instagram.com/momoko_vintage/" rel="noopener" aria-label="@momoko_vintage, Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="k">@momoko_vintage</span></a></h2>
+      <div class="rows">
+        <a class="row" data-r style="--d:.36s" href="https://www.tiktok.com/@momoko_vintage" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span>tiktok</span><svg class="arrow" width="26" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="row" data-r style="--d:.42s" href="https://www.facebook.com/momokovintage" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span><span>facebook</span><svg class="arrow" width="26" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="row" data-r style="--d:.48s" href="https://www.google.com/maps/search/?api=1&amp;query=Momoko%20Vintage%2C%20Kr%C3%BAdy%20utca%209%2C%201088%20Budapest" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg></span><span>google</span><svg class="arrow" width="26" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="row soon" data-r style="--d:.54s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5h16l-1.3 14.5H5.3L4 7.5zm4.5 0V6a3.5 3.5 0 0 1 7 0v1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><span data-lang="hu">online platformokon is hamarosan</span><span data-lang="en">online shops coming soon</span></span></p>
+      </div>
+    </div>
+  </section>
 
-    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var featVid = null, holdUntil = 0, playedOnce = false;
-    order.forEach(function (name, i) {
-      var fig = document.createElement('figure');
-      fig.className = 'slide';
-      if (FEATURE && name === FEATURE.name && FEATURE.video && !still) {
-        var vid = document.createElement('video');
-        vid.muted = true; vid.setAttribute('muted', '');
-        vid.playsInline = true; vid.setAttribute('playsinline', '');
-        vid.preload = 'auto';
-        vid.poster = '/img/' + name;
-        vid.src = '/img/' + FEATURE.video;
-        vid.width = 1080; vid.height = 1350;
-        vid.setAttribute('role', 'img');
-        vid.setAttribute('aria-label', FEATURE.alt[document.documentElement.lang === 'en' ? 'en' : 'hu']);
-        fig.classList.add('is-video');
-        fig.style.backgroundImage = 'url(/img/' + name + ')';
-        fig.appendChild(vid);
-        track.appendChild(fig);
-        /* play from the start each time the poster comes back into view (never behind the
-           opening logo curtain); then it rests on the last frame */
-        featVid = vid;
-        vid.addEventListener('ended', function () { playedOnce = true; holdUntil = Date.now() + 2500; });
-        /* Robust start: decide from the element's real position every time (not from a stored
-           threshold), retry after a blocked autoplay (iPhone Low Power Mode, in-app browsers) on the
-           first touch, rewind safely, and restart when the page comes back from the back/forward cache. */
-        (function () {
-          var root = document.documentElement, ready = true;
-          function shown() {
-            var r = vid.getBoundingClientRect();
-            if (!r.width || !r.height) return 0;
-            var w = Math.min(r.right, innerWidth) - Math.max(r.left, 0);
-            var h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-            return w > 0 && h > 0 ? (w * h) / (r.width * r.height) : 0;
-          }
-          function rewind() { try { if (vid.currentTime > 0) vid.currentTime = 0; } catch (e) {} }
-          function maybePlay() {
-            if (document.hidden || root.classList.contains('intro')) return;
-            var v = shown();
-            if (v < 0.1) { if (!vid.paused) vid.pause(); ready = true; return; }
-            if (!ready || v < 0.5 || (!vid.paused && !vid.ended)) return;
-            ready = false; rewind();
-            var p = vid.play();
-            if (p && p.catch) p.catch(function () { ready = true; });
-          }
-          if ('IntersectionObserver' in window) {
-            new IntersectionObserver(maybePlay, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] }).observe(vid);
-          }
-          new MutationObserver(maybePlay).observe(root, { attributes: true, attributeFilter: ['class'] });
-          ['loadedmetadata', 'canplay'].forEach(function (t) { vid.addEventListener(t, maybePlay); });
-          var raf2;
-          function soon() { cancelAnimationFrame(raf2); raf2 = requestAnimationFrame(maybePlay); }
-          track.addEventListener('scroll', soon, { passive: true });
-          addEventListener('scroll', soon, { passive: true });
-          addEventListener('resize', soon);
-          document.addEventListener('visibilitychange', maybePlay);
-          /* a touch counts as permission to play where autoplay was refused */
-          ['touchend', 'pointerup', 'keydown'].forEach(function (t) {
-            addEventListener(t, function () { if (vid.paused && !vid.ended) { ready = true; maybePlay(); } }, { passive: true });
-          });
-          addEventListener('pageshow', function (e) { if (e.persisted) { ready = true; rewind(); maybePlay(); } });
-          /* safety net for the first 20 s: if it should be playing but isn't, try again */
-          var tries = 0, watch = setInterval(function () {
-            if (++tries > 20 || vid.ended || (!vid.paused && vid.currentTime > 0)) { if (tries > 20 || vid.ended) clearInterval(watch); return; }
-            if (vid.paused && vid.currentTime === 0) { ready = true; maybePlay(); }
-          }, 1000);
-        })();
-        return;
-      }
-      var img = document.createElement('img');
-      img.src = '/img/' + name;
-      img.width = 1080; img.height = 1350;
-      img.alt = 'Momoko Vintage, válogatott vintage darab ' + (i + 1);
-      if (FEATURE && name === FEATURE.name) img.alt = FEATURE.alt[document.documentElement.lang === 'en' ? 'en' : 'hu'];
-      img.decoding = 'async';
-      img.draggable = false;
-      if (i > 2) img.loading = 'lazy';
-      fig.appendChild(img);
-      track.appendChild(fig);
-    });
-
-    /* desktop: shrink the row (never stretch it) so the whole 4:5 tiles, poster included,
-       are visible on the first screen below the logo */
-    var desk = window.matchMedia ? window.matchMedia('(min-width: 760px)') : null;
-    function fitRow() {
-      var gallery = track.parentElement;
-      if (!desk || !desk.matches) { gallery.style.removeProperty('--row-w'); return; }
-      gallery.style.removeProperty('--row-w');
-      /* distance from the top of the page (measured from the top bar, so the intro's
-         temporary 96px shift doesn't count) */
-      var head = document.querySelector('.top');
-      var top = track.getBoundingClientRect().top - (head ? head.getBoundingClientRect().top : -(window.scrollY || 0));
-      var avail = innerHeight - top - 16;
-      var g = parseFloat(getComputedStyle(track).columnGap) || 0;
-      var w = Math.max(3 * 220 + 2 * g, Math.floor(avail * 0.8) * 3 + 2 * g);
-      if (w < track.clientWidth - 1) gallery.style.setProperty('--row-w', w + 'px');
-    }
-    fitRow();
-    window.addEventListener('resize', function () { fitRow(); update(); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitRow(); update(); });
-    /* the opening logo curtain shifts the layout while it plays: measure again once it is gone */
-    new MutationObserver(function () {
-      if (!document.documentElement.classList.contains('intro')) { fitRow(); update(); }
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-
-    function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
-    function step() { return track.firstElementChild.getBoundingClientRect().width + gap(); }
-    function perView() { return Math.max(1, Math.floor((track.clientWidth + gap() + 2) / step())); }
-    function index() {
-      var max = track.scrollWidth - track.clientWidth;
-      if (track.scrollLeft >= max - 4) return n - perView();
-      return Math.round(track.scrollLeft / step());
-    }
-    function update() {
-      var overflow = track.scrollWidth > track.clientWidth + 4;
-      btns.style.visibility = overflow ? '' : 'hidden';
-      var pv = perView(), i = index();
-      count.textContent = pv > 1
-        ? (overflow ? (i + 1) + '–' + Math.min(n, i + pv) + ' / ' + n : '')
-        : (i + 1) + ' / ' + n;
-    }
-    function go(i) {
-      var max = n - perView();
-      if (i > max) i = 0;
-      if (i < 0) i = max;
-      track.scrollTo({ left: i * step(), behavior: 'smooth' });
-    }
-    document.getElementById('gPrev').addEventListener('click', function () { stop(); go(index() - 1); });
-    document.getElementById('gNext').addEventListener('click', function () { stop(); go(index() + 1); });
-    track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { stop(); go(index() + 1); }
-      if (e.key === 'ArrowLeft') { stop(); go(index() - 1); }
-    });
-    var raf;
-    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-
-    /* gentle auto-advance every 5 s; stops for good once someone browses */
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var timer = null;
-    function stop() { clearInterval(timer); timer = null; }
-    ['pointerdown', 'touchstart', 'wheel'].forEach(function (t) { track.addEventListener(t, stop, { passive: true }); });
-    if (!reduce) timer = setInterval(function () {
-      /* desktop: the poster video stays in the middle, so no auto-advance while it is featured */
-      if (featVid && wide) return;
-      /* phones: stay on the poster until its motion has played once (also when autoplay was
-         blocked and is waiting for a tap), then let the last frame sit for a moment */
-      if (featVid && (!playedOnce || (!featVid.paused && !featVid.ended) || Date.now() < holdUntil)) return;
-      if (!document.hidden && track.scrollWidth > track.clientWidth + 4) go(index() + 1);
-    }, 5000);
-  })();
-  </script>
-
-  <section class="follow white" id="follow" aria-labelledby="follow-title">
-    <div class="wrap">
-      <h2 id="follow-title" data-en="follow us">kövess minket</h2>
-      <a class="handle" href="https://www.instagram.com/momoko_vintage/" target="_blank" rel="noopener">@momoko_vintage</a>
-      <div class="social-links">
-        <a class="s-link" href="https://www.instagram.com/momoko_vintage/" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>instagram</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
-        <a class="s-link" href="https://www.tiktok.com/@momoko_vintage" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>tiktok</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
-        <a class="s-link" href="https://www.facebook.com/momokovintage" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>facebook</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
-        <a class="s-link" href="https://www.google.com/maps/search/?api=1&amp;query=Momoko%20Vintage%2C%20Kr%C3%BAdy%20utca%209%2C%201088%20Budapest" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg><span>google</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
-        <div class="s-link s-soon"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16l-1.3 14.5H5.3L4 7.5zm4.5 0V6a3.5 3.5 0 0 1 7 0v1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-en="online shops coming soon">online platformokon is hamarosan</span></div>
+  <!-- 7: contact -->
+  <section class="page band" id="kapcsolat" data-name="kapcsolat|contact" style="--fb:#1E5B4F">
+    <div class="inner">
+      <p class="label" data-r><span data-lang="hu">írj vagy hívj</span><span data-lang="en">write or call</span></p>
+      <p class="contact" data-r style="--d:.1s"><a href="tel:+36306170265">+36&nbsp;30&nbsp;617&nbsp;0265</a><a href="mailto:info@momokovintage.com">info@momokovintage.com</a></p>
+      <div class="f-mid" data-r style="--d:.25s">
+        <a class="link" href="nyeremenyjatek/index.html" data-gw><span data-lang="hu">nyereményjáték: 3×10 000 Ft</span><span data-lang="en">giveaway: 3×10,000 HUF</span></a>
+        <button class="top-btn" type="button" data-go="0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i><span data-lang="hu">vissza az elejére</span><span data-lang="en">back to the start</span></button>
+      </div>
+      <div class="f-bottom" data-r style="--d:.35s">
+        <p data-lang="hu">vintage és még sok más. korábban typo showroom.</p>
+        <p data-lang="en">vintage and more. formerly typo showroom.</p>
+        <p>© <span id="year">2026</span> momoko vintage</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="dark">
-  <div class="wrap">
-    <p class="contact">
-      <a href="tel:+36306170265">+36 30 617 0265</a>
-      <a class="js-mail" data-u="info" data-d="momokovintage.com" href="#">info [at] momokovintage.com</a>
-    </p>
-    <button class="back-top" type="button" data-top>
-      <span class="sq" aria-hidden="true"><span class="arr"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></span>
-      <span data-en="back to the top">vissza a tetejére</span>
-    </button>
-    <div class="f-bottom">
-      <p data-en="vintage and more. formerly typo showroom.">vintage és még sok más. korábban typo showroom.</p>
-      <p>© <span id="year"></span> momoko vintage</p>
-    </div>
-  </div>
-</footer>
+<nav class="dots" id="dots" aria-label="oldalak"></nav>
+<p class="count" aria-hidden="true"><span id="cNow">01</span><span class="progress"><b id="cBar"></b></span><span id="cAll">07</span></p>
 
-<button class="to-top" id="toTop" type="button" data-top aria-label="Vissza a tetejére" data-en-label="Back to the top">
-  <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><rect class="bg" x="0.75" y="0.75" width="38.5" height="38.5"/><rect class="bar" x="0.75" y="0.75" width="38.5" height="38.5" pathLength="100"/></svg>
-  <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
-</button>
+<!-- the giveaway, one press away from every page -->
+<aside aria-label="nyereményjáték / giveaway">
+<a class="float" href="nyeremenyjatek/index.html" data-gw>
+  <span>
+    <b data-lang="hu" data-ph="0 1">nyereményjáték</b><b data-lang="en" data-ph="0 1">giveaway</b>
+    <b data-lang="hu" data-ph="2">legutóbbi nyereményjáték</b><b data-lang="en" data-ph="2">latest giveaway</b>
+    <small data-lang="hu" data-ph="0">3×10 000 Ft utalvány, nevezés dec. 18-ig</small><small data-lang="en" data-ph="0">3×10,000 HUF vouchers, enter by dec 18</small>
+    <small data-lang="hu" data-ph="1 2">3×10 000 Ft utalvány</small><small data-lang="en" data-ph="1 2">3×10,000 HUF vouchers</small>
+  </span>
+  <svg class="arrow" width="26" height="16" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</aside>
 
 <script>
-/* Hungarian / English switch */
-(function () {
-  var btn = document.getElementById('langBtn');
-  var nodes = document.querySelectorAll('[data-en]');
-  var labels = document.querySelectorAll('[data-en-label]');
-  /* the English page (/en/, built by tools/build_en.py) arrives with English text and the Hungarian kept in data-hu */
-  labels.forEach(function (n) { if (!n.hasAttribute('data-hu-label')) n.setAttribute('data-hu-label', n.getAttribute('aria-label')); });
-  nodes.forEach(function (n) { if (!n.hasAttribute('data-hu')) n.setAttribute('data-hu', n.innerHTML); });
-  var lang = document.documentElement.lang === 'en' ? 'en' : 'hu';
-  function apply(l) {
-    nodes.forEach(function (n) { n.innerHTML = l === 'en' ? n.getAttribute('data-en') : n.getAttribute('data-hu'); });
-    labels.forEach(function (n) { n.setAttribute('aria-label', l === 'en' ? n.getAttribute('data-en-label') : n.getAttribute('data-hu-label')); });
-    document.documentElement.lang = l;
-    btn.textContent = l === 'en' ? 'hu' : 'en';
-    btn.setAttribute('aria-label', l === 'en' ? 'Váltás magyarra' : 'Switch to English');
-    document.title = l === 'en'
-      ? 'Momoko Vintage – vintage and designer secondhand shop in Budapest'
-      : 'Momoko Vintage – vintage és designer second hand bolt Budapesten';
-    /* keep the address bar on the matching page, so a shared link opens in the same language */
-    if (history.replaceState && /^https?:/.test(location.protocol)) {
-      history.replaceState(null, '', (l === 'en' ? '/en/' : '/') + location.hash);
-    }
-  }
-  btn.addEventListener('click', function () { lang = lang === 'hu' ? 'en' : 'hu'; apply(lang); });
-  /* search engine crawlers report an English browser; keep them on the Hungarian page */
-  var bot = /bot|crawl|spider|slurp|google|bing|yandex|duckduck|facebookexternalhit/i.test(navigator.userAgent || '');
-  if (!bot && lang === 'hu' && (navigator.language || '').toLowerCase().indexOf('hu') !== 0) { lang = 'en'; apply('en'); }
-  document.getElementById('year').textContent = new Date().getFullYear();
-  /* email link is assembled here so address-harvesting bots don't find it in the page source */
-  document.querySelectorAll('.js-mail').forEach(function (a) {
-    var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
-    a.href = 'mailto:' + m; a.textContent = m;
+'use strict';
+{
+const root = document.documentElement, body = document.body;
+root.classList.add('js');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const mix = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f);
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const meta = document.querySelector('meta[name=theme-color]');
+const en = () => root.lang === 'en';
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- each page's colours: several four-colour sets that keep rotating, one text colour per page ---------- */
+const P = (c, fg) => ({ c: c.map(rgb), fg, bg: c[0] });
+const L = '#141413', D = '#F0ECE4';   /* ink text on light sets, paper text on dark sets */
+const SETS = [
+  /* 1 shop */ [['#4D1821', '#FF6F61', '#7B5CFF', '#2A0E14'], ['#7B5CFF', '#FF5C9A', '#4D1821', '#2A0E14'], ['#1E5B4F', '#7B5CFF', '#2B8C76', '#0F2E28'],
+    ['#C8551E', '#FF5C9A', '#4D1821', '#2A0E14'], ['#1B2A6B', '#5CC8FF', '#FF5C9A', '#0E1638'], ['#5A1E5C', '#FF9A3D', '#2B8C76', '#2A0E2A']].map(c => P(c, D)),
+  /* 2 photos */ [['#F0ECE4', '#FFD3DF', '#E4DEFF', '#F7E1B0'], ['#CDEFD9', '#F7E1B0', '#FFD3DF', '#E8F6C8'], ['#CFE8FF', '#E4DEFF', '#FFF0C2', '#D7F2EE'],
+    ['#FFD9C2', '#FFC8DA', '#D9F2E6', '#F0ECE4'], ['#E9E1FF', '#C9F2D8', '#FFE1F0', '#FFF3C9']].map(c => P(c, L)),
+  /* 3 hours */ [['#4D1821', '#6E2030', '#8E2B3B', '#2A0E14'], ['#3A1F5C', '#5B2A7A', '#8E2B6B', '#1E0F33'], ['#7A2E1E', '#4D1821', '#A0452B', '#2A0E14'],
+    ['#4A1748', '#8E2B6B', '#4D1821', '#240A23']].map(c => P(c, D)),
+  /* 4 restock */ [['#141413', '#2A0E14', '#4D1821', '#1E1B3A'], ['#1E1B3A', '#3B2A8C', '#141413', '#2A0E14'], ['#0F2E28', '#1E5B4F', '#141413', '#12302A'],
+    ['#2A0E2A', '#6B1F55', '#141413', '#3B2A8C']].map(c => P(c, D)),
+  /* 5 ten years */ [['#FF6F61', '#FF8F70', '#FFB3A7', '#F29A5A'], ['#FF7FA8', '#FFB38A', '#FF6F61', '#FFC8DA'], ['#FFB347', '#FF8F70', '#FFD27A', '#FF6F61'],
+    ['#FF5E4D', '#FFC15E', '#FF8F70', '#FF7FA8'], ['#F7A1C4', '#FFB347', '#FF6F61', '#FFD3DF']].map(c => P(c, L)),
+  /* 6 follow */ [['#C3BDFF', '#DCD5FF', '#AFA3FF', '#BFE3FF'], ['#C9F2D8', '#E2F59A', '#BFE3FF', '#DCD5FF'], ['#FFC8E6', '#D9D2FF', '#FFE1F0', '#C3BDFF'],
+    ['#A8E6E1', '#CFE8FF', '#E2F59A', '#C3BDFF'], ['#FFD9C2', '#C3BDFF', '#FFC8E6', '#BFE3FF']].map(c => P(c, L)),
+  /* 7 contact */ [['#1E5B4F', '#14453B', '#2B7A68', '#0F2E28'], ['#134E5E', '#1F6F8B', '#1E5B4F', '#0C2F38'], ['#1F3D1A', '#4E6B1F', '#1E5B4F', '#12260F'],
+    ['#14284B', '#1E5B4F', '#3B2A8C', '#0B1730']].map(c => P(c, D)),
+];
+const STEP = 3;   /* seconds per colour set */
+
+/* ---------- photos: the live site's pool; the first photo changes every 3 days ---------- */
+const POOL = ['p-202612061012-01.webp', 'p-202612061012-02.webp', 'p-202612061012-03.webp', 'p-202612061012-04.webp', 'p-202612061012-05.webp', 'p-202612061012-06.webp'];
+const START = Date.UTC(2026, 11, 6);
+/* the gift card: first on phones, in the middle of the first three on desktop, until 1 Feb 2027 (same rule as the live site) */
+const FEATURE = { name: 'feature-20261206-giftcard.webp', until: Date.UTC(2027, 1, 1), alt: { hu: 'Momoko Vintage ajándékkártya', en: 'Momoko Vintage gift card' } };
+const TILE = [['#E8A33D', '#141413'], ['#FF5C9A', '#141413'], ['#1E5B4F', '#F0ECE4'], ['#C3BDFF', '#141413'], ['#FF6F61', '#141413'], ['#4D1821', '#F0ECE4'], ['#2B8C76', '#141413']];
+const strip = document.getElementById('strip'), gCount = document.getElementById('gCount');
+{
+  const d = new Date(), today = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const first = Math.max(0, Math.floor((today - START) / 86400000 / 3)) % POOL.length;
+  const order = POOL.slice(first).concat(POOL.slice(0, first));
+  if (today < FEATURE.until) order.splice(matchMedia('(min-width: 760px)').matches ? 1 : 0, 0, FEATURE.name);
+  strip.innerHTML = order.map((n, i) => {
+    const num = n === FEATURE.name ? '' : POOL.indexOf(n) + 1;
+    return `<figure class="slide" data-n="${num}" style="--c:${TILE[i % 7][0]};--f:${TILE[i % 7][1]}"><img src="img/${n}" width="1080" height="1350" alt="" decoding="async"></figure>`;
+  }).join('');
+  /* a photo that is not in img/ yet shows as a colour tile */
+  strip.querySelectorAll('img').forEach(im => { const miss = () => im.parentElement.classList.add('missing'); im.onerror = miss; if (im.complete && !im.naturalWidth) miss(); });
+}
+const slides = [...strip.children];
+/* each photo's description, in the page's language */
+const photoAlts = l => slides.forEach(f => {
+  f.firstChild.alt = f.dataset.n ? (l === 'en' ? 'Momoko Vintage, curated vintage piece ' : 'Momoko Vintage, válogatott vintage darab ') + f.dataset.n : FEATURE.alt[l];
+});
+const step = () => slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap || 0);
+function countPhotos() {
+  const per = Math.max(1, Math.round(strip.clientWidth / step())), i = Math.round(strip.scrollLeft / step());
+  const a = Math.min(i + 1, slides.length), b = Math.min(i + per, slides.length);
+  gCount.textContent = (a === b ? a : a + '–' + b) + ' / ' + slides.length;
+}
+const slideBy = dir => strip.scrollBy({ left: dir * step(), behavior: still ? 'auto' : 'smooth' });
+document.getElementById('gPrev').onclick = () => slideBy(-1);
+document.getElementById('gNext').onclick = () => slideBy(1);
+strip.addEventListener('scroll', () => requestAnimationFrame(countPhotos), { passive: true });
+
+/* ---------- split text ---------- */
+const letters = el => { const t = el.textContent; el.textContent = ''; return [...t].map(c => { const s = document.createElement('span'); s.textContent = c === ' ' ? ' ' : c; el.appendChild(s); return s; }); };
+const ledeWords = [...document.querySelectorAll('.lede')].map(p => {
+  const ws = p.textContent.trim().split(/\s+/); p.textContent = '';
+  return ws.map((w, i) => { const k = document.createElement('span'); k.className = 'k'; const s = document.createElement('span'); s.textContent = w; k.appendChild(s); p.appendChild(k); if (i < ws.length - 1) p.append(' '); return s; });
+});
+const bigLetters = [...document.querySelectorAll('.big .k')].map(letters);
+const handleLetters = [letters(document.querySelector('.handle .k'))];
+/* kinetic text: rises piece by piece and gains weight when its page comes in, sinks back when it leaves.
+   Keyed by page number: the pieces, the delay between them, the final weight and the delay before the first. */
+const KIN = {
+  0: { rows: ledeWords, step: 70, weight: 700, delay: 120 },
+  4: { rows: bigLetters, step: 60, weight: 800, delay: 150 },
+  5: { rows: handleLetters, step: 32, weight: 800, delay: 120 },
+};
+function kinetic(n, visible) {
+  const k = KIN[n]; if (!k) return;
+  k.rows.forEach(row => row.forEach((s, j) => {
+    s.style.transitionDelay = visible ? (k.delay + j * k.step) + 'ms' : '0ms';
+    s.style.transform = visible || still ? 'translateY(0)' : 'translateY(105%)';
+    s.style.fontVariationSettings = `"wght" ${visible || still ? k.weight : 200}, "opsz" 96`;
+  }));
+}
+Object.keys(KIN).forEach(n => kinetic(+n, false));
+
+/* ---------- rolling digit clock ---------- */
+const clocks = {};
+document.querySelectorAll('[data-clock]').forEach(c => {
+  const rows = clocks[c.dataset.clock] = {};
+  c.querySelectorAll('.cd-row').forEach(row => {
+    rows[row.dataset.u] = row;
+    for (let i = 0; i < 2; i++) row.insertAdjacentHTML('beforeend', '<span class="cd-d"><span class="cd-col">' + [...'0123456789'].map(n => `<span>${n}</span>`).join('') + '</span></span>');
   });
-  var top = document.querySelector('.top'), brand = document.getElementById('brand');
-  if (top && brand && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) {
-      top.classList.toggle('at-top', e[0].isIntersecting);
-    }, { rootMargin: '-64px 0px 0px 0px' }).observe(brand);
-  } else if (top) { top.classList.remove('at-top'); }
-})();
-</script>
-<script>
-/* Live open / closed status (top bar), today's hours and restock countdown, in Budapest time */
-(function () {
-  var HOURS = {0: [12, 18], 1: [11, 20], 2: [11, 20], 3: [11, 20], 4: [11, 20], 5: [11, 20], 6: [10, 19]};
-  var status = document.getElementById('openStatus');
+});
+function setClock(rows, left) {
+  const v = { d: Math.min(99, Math.floor(left / 86400)), h: Math.floor(left % 86400 / 3600), m: Math.floor(left % 3600 / 60), s: left % 60 };
+  Object.keys(v).forEach(u => [...String(v[u]).padStart(2, '0')].forEach((ch, i) => {
+    const col = rows[u].children[i].firstChild;
+    col.style.transitionDelay = (still ? 0 : (1 - i) * 90) + 'ms';
+    col.style.transform = `translateY(${-(+ch)}em)`;
+  }));
+}
 
-  function budapestNow() {
-    var parts = {};
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Budapest', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
-    }).formatToParts(new Date()).forEach(function (x) { parts[x.type] = x.value; });
-    var day = {Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6}[parts.weekday];
-    var min = parseInt(parts.hour, 10) * 60 + parseInt(parts.minute, 10);
-    return {day: day, min: min, sec: min * 60 + parseInt(parts.second, 10)};
+/* ---------- the shop's clock, in Budapest time ---------- */
+const HOURS = { 0: [12, 18], 1: [11, 20], 2: [11, 20], 3: [11, 20], 4: [11, 20], 5: [11, 20], 6: [10, 19] };
+function bud() {
+  const p = {};
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Budapest', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  const day = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[p.weekday], min = +p.hour * 60 + +p.minute;
+  return { day, min, sec: min * 60 + +p.second };
+}
+const span = (m, e) => m >= 60 ? (h => e ? h + (h === 1 ? ' hour' : ' hours') : h + ' óra')(Math.round(m / 60)) : (e ? m + (m === 1 ? ' minute' : ' minutes') : m + ' perc');
+function shop() {
+  const t = bud(), h = HOURS[t.day], e = en(), open = t.min >= h[0] * 60 && t.min < h[1] * 60;
+  let st, when;
+  if (open) { st = e ? 'open' : 'nyitva'; when = e ? 'until ' + h[1] + ':00' : h[1] + ':00-ig'; }
+  else {
+    const before = t.min < h[0] * 60, wait = before ? h[0] * 60 - t.min : 1440 - t.min + HOURS[(t.day + 1) % 7][0] * 60;
+    const at = before ? h[0] : HOURS[(t.day + 1) % 7][0];
+    st = e ? 'closed' : 'zárva';
+    when = wait > 180 ? (e ? (before ? 'opens today at ' : 'opens tomorrow at ') + at + ':00' : (before ? 'ma ' : 'holnap ') + at + ':00-kor nyitunk')
+      : (e ? 'opens in ' + span(wait, true) : 'nyitás ' + span(wait, false) + ' múlva');
   }
-  function hhmm(h) { return h + ':00'; }
-  function span(mins, en) {
-    if (mins >= 1440) { var d = Math.floor(mins / 1440); return en ? d + (d === 1 ? ' day' : ' days') : d + ' nap'; }
-    if (mins >= 60) { var h = Math.round(mins / 60); return en ? h + (h === 1 ? ' hour' : ' hours') : h + ' óra'; }
-    return en ? mins + (mins === 1 ? ' minute' : ' minutes') : mins + ' perc';
-  }
+  document.querySelectorAll('[data-status]').forEach(s => { s.classList.toggle('closed', !open); s.querySelector('[data-st]').textContent = st; s.querySelector('[data-when]').textContent = when; });
+  const idx = t.day === 0 ? 2 : t.day === 6 ? 1 : 0;
+  document.querySelectorAll('#hours li').forEach((li, i) => { li.classList.toggle('today', i === idx); li.querySelector('[data-today]').textContent = i === idx ? (e ? 'today' : 'ma') : ''; });
+}
+function restock() {
+  const t = bud(), mon = HOURS[1], isNow = t.day === 1 && t.min >= mon[0] * 60 && t.min < mon[1] * 60;
+  document.getElementById('rsCount').hidden = isNow; document.getElementById('rsToday').hidden = !isNow;
+  if (isNow) return;
+  let left = ((1 - t.day + 7) % 7) * 86400 + mon[0] * 3600 - t.sec;
+  if (left <= 0) left += 7 * 86400;
+  setClock(clocks.rs, left);
+}
 
-  function render() {
-    var en = document.documentElement.lang === 'en';
-    var t = budapestNow();
-    var h = HOURS[t.day];
-    var open = t.min >= h[0] * 60 && t.min < h[1] * 60;
+/* ---------- the giveaway button's line follows the dates: open, then redeemable, then over ---------- */
+const DRAW = Date.parse('2026-12-18T19:00:00+01:00'), REDEEM = Date.parse('2027-02-01T00:00:00+01:00');
+let ph = -1;
+function setPhase() {
+  const n = Date.now(), p = n < DRAW ? 0 : n < REDEEM ? 1 : 2;
+  if (p === ph) return; ph = p;
+  document.querySelectorAll('[data-ph]').forEach(el => { el.hidden = !el.dataset.ph.split(' ').includes(String(p)); });
+}
+function everySecond() { setPhase(); restock(); }
+everySecond(); shop();
+setTimeout(() => { everySecond(); setInterval(everySecond, 1000); }, 1000 - Date.now() % 1000);
+setInterval(shop, 30000);
 
-    if (status) {
-      var state, when;
-      if (open) {
-        state = en ? 'open' : 'nyitva';
-        when = en ? 'until ' + hhmm(h[1]) : hhmm(h[1]) + '-ig';
-      } else {
-        var wait = t.min < h[0] * 60 ? h[0] * 60 - t.min : 1440 - t.min + HOURS[(t.day + 1) % 7][0] * 60;
-        state = en ? 'closed' : 'zárva';
-        when = en ? 'opens in ' + span(wait, true) : 'nyitás ' + span(wait, false) + ' múlva';
-      }
-      status.querySelector('.st-state').textContent = state;
-      status.querySelector('.st-when').textContent = when;
-      status.classList.toggle('closed', !open);
-      status.hidden = false;
-    }
+/* ---------- big lines fill their column exactly ---------- */
+function fit() {
+  document.querySelectorAll('.fit').forEach(el => {
+    if (getComputedStyle(el).display === 'none') return;
+    el.style.fontSize = '100px';
+    const c = el.firstElementChild.cloneNode(true);
+    c.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;display:inline-flex';
+    c.querySelectorAll('span').forEach(s => { s.style.transform = 'none'; s.style.transition = 'none'; s.style.fontVariationSettings = '"wght" 800, "opsz" 96'; });
+    el.appendChild(c); const w = c.getBoundingClientRect().width; c.remove();
+    const box = el.parentElement.getBoundingClientRect().width;
+    if (w && box) el.style.fontSize = Math.min(97 * box / w, innerHeight * +(el.dataset.vh || .4)) + 'px';
+  });
+}
 
-    var rows = document.querySelectorAll('.hours li');
-    var idx = t.day === 0 ? 2 : (t.day === 6 ? 1 : 0);
-    rows.forEach(function (r, i) { r.classList.toggle('today', i === idx); });
+/* ---------- the deck: one page at a time, moved by wheel, swipe, keys, dots and links ---------- */
+const pages = [...document.querySelectorAll('.page')], last = pages.length - 1;
+const dots = document.getElementById('dots');
+dots.innerHTML = pages.map((p, i) => `<button type="button" data-go="${i}"><span data-lang="hu">${p.dataset.name.split('|')[0]}</span><span data-lang="en">${p.dataset.name.split('|')[1]}</span><i></i></button>`).join('');
+document.getElementById('cAll').textContent = String(pages.length).padStart(2, '0');
+let cur = 0, lastGo = -1e9, lastWheel = 0;
+function show(n, first) {
+  n = clamp(n, 0, last);
+  if (n === cur && !first) return;
+  const prev = cur; cur = n; lastGo = performance.now();
+  pages.forEach((p, i) => { p.classList.toggle('on', i === n); p.classList.toggle('past', i < n); p.setAttribute('aria-hidden', i !== n); p.inert = i !== n; });
+  if (!first) { kinetic(prev, false); pages[n].scrollTop = 0; }
+  setTimeout(() => kinetic(n, true), first ? 0 : 60);
+  document.querySelectorAll('[data-go]').forEach(b => { if (b.closest('#dots, .bar nav')) b.setAttribute('aria-current', +b.dataset.go === n); });
+  document.getElementById('cNow').textContent = String(n + 1).padStart(2, '0');
+  document.getElementById('cBar').style.setProperty('--p', n / last);
+  if (n === 1) countPhotos();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  e.preventDefault(); show(+b.dataset.go);
+});
+/* a page taller than the screen scrolls inside first, then the deck moves on */
+const canScroll = (p, dir) => p.scrollHeight > p.clientHeight + 2 && (dir > 0 ? p.scrollTop + p.clientHeight < p.scrollHeight - 2 : p.scrollTop > 2);
+addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const dir = Math.sign(e.deltaY), now = performance.now(), gap = now - lastWheel; lastWheel = now;
+  if (!dir || canScroll(pages[cur], dir)) return;
+  e.preventDefault();
+  if (now - lastGo < 950) return;
+  if (now - lastGo < 2400 && gap < 200) return;   /* let a trackpad's coasting die out first */
+  if (Math.abs(e.deltaY) < 6) return;
+  show(cur + dir);
+}, { passive: false });
+let ty = 0, tx = 0, tEdge = { 1: true, '-1': true };
+addEventListener('touchstart', e => { ty = e.touches[0].clientY; tx = e.touches[0].clientX; tEdge = { 1: !canScroll(pages[cur], 1), '-1': !canScroll(pages[cur], -1) }; }, { passive: true });
+addEventListener('touchend', e => {
+  const dy = ty - e.changedTouches[0].clientY, dx = tx - e.changedTouches[0].clientX, dir = Math.sign(dy);
+  if (Math.abs(dy) < 56 || Math.abs(dy) < Math.abs(dx) * 1.2 || !tEdge[dir] || performance.now() - lastGo < 700) return;
+  show(cur + dir);
+}, { passive: true });
+addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea, select') || e.altKey || e.metaKey || e.ctrlKey) return;
+  const k = e.key, p = pages[cur];
+  let dir = 0;
+  if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) dir = 1;
+  else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) dir = -1;
+  else if (k === 'Home') { e.preventDefault(); show(0); return; }
+  else if (k === 'End') { e.preventDefault(); show(last); return; }
+  else if (cur === 1 && (k === 'ArrowLeft' || k === 'ArrowRight')) { e.preventDefault(); slideBy(k === 'ArrowLeft' ? -1 : 1); return; }
+  if (!dir || canScroll(p, dir)) return;
+  e.preventDefault(); if (performance.now() - lastGo > 500) show(cur + dir);
+});
 
+/* ---------- the living colour field ---------- */
+const FRAG = `precision highp float;
+uniform vec2 r; uniform float t; uniform vec2 m; uniform vec3 c0,c1,c2,c3;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/r; vec2 p=uv*vec2(r.x/r.y,1.)*1.35+m*.35;
+  float w1=sin(p.x*1.6+t*.44+sin(p.y*2.1-t*.27)*1.5);
+  float w2=cos(p.y*2.4-t*.37+sin(p.x*1.2+t*.23)*1.9);
+  float w3=sin((p.x+p.y)*1.1+t*.32+w1);
+  vec3 col=mix(c0,c1,smoothstep(-.95,.95,w1));
+  col=mix(col,c2,smoothstep(.2,1.,w2)*.75);
+  col=mix(col,c3,smoothstep(.3,1.,w3)*.65);
+  col+=(h(gl_FragCoord.xy+t)-.5)*.025;
+  gl_FragColor=vec4(col,1.);
+}`;
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl', { antialias: false });
+let drawGl = null;
+if (gl) {
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n), uR = U('r'), uT = U('t'), uM = U('m'), uC = ['c0', 'c1', 'c2', 'c3'].map(U);
+  drawGl = (t, cols, mx, my) => {
+    const w = Math.max(2, Math.round(canvas.clientWidth * .5)), h = Math.max(2, Math.round(canvas.clientHeight * .5));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform2f(uR, w, h); gl.uniform1f(uT, t); gl.uniform2f(uM, mx, my); cols.forEach((c, i) => gl.uniform3f(uC[i], c[0], c[1], c[2]));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+}
+let mx = 0, my = 0, tmx = 0, tmy = 0;
+addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; tmy = .5 - e.clientY / innerHeight; }, { passive: true });
+/* every page keeps rotating through its own colour sets */
+const target = t => SETS[cur][Math.floor(t / STEP) % SETS[cur].length];
+let cols = SETS[0][0].c.map(c => [...c]), fgNow = '';
+function paint(t, k) {
+  const tg = target(t);
+  cols = cols.map((c, i) => mix(c, tg.c[i], k));
+  if (tg.fg !== fgNow) {
+    fgNow = tg.fg;
+    root.style.setProperty('--fg', tg.fg);
+    root.style.setProperty('--inv', tg.fg === L ? D : tg.bg);
+    meta.content = tg.bg; body.style.backgroundColor = tg.bg;
   }
+  mx += (tmx - mx) * .04; my += (tmy - my) * .04;
+  if (drawGl) drawGl(t, cols, mx, my);
+}
+const T0 = performance.now();
+(function frame(now) {
+  if (!still) paint(Math.max(0, now - T0) / 1000, .045);
+  requestAnimationFrame(frame);
+})(T0);
 
-  /* live restock countdown to Monday opening, ticking every second */
-  var countBox = document.getElementById('restockCount');
-  var todayBox = document.getElementById('restockToday');
-  var clock = document.getElementById('clock');
-  var nums = {};
-  if (clock) clock.querySelectorAll('.num').forEach(function (n) { nums[n.getAttribute('data-u')] = n; });
-  function pad(x) { return (x < 10 ? '0' : '') + x; }
-  function tickClock() {
-    if (!clock) return;
-    var t = budapestNow(), mon = HOURS[1];
-    if (t.day === 1 && t.min >= mon[0] * 60 && t.min < mon[1] * 60) {
-      countBox.hidden = true; todayBox.hidden = false; return;
-    }
-    todayBox.hidden = true; countBox.hidden = false;
-    var left = ((1 - t.day + 7) % 7) * 86400 + mon[0] * 3600 - t.sec;
-    if (left <= 0) left += 7 * 86400;
-    var v = { d: Math.floor(left / 86400), h: Math.floor(left % 86400 / 3600), m: Math.floor(left % 3600 / 60), s: left % 60 };
-    Object.keys(v).forEach(function (k) {
-      var txt = pad(v[k]), el = nums[k];
-      if (el.textContent !== txt) {
-        el.textContent = txt;
-        el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
-      }
-    });
-    var en = document.documentElement.lang === 'en';
-    clock.setAttribute('aria-label', en
-      ? v.d + ' days ' + v.h + ' hours ' + v.m + ' minutes left'
-      : v.d + ' nap ' + v.h + ' óra ' + v.m + ' perc van hátra');
-  }
-  render();
-  setInterval(render, 60000);
-  tickClock();
-  setTimeout(function () { tickClock(); setInterval(tickClock, 1000); }, 1000 - Date.now() % 1000);
-  var langBtn = document.getElementById('langBtn');
-  if (langBtn) langBtn.addEventListener('click', function () { setTimeout(function () { render(); tickClock(); }, 0); });
-})();
-</script>
-<script>
-/* Logo overlay + back to top.
-   Only transform and opacity are animated, so the browser runs everything on the
-   GPU compositor at the screen's full refresh rate (120 Hz where available), even
-   while the page is busy. Back to top: an ink curtain slides up, the logo rises in
-   the middle, the page jumps to the top underneath, the curtain lifts and the logo
-   glides into its place, light on the curtain and ink on the paper, split exactly
-   at the curtain edge. */
-(function () {
-  var html = document.documentElement;
-  var veil = document.getElementById('veil');
-  var panel = document.getElementById('veilPanel'), inner = document.getElementById('veilInner');
-  var mask = document.getElementById('veilMask'), light = document.getElementById('veilLight');
-  var dark = document.getElementById('veilDark');
-  var brandLogo = document.querySelector('.brand-logo');
-  var gallery = document.querySelector('.gallery');
-  var btn = document.getElementById('toTop'), bar = btn.querySelector('.bar');
-  var footer = document.querySelector('footer');
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var IN = 'cubic-bezier(.76,0,.24,1)', OUT = 'cubic-bezier(.16,1,.3,1)', GLIDE = 'cubic-bezier(.65,0,.35,1)';
-  var busy = false, done = true, footerVisible = false, ticking = false, lastP = -1, H = 0;
-  var moving = [panel, inner, mask, light, dark];
-
-  function delay(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function frames(n) { return new Promise(function (r) { (function f() { if (n-- <= 0) r(); else requestAnimationFrame(f); })(); }); }
-  function ty(px) { return 'translate3d(0,' + px + ',0)'; }
-  /* start a group of animations on the same frame so they stay locked together */
-  function group(list) {
-    var anims = list.map(function (a) {
-      /* one animation per layer at a time, or the GPU path is refused */
-      a[0].getAnimations().forEach(function (x) { x.cancel(); });
-      return a[0].animate(a[1], { duration: a[2], easing: a[3], fill: 'both' });
-    });
-    var t = document.timeline && document.timeline.currentTime;
-    if (t != null) anims.forEach(function (a) { a.startTime = t; });
-    return Promise.all(anims.map(function (a) { return a.finished; }));
-  }
-
-  /* progress + visibility of the floating button */
-  function update() {
-    ticking = false;
-    var max = html.scrollHeight - innerHeight;
-    var p = max > 0 ? Math.round(Math.min(1, scrollY / max) * 200) / 2 : 0;
-    if (p !== lastP) { lastP = p; bar.style.strokeDashoffset = String(100 - p); }
-    btn.classList.toggle('show', !busy && scrollY > innerHeight * 0.8 && !footerVisible);
-  }
-  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { footerVisible = e[0].isIntersecting; update(); }, { threshold: 0.15 }).observe(footer);
-  }
-
-  /* size both logo copies like the big logo, centred on screen */
-  function place() {
-    var r = brandLogo.getBoundingClientRect();
-    H = r.height;
-    var top = Math.round((innerHeight - r.height) / 2);
-    [mask, dark].forEach(function (el) {
-      el.style.left = r.left + 'px'; el.style.top = top + 'px';
-      el.style.width = r.width + 'px'; el.style.height = r.height + 'px';
-    });
-    return top;
-  }
-  /* logo rises 28px while it is uncovered top-down (window and logo slide in step) */
-  function showLogo() {
-    return group([
-      [mask, [{ transform: ty((28 - H) + 'px') }, { transform: ty(0) }], 600, OUT],
-      [light, [{ transform: ty(H + 'px') }, { transform: ty(0) }], 600, OUT]
-    ]);
-  }
-  function reveal(top) {
-    var dy = brandLogo.getBoundingClientRect().top - top;
-    brandLogo.style.opacity = '0';
-    dark.style.opacity = '1';
-    if (gallery) { gallery.classList.remove('replay'); void gallery.offsetWidth; gallery.classList.add('replay'); }
-    return group([
-      [panel, [{ transform: ty(0) }, { transform: ty('-100%') }], 800, IN],
-      [inner, [{ transform: ty(0) }, { transform: ty('100%') }], 800, IN],
-      [mask, [{ transform: ty(0) }, { transform: ty(dy + 'px') }], 900, GLIDE],
-      [dark, [{ transform: ty(0) }, { transform: ty(dy + 'px') }], 900, GLIDE]
-    ]);
-  }
-  function finish() {
-    if (done) return;
-    done = true;
-    brandLogo.style.opacity = '';
-    html.classList.remove('intro');
-    veil.classList.remove('on');
-    dark.style.opacity = '';
-    moving.forEach(function (el) { el.getAnimations().forEach(function (a) { a.cancel(); }); el.style.transform = ''; });
-    busy = false;
-    update();
-  }
-  function jumpTop() {
-    try { scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { scrollTo(0, 0); }
-    if (scrollY !== 0) { html.style.scrollBehavior = 'auto'; scrollTo(0, 0); html.style.scrollBehavior = ''; }
-  }
-  function focusMain() {
-    var main = document.getElementById('top');
-    main.setAttribute('tabindex', '-1');
-    main.focus({ preventScroll: true });
-  }
-
-  function goTop() {
-    if (busy) return;
-    if (reduce || !veil.animate) { jumpTop(); focusMain(); return; }
-    busy = true; done = false; update();
-    var top = place();
-    showLogoHidden();
-    veil.classList.add('on');
-    Promise.all([
-      group([
-        [panel, [{ transform: ty('100%') }, { transform: ty(0) }], 480, IN],
-        [inner, [{ transform: ty('-100%') }, { transform: ty(0) }], 480, IN]
-      ]).then(jumpTop),
-      delay(200).then(showLogo)
-    ]).then(function () { return frames(2); })
-      .then(function () { return reveal(top); })
-      .then(finish, finish)
-      .then(focusMain);
-  }
-  /* park the light logo below its window until it rises */
-  function showLogoHidden() {
-    mask.style.transform = ty((28 - H) + 'px');
-    light.style.transform = ty(H + 'px');
-  }
-  document.querySelectorAll('[data-top]').forEach(function (b) { b.addEventListener('click', goTop); });
-
-  /* once-per-visit intro: logo rises on ink, then glides into place */
-  if (html.classList.contains('intro')) {
-    if (!veil.animate || scrollY > 0) { done = false; finish(); }
-    else {
-      busy = true; done = false;
-      veil.classList.add('on');
-      veil.addEventListener('click', finish, { once: true });
-      var top = place();
-      showLogoHidden();
-      var img = new Image();
-      img.src = '/img/logo.png';
-      (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () {
-        if (done) return;
-        return showLogo().then(function () { return delay(120); }).then(function () { if (!done) return reveal(top); });
-      }).then(finish, finish);
-    }
-  }
-  update();
-})();
+/* ---------- language ---------- */
+const bHu = document.getElementById('btn-hu'), bEn = document.getElementById('btn-en');
+function setLang(l) {
+  root.lang = l;
+  bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
+  document.title = l === 'en' ? 'Momoko Vintage – vintage and designer secondhand shop in Budapest' : 'Momoko Vintage – vintage és designer second hand bolt Budapesten';
+  document.querySelectorAll('[data-gw]').forEach(a => a.setAttribute('href', 'nyeremenyjatek/index.html' + (l === 'en' ? '#en' : '')));
+  document.getElementById('gPrev').setAttribute('aria-label', l === 'en' ? 'Previous photo' : 'Előző fotó');
+  document.getElementById('gNext').setAttribute('aria-label', l === 'en' ? 'Next photo' : 'Következő fotó');
+  photoAlts(l); fit(); shop(); countPhotos(); kinetic(cur, true);
+}
+bHu.onclick = () => { history.replaceState(null, '', '#hu'); setLang('hu'); };
+bEn.onclick = () => { history.replaceState(null, '', '#en'); setLang('en'); };
+addEventListener('hashchange', () => { if (/^#(hu|en)$/.test(location.hash)) setLang(location.hash.slice(1)); });
+addEventListener('resize', () => { fit(); countPhotos(); if (still) paint(0, 1); });
+/* a link can name the language and the page: #en, #fotok, #en-fotok */
+const HP = location.hash.slice(1).split('-'), HL = HP[0] === 'en' || HP[0] === 'hu' ? HP.shift() : 'hu';
+setLang(HL);
+show(Math.max(0, pages.findIndex(p => p.id && p.id === HP[0])), true);
+if (still) { paint(0, 1); setInterval(() => paint(0, 1), 400); }
+document.fonts.ready.then(() => { fit(); countPhotos(); });
+}
 </script>
 </body>
 </html>

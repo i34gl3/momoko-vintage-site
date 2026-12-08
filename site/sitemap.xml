@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://momokovintage.com/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://momokovintage.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://momokovintage.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://momokovintage.com/"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://momokovintage.com/en/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://momokovintage.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://momokovintage.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://momokovintage.com/"/>
+    <loc>https://momokovintage.com/nyeremenyjatek/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>
