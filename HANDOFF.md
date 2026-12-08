@@ -15,7 +15,8 @@
   The giveaway is one press away from every page (floating button whose line follows the dates, header link).
 - `site/nyeremenyjatek/index.html` – the giveaway: decades, prize, how to enter, dates, countdown to 2026-12-18 19:00,
   and the short rules (10 points). Same header and counter code as the main page.
-- `site/en/index.html` – forwards old /en/ links to `/index.html#en`.
+- `site/en/index.html` – forwards old /en/ links to `/#en`.
+- `site/giveaway/index.html` – short address: /giveaway opens /nyeremenyjatek/ (/giveaway#en in English).
 - `site/fonts/` – Bricolage Grotesque, self-hosted (latin + latin-ext, SIL Open Font License); no Google requests.
 - `site/img/` – `logo-paper.png` (logo mask), `logo.png` (favicon), `share.jpg` (link previews), the photos.
 - Open/closed status and the Monday restock countdown use Budapest time (`HOURS` in both pages).

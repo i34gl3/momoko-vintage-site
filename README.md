@@ -8,6 +8,7 @@ egy-két percen belül kint van a momokovintage.com-on.
   heti újratöltés, 10 év, kövess minket, kapcsolat). Magyarul alapból, angolul a hu / en gombbal (`#en`).
 - `site/nyeremenyjatek/` – a nyereményjáték oldala a visszaszámlálóval és a szabályzattal.
 - `site/en/` – a régi angol címről átirányít a főoldal angol változatára.
+- `site/giveaway/` – rövid cím: a momokovintage.com/giveaway a nyereményjáték oldalt nyitja meg (/giveaway#en angolul).
 
 ## Heti fotók
 Kézzel, Claude-dal: az új fotók 1080×1350-es WebP képként a `site/img` mappába kerülnek, a `POOL` listába
