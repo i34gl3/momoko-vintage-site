@@ -121,13 +121,17 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 .count .progress b{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .9s var(--out)}
 
 /* a light frame on a 25% tint of the text colour, the colour field blurred behind it */
-.float{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
-  display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;min-height:56px;text-decoration:none;color:var(--fg);
+/* two buttons stacked bottom right: the gift card on top of the giveaway */
+.floats{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.float{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;min-height:56px;text-decoration:none;color:var(--fg);
   background:color-mix(in srgb,var(--fg) 25%,transparent);border:1px solid color-mix(in srgb,var(--fg) 55%,transparent);
   -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   box-shadow:0 10px 30px -14px rgba(0,0,0,.35);transition:background-color .9s var(--ease),color .9s var(--ease),border-color .9s var(--ease);animation:in .8s .8s var(--out) both}
+.float + .float{animation-delay:.95s}
+.float .arrow{margin-left:auto}
 .float:hover{background:color-mix(in srgb,var(--fg) 34%,transparent)}
-@keyframes in{from{transform:translateY(140%)}}
+@keyframes in{from{transform:translateY(calc(100% + 100px))}}
 .float span{display:flex;flex-direction:column;line-height:1.05}
 .float b{font:800 21px/1 var(--disp);font-stretch:78%;letter-spacing:-.01em}
 .float small{font:500 13px/1.2 var(--disp);font-stretch:88%;margin-top:3px}
@@ -135,7 +139,7 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 
 /* ---------- the deck: one page on screen at a time ---------- */
 .page{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-  padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))}
 html:not(.js) .page{background:var(--fb)}
 .js,.js body{height:100%;overflow:hidden}
 .js .page{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
@@ -234,6 +238,7 @@ html:not(.js) .page{background:var(--fb)}
 .contact a{text-decoration:none;white-space:nowrap}
 .contact a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 .f-mid{margin-top:6vh;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.links{display:flex;flex-wrap:wrap;gap:0 28px}
 .top-btn{display:inline-flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;font:600 17px var(--disp);font-stretch:85%}
 .top-btn i{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid currentColor}
 .top-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
@@ -246,14 +251,43 @@ html:not(.js) .page{background:var(--fb)}
   .rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
   .page.band{padding-right:max(var(--padR),96px)}
 }
-/* the text menu needs this much room to leave the status centred */
-@media (max-width:1400px){
+/* desktop: the status moves next to the logo, so the text menu has the room it needs from laptop widths up */
+@media (min-width:1040px){
+  .bar{grid-template-columns:auto auto minmax(0,1fr)}
+  .bar .status{margin-left:clamp(20px,2.6vw,44px)}
+}
+@media (min-width:1040px) and (max-width:1439px){
+  .bar nav{gap:18px}
+  .bar .status small{display:none}
+}
+@media (max-width:1039px){
   .bar nav{display:none}
+}
+/* desktop: wider layouts, and every page fits a short laptop screen */
+@media (min-width:900px){
+  .p-brand h1 .logo{max-width:min(1240px,max(400px,calc((100svh - 580px) * 3.26)))}
+  .lede{font-size:clamp(34px,min(5.6vw,8.4vh),84px)}
+  .p-brand .label{margin-top:4vh}
+  .p-about .inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:5vw;align-items:end}
+  .p-about .label{grid-column:1 / -1}
+  .p-about .after{margin:0 0 .3em;max-width:22ch}
+}
+@media (min-width:1300px){
+  .p-contact .inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:5vw;align-items:end}
+  .p-contact .inner > .label,.p-contact .f-bottom{grid-column:1 / -1}
+  .p-contact .f-mid{margin-top:0;flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:.6em}
+  .p-contact .links{flex-direction:column}
+  .p-contact .f-bottom{margin-top:6vh}
+}
+@media (min-width:1600px){
+  .label{font-size:15px}
+  .bar nav,.lang,.status,.status small{font-size:16px}
 }
 @media (max-width:760px){
   .slide{width:min(72vw,calc((100svh - 330px) * .8))}
   .bar .status small{display:none}
-  .float{left:max(16px,env(safe-area-inset-left,0px));justify-content:space-between}
+  .floats{left:max(16px,env(safe-area-inset-left,0px))}
+  .float{justify-content:space-between}
   .count{display:none}
   .dots{right:max(4px,env(safe-area-inset-right,0px))}
   .dots button{padding:4px}
@@ -284,6 +318,7 @@ html:not(.js) .page{background:var(--fb)}
       <a href="#ujratoltes" data-go="3"><span data-lang="hu">újratöltés</span><span data-lang="en">restock</span></a>
       <a href="#kovess" data-go="5"><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></a>
       <a href="nyeremenyjatek/" data-gw><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span></a>
+      <a href="ajandekkartya/" data-gc><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Nyelv / Language">
       <button type="button" id="btn-hu" aria-pressed="true">hu</button>
@@ -361,7 +396,7 @@ html:not(.js) .page{background:var(--fb)}
   </section>
 
   <!-- 5: ten years -->
-  <section class="page band" id="rolunk" data-name="rólunk|about us" style="--fb:#FF6F61">
+  <section class="page band p-about" id="rolunk" data-name="rólunk|about us" style="--fb:#FF6F61">
     <div class="inner">
       <p class="label" data-r><span data-lang="hu">rólunk</span><span data-lang="en">about us</span></p>
       <h2 class="big fit" data-lang="hu" data-vh=".42"><span class="k">10 év</span></h2>
@@ -386,12 +421,13 @@ html:not(.js) .page{background:var(--fb)}
   </section>
 
   <!-- 7: contact -->
-  <section class="page band" id="kapcsolat" data-name="kapcsolat|contact" style="--fb:#1E5B4F">
+  <section class="page band p-contact" id="kapcsolat" data-name="kapcsolat|contact" style="--fb:#1E5B4F">
     <div class="inner">
       <p class="label" data-r><span data-lang="hu">írj vagy hívj</span><span data-lang="en">write or call</span></p>
       <p class="contact" data-r style="--d:.1s"><a href="tel:+36306170265">+36&nbsp;30&nbsp;617&nbsp;0265</a><a href="mailto:info@momokovintage.com">info@momokovintage.com</a></p>
       <div class="f-mid" data-r style="--d:.25s">
-        <a class="link" href="nyeremenyjatek/" data-gw><span data-lang="hu">nyereményjáték: 3×10 000 Ft</span><span data-lang="en">giveaway: 3×10,000 HUF</span></a>
+        <span class="links"><a class="link" href="nyeremenyjatek/" data-gw><span data-lang="hu">nyereményjáték: 3×10 000 Ft</span><span data-lang="en">giveaway: 3×10,000 HUF</span></a>
+        <a class="link" href="ajandekkartya/" data-gc><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span></a></span>
         <button class="top-btn" type="button" data-go="0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i><span data-lang="hu">vissza az elejére</span><span data-lang="en">back to the start</span></button>
       </div>
       <div class="f-bottom" data-r style="--d:.35s">
@@ -406,8 +442,15 @@ html:not(.js) .page{background:var(--fb)}
 <nav class="dots" id="dots" aria-label="oldalak"></nav>
 <p class="count" aria-hidden="true"><span id="cNow">01</span><span class="progress"><b id="cBar"></b></span><span id="cAll">07</span></p>
 
-<!-- the giveaway, one press away from every page -->
-<aside aria-label="nyereményjáték / giveaway">
+<!-- the gift card and the giveaway, one press away from every page -->
+<aside class="floats" aria-label="ajándékkártya és nyereményjáték / gift card and giveaway">
+<a class="float" href="ajandekkartya/" data-gc>
+  <span>
+    <b data-lang="hu">ajándékkártya</b><b data-lang="en">gift card</b>
+    <small data-lang="hu">6 hónapig beváltható a boltban</small><small data-lang="en">redeemable in the shop for 6 months</small>
+  </span>
+  <svg class="arrow" width="26" height="16" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
 <a class="float" href="nyeremenyjatek/" data-gw>
   <span>
     <b data-lang="hu" data-ph="0 1">nyereményjáték</b><b data-lang="en" data-ph="0 1">giveaway</b>
@@ -587,7 +630,7 @@ function fit() {
     c.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;display:inline-flex';
     c.querySelectorAll('span').forEach(s => { s.style.transform = 'none'; s.style.transition = 'none'; s.style.fontVariationSettings = '"wght" 800, "opsz" 96'; });
     el.appendChild(c); const w = c.getBoundingClientRect().width; c.remove();
-    const box = el.parentElement.getBoundingClientRect().width;
+    const box = el.clientWidth;   /* its own column: the whole page, or its grid column on desktop */
     if (w && box) el.style.fontSize = Math.min(97 * box / w, innerHeight * +(el.dataset.vh || .4)) + 'px';
   });
 }
@@ -643,8 +686,11 @@ addEventListener('keydown', e => {
   else if (k === 'Home') { e.preventDefault(); show(0); return; }
   else if (k === 'End') { e.preventDefault(); show(last); return; }
   else if (cur === 1 && (k === 'ArrowLeft' || k === 'ArrowRight')) { e.preventDefault(); slideBy(k === 'ArrowLeft' ? -1 : 1); return; }
-  if (!dir || canScroll(p, dir)) return;
-  e.preventDefault(); if (performance.now() - lastGo > 500) show(cur + dir);
+  if (!dir) return;
+  e.preventDefault();
+  /* a page taller than the screen: the keys scroll it first (the page itself has no focus to take them), then move on */
+  if (canScroll(p, dir)) { p.scrollBy({ top: dir * p.clientHeight * .8, behavior: still ? 'auto' : 'smooth' }); return; }
+  if (performance.now() - lastGo > 500) show(cur + dir);
 });
 
 /* ---------- the living colour field ---------- */
@@ -711,6 +757,7 @@ function setLang(l) {
   bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
   document.title = l === 'en' ? 'Momoko Vintage – vintage and designer secondhand shop in Budapest' : 'Momoko Vintage – vintage és designer second hand bolt Budapesten';
   document.querySelectorAll('[data-gw]').forEach(a => a.setAttribute('href', 'nyeremenyjatek/' + (l === 'en' ? '#en' : '')));
+  document.querySelectorAll('[data-gc]').forEach(a => a.setAttribute('href', 'ajandekkartya/' + (l === 'en' ? '#en' : '')));
   document.getElementById('gPrev').setAttribute('aria-label', l === 'en' ? 'Previous photo' : 'Előző fotó');
   document.getElementById('gNext').setAttribute('aria-label', l === 'en' ? 'Next photo' : 'Következő fotó');
   photoAlts(l); fit(); shop(); countPhotos(); kinetic(cur, true);

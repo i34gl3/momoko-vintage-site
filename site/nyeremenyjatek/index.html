@@ -65,8 +65,14 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 .lang button{background:none;border:0;padding:8px 6px;cursor:pointer;opacity:.82}
 .lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 @media (min-width:900px){.bar .logo{width:138px}}
-/* the text menu needs this much room to leave the status centred */
-@media (max-width:1400px){.bar nav{display:none}}
+/* desktop: the status moves next to the logo, so the text menu has the room it needs from laptop widths up */
+@media (min-width:1040px){
+  .bar{grid-template-columns:auto auto minmax(0,1fr)}
+  .bar .status{margin-left:clamp(20px,2.6vw,44px)}
+}
+@media (min-width:1040px) and (max-width:1439px){.bar nav{gap:18px}.bar .status small{display:none}}
+@media (max-width:1039px){.bar nav{display:none}}
+@media (min-width:1600px){.label{font-size:15px}.bar nav,.lang,.status,.status small{font-size:16px}}
 @media (max-width:760px){.bar .status small{display:none}}
 
 /* ---------- kinetic letters ---------- */
@@ -156,6 +162,21 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
   .steps .step:first-child{margin-top:0}
   .step{grid-template-columns:60px 1fr}
 }
+/* desktop: use the width; on phones nothing changes */
+@media (min-width:900px){
+  .hero{padding-top:110px}
+  .hero > div:last-child{display:flex;align-items:flex-end;justify-content:space-between;gap:4vw}
+  .decade{font-size:min(calc((100vw - 2 * var(--pad)) * .62),58vh)}
+  .hero .q{margin:0 0 .55em;text-align:right}
+  .prize .big{flex-direction:row;align-items:baseline;gap:.22em}
+  .prize .big .k + .k{margin-top:0}
+  .prize .after{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.2em}
+  .prize .after span{margin-top:0}
+  .how .side .label{font:800 clamp(48px,6.4vw,104px)/.9 var(--disp);font-stretch:75%;letter-spacing:-.04em}
+  .count-in{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:5vw;align-items:end}
+  .count .cd{margin-top:0}
+  .count-end{margin:0 0 2.2em;justify-self:end;text-align:right;max-width:18ch;font:600 clamp(20px,1.9vw,30px)/1.15 var(--disp);font-stretch:85%;letter-spacing:-.015em}
+}
 @media (prefers-reduced-motion:reduce){
   body{transition:none}
   .decade .k > span{transition:none}
@@ -178,6 +199,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
       <a href="../#ujratoltes" data-page="ujratoltes"><span data-lang="hu">újratöltés</span><span data-lang="en">restock</span></a>
       <a href="../#kovess" data-page="kovess"><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></a>
       <a href="#" aria-current="page"><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span></a>
+      <a href="../ajandekkartya/" data-gc><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Nyelv / Language">
       <button type="button" id="btn-hu" aria-pressed="true">hu</button>
@@ -317,6 +339,7 @@ const bHu = document.getElementById('btn-hu'), bEn = document.getElementById('bt
 const setLang = l => { root.lang = l; bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
   document.title = l === 'en' ? 'Giveaway – Momoko Vintage' : 'Nyereményjáték – Momoko Vintage';
   document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '../' + (l === 'en' ? '#en' : '')));
+  document.querySelectorAll('[data-gc]').forEach(a => a.setAttribute('href', '../ajandekkartya/' + (l === 'en' ? '#en' : '')));
   document.querySelectorAll('[data-page]').forEach(a => a.setAttribute('href', '../#' + (l === 'en' ? 'en-' : '') + a.dataset.page));
   document.querySelector('.cd').setAttribute('aria-label', l === 'en' ? 'countdown to the draw' : 'visszaszámlálás a sorsolásig');
   openStatus(); fit(); tick(); };
@@ -383,8 +406,10 @@ function fit() {
     if (!el.offsetParent) return;
     el.style.fontSize = '100px'; el.classList.add('measure');
     const box = el.parentElement, pad = parseFloat(getComputedStyle(box).paddingLeft) * 2;
-    const w = Math.max(...[...el.querySelectorAll('.k')].map(k => k.getBoundingClientRect().width));
-    el.style.fontSize = Math.min(100 * (box.clientWidth - pad) / w, VH * .34) + 'px'; el.classList.remove('measure');
+    /* phones: "3×" over "10 000", the wider line fills the width; desktop: both on one line */
+    const ws = [...el.querySelectorAll('.k')].map(k => k.getBoundingClientRect().width), row = getComputedStyle(el).flexDirection === 'row';
+    const w = row ? ws.reduce((a, b) => a + b, 0) + 22 * (ws.length - 1) : Math.max(...ws);
+    el.style.fontSize = Math.min(100 * (box.clientWidth - pad) / w, VH * (row ? .42 : .34)) + 'px'; el.classList.remove('measure');
   });
 }
 const prizeLetters = [...document.querySelectorAll('.big .k')].flatMap(letters);

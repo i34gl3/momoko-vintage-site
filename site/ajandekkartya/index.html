@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ajándékkártya – Momoko Vintage</title>
+<meta name="description" content="A Momoko Vintage ajándékkártyája: névre szól, a kiállítástól számított 6 hónapig váltható be személyesen a boltban, 1088 Budapest, Krúdy utca 9.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Momoko Vintage">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:url" content="https://momokovintage.com/ajandekkartya/">
+<meta property="og:title" content="Ajándékkártya – Momoko Vintage">
+<meta property="og:description" content="Válaszd ki, ami igazán tetszik. Névre szóló kártya, 6 hónapig beváltható a boltban.">
+<meta property="og:image" content="https://momokovintage.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFD3DF">
+<link rel="canonical" href="https://momokovintage.com/ajandekkartya/">
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Bricolage Grotesque, self-hosted (SIL Open Font License, fonts/OFL.txt) */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;
+  src:url(../fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;
+  src:url(../fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Momoko Vintage gift card page: the giveaway page's design. One typeface: Bricolage Grotesque. */
+:root{
+  --pad:clamp(16px,4.4vw,56px);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#FFD3DF;color:#141413;font:400 17px/1.5 var(--disp);font-stretch:95%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* the main page's living colour field, in light and happy sets that keep changing */
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-2}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.label{font:500 14px/1.4 var(--disp);font-stretch:88%;letter-spacing:.02em}
+.dim{opacity:.82}
+.pair{display:flex;flex-wrap:wrap;gap:4px 18px}
+
+/* logo recoloured with the page: the artwork is a mask, the colour is currentColor */
+.logo{display:block;aspect-ratio:1225/376;background:currentColor;
+  -webkit-mask:url(../img/logo-paper.png) center/contain no-repeat;mask:url(../img/logo-paper.png) center/contain no-repeat}
+
+/* ---------- top bar: the very same header as the main page ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:30;background:color-mix(in srgb,#F0ECE4 30%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(var(--pad),env(safe-area-inset-right,0px)) 18px max(var(--pad),env(safe-area-inset-left,0px))}
+.bar .logo{width:118px}
+.status{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--disp);font-stretch:88%}
+.status i{width:9px;height:9px;border-radius:50%;background:#3FD07A;box-shadow:0 0 0 3px color-mix(in srgb,#3FD07A 30%,transparent)}
+.status.closed i{background:currentColor;opacity:.5;box-shadow:none}
+.status small{font-weight:400;font-size:15px;opacity:.82}
+.bar > a{justify-self:start}
+.bar-end{justify-self:end;display:flex;align-items:center;gap:22px;min-width:max-content}
+.bar nav{display:flex;gap:22px;font:500 15px var(--disp);font-stretch:88%}
+.bar nav a{text-decoration:none;padding:8px 0;opacity:.82;transition:opacity .3s}
+.bar nav a:hover,.bar nav a[aria-current="page"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.lang{display:flex;gap:2px;font:600 15px var(--disp);font-stretch:88%}
+.lang button{background:none;border:0;padding:8px 6px;cursor:pointer;opacity:.82}
+.lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media (min-width:900px){.bar .logo{width:138px}}
+@media (min-width:1040px){
+  .bar{grid-template-columns:auto auto minmax(0,1fr)}
+  .bar .status{margin-left:clamp(20px,2.6vw,44px)}
+}
+@media (min-width:1040px) and (max-width:1439px){.bar nav{gap:18px}.bar .status small{display:none}}
+@media (max-width:1039px){.bar nav{display:none}}
+@media (max-width:760px){.bar .status small{display:none}}
+@media (min-width:1600px){.label{font-size:15px}.bar nav,.lang,.status,.status small{font-size:16px}}
+
+/* ---------- kinetic letters: they rise in and gain weight ---------- */
+.k{display:flex;overflow:hidden;line-height:.9;padding:.04em 0}
+.k > span{display:inline-block;transition:transform .9s cubic-bezier(.22,.8,.2,1),font-variation-settings .9s cubic-bezier(.22,.8,.2,1)}
+.k.wait > span{transform:translateY(110%);font-variation-settings:"wght" 200,"opsz" 96}
+.fit.measure .k > span{font-variation-settings:"wght" 800,"opsz" 96 !important;transition:none !important}
+.big{font-weight:800;font-stretch:75%;letter-spacing:-.04em;white-space:nowrap;line-height:.86;margin-left:-.04em;font-variation-settings:"opsz" 96}
+
+/* ---------- 1. the card ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:6vh;padding:110px var(--pad) 8vh}
+.hero h1{margin-top:2vh}
+.q{margin-top:22px;font-weight:600;font-stretch:85%;font-size:clamp(24px,4.6vw,46px);letter-spacing:-.03em;line-height:1.05;max-width:16ch}
+.lead{margin-top:14px;max-width:38ch;opacity:.82}
+/* the real card's printing, no paper: the artwork is a mask in the page's own text colour, so it sits on the page */
+.cards{position:relative;width:100%;max-width:760px;aspect-ratio:1748/1240;justify-self:center}
+.card{position:absolute;inset:0;background:currentColor;
+  -webkit-mask:url(../img/giftcard-hu.webp) center/contain no-repeat;mask:url(../img/giftcard-hu.webp) center/contain no-repeat;
+  transform:rotate(-3deg);transition:transform 1.2s var(--out);animation:deal 1.3s var(--out) .3s both}
+html[lang="en"] .card{-webkit-mask-image:url(../img/giftcard-en.webp);mask-image:url(../img/giftcard-en.webp)}
+.cards:hover .card{transform:rotate(-1deg) scale(1.02)}
+@keyframes deal{from{opacity:0;transform:translateY(8%) rotate(4deg)}}
+
+/* ---------- 2. six months ---------- */
+.valid{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:16vh var(--pad)}
+.valid .big{margin-top:12px}
+.after{margin-top:22px;font-weight:700;font-stretch:82%;font-size:clamp(28px,5.4vw,60px);letter-spacing:-.03em;line-height:1.05;max-width:20ch}
+.after small{display:block;font:400 17px/1.5 var(--disp);font-stretch:92%;letter-spacing:0;margin-top:14px;max-width:44ch}
+.btn{display:inline-flex;align-self:flex-start;align-items:center;gap:18px;min-height:58px;margin-top:34px;padding:16px 24px;background:currentColor;text-decoration:none;
+  font-weight:700;font-stretch:85%;font-size:clamp(19px,2vw,25px);letter-spacing:-.02em}
+.btn b,.btn svg{color:#F0ECE4;font-weight:inherit}
+.btn svg{flex:none;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(6px)}
+
+/* ---------- 3. the terms, short and always open ---------- */
+.rules{padding:16vh var(--pad) 12vh}
+.rules h2{font-weight:800;font-stretch:75%;font-size:clamp(48px,9vw,120px);letter-spacing:-.04em;line-height:.9}
+.rules .note{margin-top:18px;max-width:40ch;opacity:.82}
+.rules .note a{text-underline-offset:4px;text-decoration-thickness:1px}
+.rules ol{list-style:none;margin-top:40px;border-top:1px solid currentColor}
+.rules li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.rules li .label{padding-top:.2em}
+.rules b{display:block;font-weight:700;font-stretch:85%;font-size:22px;letter-spacing:-.015em;line-height:1.2}
+.rules li p{margin-top:6px;max-width:62ch;line-height:1.5}
+
+footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-size:13px;font-stretch:92%;letter-spacing:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;
+  border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+
+/* desktop: text and card side by side */
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:5vw;align-items:center;padding-bottom:6vh}
+  .cards{max-width:none}
+  .valid-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:5vw;align-items:end}
+  .valid-in > .label{grid-column:1 / -1}
+  .valid .after{margin:0 0 .25em}
+  .rules{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:5vw}
+  .rules .side{position:sticky;top:120px;align-self:start}
+  .rules ol{margin-top:0}
+  .rules li{grid-template-columns:60px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  body{transition:none}
+  .k > span,.card{transition:none;animation:none}
+  .k.wait > span{transform:none;font-variation-settings:"wght" 800,"opsz" 96}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain"></div>
+
+<header class="bar">
+  <a href="../" data-home aria-label="Momoko Vintage"><span class="logo"></span></a>
+  <p class="status closed" data-status><i></i><span data-st></span><small data-when></small></p>
+  <div class="bar-end">
+    <nav aria-label="menü">
+      <a href="../#fotok" data-page="fotok"><span data-lang="hu">fotók</span><span data-lang="en">photos</span></a>
+      <a href="../#latogass" data-page="latogass"><span data-lang="hu">nyitvatartás</span><span data-lang="en">opening hours</span></a>
+      <a href="../#ujratoltes" data-page="ujratoltes"><span data-lang="hu">újratöltés</span><span data-lang="en">restock</span></a>
+      <a href="../#kovess" data-page="kovess"><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></a>
+      <a href="../nyeremenyjatek/" data-gw><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span></a>
+      <a href="#" aria-current="page"><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Nyelv / Language">
+      <button type="button" id="btn-hu" aria-pressed="true">hu</button>
+      <button type="button" id="btn-en" aria-pressed="false">en</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1: the card itself -->
+  <section class="hero">
+    <div>
+      <p class="label pair" data-lang="hu"><span>ajándékkártya:</span><span class="dim">a momoko vintage ajándékkártyája</span></p>
+      <p class="label pair" data-lang="en"><span>gift card:</span><span class="dim">the momoko vintage gift card</span></p>
+      <h1 class="big fit" data-lang="hu" data-vh=".19"><span class="k wait">ajándék</span><span class="k wait">kártya</span></h1>
+      <h1 class="big fit" data-lang="en" data-vh=".19"><span class="k wait">gift</span><span class="k wait">card</span></h1>
+      <p class="q" data-lang="hu">válaszd ki, ami igazán tetszik</p>
+      <p class="q" data-lang="en">choose something you truly love</p>
+      <p class="lead" data-lang="hu">Kaptál valami szépet. Hozd be a nevedre szóló kártyát, és a rá írt összeget jóváírjuk a választott darab(ok) árából.</p>
+      <p class="lead" data-lang="en">Someone has chosen a special gift for you. Bring your personalised card to the shop and we credit the amount on it toward the price of the item(s) you choose.</p>
+    </div>
+    <div class="cards" role="img" aria-label="A Momoko Vintage ajándékkártya / the Momoko Vintage gift card">
+      <span class="card"></span>
+    </div>
+  </section>
+
+  <!-- 2: how long it is valid -->
+  <section class="valid">
+    <div class="valid-in">
+      <p class="label" data-lang="hu">érvényesség</p>
+      <p class="label" data-lang="en">valid for</p>
+      <h2 class="big fit" data-lang="hu" data-vh=".4"><span class="k wait">6 hónap</span></h2>
+      <h2 class="big fit" data-lang="en" data-vh=".4"><span class="k wait">6 months</span></h2>
+      <div>
+        <p class="after" data-lang="hu">a kiállítás dátumától<small>Névre szóló kártya, személyesen váltható be a boltban: 1088 Budapest, Krúdy utca 9.</small></p>
+        <p class="after" data-lang="en">from the date of issue<small>A personalised card, redeemable in person at the shop: Krúdy utca 9, 1088 Budapest.</small></p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Momoko%20Vintage%2C%20Kr%C3%BAdy%20utca%209%2C%201088%20Budapest" rel="noopener">
+          <b data-lang="hu">útvonaltervezés</b><b data-lang="en">get directions</b>
+          <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 8h24M17 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: the terms -->
+  <section class="rules" data-lang="hu" id="feltetelek">
+    <div class="side">
+      <h2>a kártya szabályai</h2>
+      <p class="note">Kérdésed van? Írj a <a href="mailto:info@momokovintage.com">info@momokovintage.com</a> címre, vagy hívj: <a href="tel:+36306170265">+36&nbsp;30&nbsp;617&nbsp;0265</a>.</p>
+    </div>
+    <ol>
+      <li><span class="label">01</span><div><b>Te választasz</b><p>A kártya arra szól, hogy te válaszd ki, ami igazán tetszik.</p></div></li>
+      <li><span class="label">02</span><div><b>Névre szól</b><p>A kártyán a neved és a kiállítás dátuma áll. Hozd magaddal, amikor jössz.</p></div></li>
+      <li><span class="label">03</span><div><b>Érvényesség</b><p>A kiállítás dátumától számított 6 hónapon belül váltható be.</p></div></li>
+      <li><span class="label">04</span><div><b>Beváltás</b><p>Személyesen a Momoko Vintage boltban, 1088 Budapest, Krúdy utca 9., nyitvatartási időben.</p></div></li>
+      <li><span class="label">05</span><div><b>Összeg</b><p>A kártyára írt összeget jóváírjuk a választott darab(ok) árából.</p></div></li>
+      <li><span class="label">06</span><div><b>Különbözet</b><p>Ha a választott termék(ek) értéke alacsonyabb a kártya összegénél, a különbözetet nem áll módunkban visszatéríteni.</p></div></li>
+      <li><span class="label">07</span><div><b>Vásárlás</b><p>Ajándékkártyát személyesen a boltban vásárolhatsz.</p></div></li>
+    </ol>
+  </section>
+  <section class="rules" data-lang="en">
+    <div class="side">
+      <h2>gift card terms</h2>
+      <p class="note">Any questions? Write to <a href="mailto:info@momokovintage.com">info@momokovintage.com</a> or call <a href="tel:+36306170265">+36&nbsp;30&nbsp;617&nbsp;0265</a>.</p>
+    </div>
+    <ol>
+      <li><span class="label">01</span><div><b>You choose</b><p>This card invites you to select something you truly love.</p></div></li>
+      <li><span class="label">02</span><div><b>Personalised</b><p>The card carries your name and the date of issue. Bring it with you when you come.</p></div></li>
+      <li><span class="label">03</span><div><b>Validity</b><p>Redeemable within 6 months of the date of issue.</p></div></li>
+      <li><span class="label">04</span><div><b>Redeeming</b><p>In person at Momoko Vintage, Krúdy utca 9, 1088 Budapest, during opening hours.</p></div></li>
+      <li><span class="label">05</span><div><b>Amount</b><p>We credit the amount written on the card toward the price of the item(s) you choose.</p></div></li>
+      <li><span class="label">06</span><div><b>Remaining balance</b><p>If the value of the selected item(s) is lower than the card, the remaining balance cannot be refunded.</p></div></li>
+      <li><span class="label">07</span><div><b>Buying one</b><p>Gift cards can be bought in person at the shop.</p></div></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <span>momoko vintage, 1088 budapest, krúdy utca 9.</span>
+  <a href="../" data-home>momokovintage.com</a>
+</footer>
+
+<script>
+'use strict';
+{
+const root = document.documentElement, body = document.body;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* language */
+const bHu = document.getElementById('btn-hu'), bEn = document.getElementById('btn-en');
+const setLang = l => { root.lang = l; bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
+  document.title = l === 'en' ? 'Gift card – Momoko Vintage' : 'Ajándékkártya – Momoko Vintage';
+  const h = l === 'en' ? '#en' : '';
+  document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '../' + h));
+  document.querySelectorAll('[data-gw]').forEach(a => a.setAttribute('href', '../nyeremenyjatek/' + h));
+  document.querySelectorAll('[data-page]').forEach(a => a.setAttribute('href', '../#' + (l === 'en' ? 'en-' : '') + a.dataset.page));
+  openStatus(); fit(); rise(); tick(); };
+bHu.onclick = () => { history.replaceState(null, '', '#hu'); setLang('hu'); };
+bEn.onclick = () => { history.replaceState(null, '', '#en'); setLang('en'); };
+
+/* the shop's open / closed status in Budapest time: the main page's code */
+const HOURS = { 0: [12, 18], 1: [11, 20], 2: [11, 20], 3: [11, 20], 4: [11, 20], 5: [11, 20], 6: [10, 19] };
+function bud() {
+  const p = {};
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Budapest', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  return { day: { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[p.weekday], min: +p.hour * 60 + +p.minute };
+}
+const span = (m, e) => m >= 60 ? (h => e ? h + (h === 1 ? ' hour' : ' hours') : h + ' óra')(Math.round(m / 60)) : (e ? m + (m === 1 ? ' minute' : ' minutes') : m + ' perc');
+function openStatus() {
+  const t = bud(), h = HOURS[t.day], e = root.lang === 'en', open = t.min >= h[0] * 60 && t.min < h[1] * 60;
+  let st, when;
+  if (open) { st = e ? 'open' : 'nyitva'; when = e ? 'until ' + h[1] + ':00' : h[1] + ':00-ig'; }
+  else {
+    const before = t.min < h[0] * 60, wait = before ? h[0] * 60 - t.min : 1440 - t.min + HOURS[(t.day + 1) % 7][0] * 60;
+    const at = before ? h[0] : HOURS[(t.day + 1) % 7][0];
+    st = e ? 'closed' : 'zárva';
+    when = wait > 180 ? (e ? (before ? 'opens today at ' : 'opens tomorrow at ') + at + ':00' : (before ? 'ma ' : 'holnap ') + at + ':00-kor nyitunk')
+      : (e ? 'opens in ' + span(wait, true) : 'nyitás ' + span(wait, false) + ' múlva');
+  }
+  document.querySelectorAll('[data-status]').forEach(s => { s.classList.toggle('closed', !open); s.querySelector('[data-st]').textContent = st; s.querySelector('[data-when]').textContent = when; });
+}
+
+/* big words: split into letters, the longest line fills its column (capped by the screen height) */
+document.querySelectorAll('.k').forEach(k => { const t = k.textContent; k.textContent = ''; [...t].forEach(c => k.appendChild(Object.assign(document.createElement('span'), { textContent: c === ' ' ? '\u00a0' : c }))); });
+function fit() {
+  document.querySelectorAll('.fit').forEach(el => {
+    if (!el.offsetParent) return;
+    el.style.fontSize = '100px'; el.classList.add('measure');
+    const w = Math.max(...[...el.querySelectorAll('.k')].map(k => [...k.children].reduce((a, s) => a + s.getBoundingClientRect().width, 0)));
+    if (w) el.style.fontSize = Math.min(97 * el.clientWidth / w, innerHeight * +el.dataset.vh) + 'px';
+    el.classList.remove('measure');
+  });
+}
+/* the letters rise in once their line is on screen */
+function rise() {
+  document.querySelectorAll('.k.wait').forEach(k => {
+    if (!k.offsetParent || k.getBoundingClientRect().top > innerHeight * .9) return;
+    [...k.children].forEach((s, i) => { s.style.transitionDelay = (still ? 0 : 120 + i * 45) + 'ms'; });
+    k.classList.remove('wait');
+  });
+}
+
+/* scroll: the big words rise in as they come on screen */
+function tick() { rise(); }
+
+/* the living colour field: the main page's code, light and happy sets, a new set every 3 s */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const mix = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f);
+const SETS = [['#FFD3DF', '#FFE1A8', '#C9F2D8', '#E4DEFF'], ['#FFC8DA', '#FFB38A', '#FFF0C2', '#FFD3DF'], ['#CFE8FF', '#E4DEFF', '#FFE1F0', '#C9F2D8'],
+  ['#E2F59A', '#C9F2D8', '#FFE1A8', '#BFE3FF'], ['#FFD9C2', '#FFC8E6', '#E9E1FF', '#FFF3C9'], ['#C3BDFF', '#FFC8E6', '#BFE3FF', '#FFE1A8']]
+  .map(c => ({ bg: c[0], c: c.map(rgb) }));
+const STEP = 3;
+const FRAG = `precision highp float;
+uniform vec2 r; uniform float t; uniform vec2 m; uniform vec3 c0,c1,c2,c3;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/r; vec2 p=uv*vec2(r.x/r.y,1.)*1.35+m*.35;
+  float w1=sin(p.x*1.6+t*.44+sin(p.y*2.1-t*.27)*1.5);
+  float w2=cos(p.y*2.4-t*.37+sin(p.x*1.2+t*.23)*1.9);
+  float w3=sin((p.x+p.y)*1.1+t*.32+w1);
+  vec3 col=mix(c0,c1,smoothstep(-.95,.95,w1));
+  col=mix(col,c2,smoothstep(.2,1.,w2)*.75);
+  col=mix(col,c3,smoothstep(.3,1.,w3)*.65);
+  col+=(h(gl_FragCoord.xy+t)-.5)*.025;
+  gl_FragColor=vec4(col,1.);
+}`;
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl', { antialias: false });
+let drawGl = null;
+if (gl) {
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n), uR = U('r'), uT = U('t'), uM = U('m'), uC = ['c0', 'c1', 'c2', 'c3'].map(U);
+  drawGl = (t, cols, x, y) => {
+    const w = Math.max(2, Math.round(canvas.clientWidth * .5)), h = Math.max(2, Math.round(canvas.clientHeight * .5));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform2f(uR, w, h); gl.uniform1f(uT, t); gl.uniform2f(uM, x, y); cols.forEach((c, i) => gl.uniform3f(uC[i], c[0], c[1], c[2]));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+}
+let mx = 0, my = 0, tmx = 0, tmy = 0, bgNow = '';
+addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; tmy = .5 - e.clientY / innerHeight; }, { passive: true });
+let cols = SETS[0].c.map(c => [...c]);
+function paint(t, k) {
+  const tg = SETS[Math.floor(t / STEP) % SETS.length];
+  cols = cols.map((c, i) => mix(c, tg.c[i], k));
+  if (tg.bg !== bgNow) { bgNow = tg.bg; body.style.backgroundColor = tg.bg; document.querySelector('meta[name=theme-color]').content = tg.bg; }
+  mx += (tmx - mx) * .04; my += (tmy - my) * .04;
+  if (drawGl) drawGl(t, cols, mx, my);
+}
+const T0 = performance.now();
+if (still) { paint(0, 1); addEventListener('resize', () => paint(0, 1)); }
+else (function frame(now) { paint(Math.max(0, now - T0) / 1000, .045); requestAnimationFrame(frame); })(T0);
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { tick(); ticking = false; }); } }, { passive: true });
+let VW = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== VW) { VW = innerWidth; fit(); } tick(); });
+addEventListener('hashchange', () => setLang(location.hash === '#en' ? 'en' : 'hu'));
+document.fonts.ready.then(() => { fit(); tick(); });
+setLang(location.hash === '#en' ? 'en' : 'hu');
+setInterval(openStatus, 30000);
+}
+</script>
+</body>
+</html>
