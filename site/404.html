@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ez az oldal nincs meg – Momoko Vintage</title>
+<meta name="description" content="Ez az oldal nem található. Momoko Vintage, 1088 Budapest, Krúdy utca 9.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#FFD3DF">
+<link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Bricolage Grotesque, self-hosted (SIL Open Font License, fonts/OFL.txt) */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;
+  src:url(/fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;
+  src:url(/fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Momoko Vintage 404: the gift card page's look, without the moving colour field */
+:root{
+  --pad:clamp(16px,4.4vw,56px);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:flex;flex-direction:column;background:#FFD3DF;color:#141413;font:400 17px/1.5 var(--disp);font-stretch:95%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display:none !important}
+.label{font:500 14px/1.4 var(--disp);font-stretch:88%;letter-spacing:.02em;opacity:.82}
+
+/* logo recoloured with the page: the artwork is a mask, the colour is currentColor */
+.logo{display:block;aspect-ratio:1225/376;background:currentColor;
+  -webkit-mask:url(/img/logo-paper.png) center/contain no-repeat;mask:url(/img/logo-paper.png) center/contain no-repeat}
+
+/* top bar: logo and language */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(var(--pad),env(safe-area-inset-right,0px)) 18px max(var(--pad),env(safe-area-inset-left,0px))}
+.bar .logo{width:118px}
+.lang{display:flex;gap:2px;font:600 15px var(--disp);font-stretch:88%}
+.lang button{background:none;border:0;padding:8px 6px;cursor:pointer;opacity:.82}
+.lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media (min-width:900px){.bar .logo{width:138px}}
+
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6vh var(--pad) 10vh}
+.big{font-weight:800;font-stretch:75%;letter-spacing:-.04em;line-height:.82;margin-left:-.04em;font-size:clamp(150px,38vw,420px);font-variation-settings:"opsz" 96;
+  animation:rise .9s cubic-bezier(.22,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(12%);font-variation-settings:"wght" 200,"opsz" 96}}
+h1{margin-top:18px;font-weight:700;font-stretch:82%;font-size:clamp(30px,5.4vw,60px);letter-spacing:-.03em;line-height:1.05;max-width:18ch}
+.lead{margin-top:14px;max-width:42ch;opacity:.82}
+
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;list-style:none}
+.btn{display:inline-flex;align-items:center;gap:18px;min-height:58px;padding:16px 24px;text-decoration:none;
+  font-weight:700;font-stretch:85%;font-size:clamp(19px,2vw,25px);letter-spacing:-.02em;border:2px solid currentColor;transition:background .3s,color .3s}
+.btn:hover{background:#141413;color:#FFD3DF}
+.btn.main{background:#141413;color:#F0ECE4;border-color:#141413}
+.btn.main:hover{background:transparent;color:#141413}
+.btn svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(6px)}
+@media (max-width:520px){.go{flex-direction:column}.btn{justify-content:space-between}}
+
+footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-size:13px;font-stretch:92%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;
+  border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+@media (prefers-reduced-motion:reduce){.big{animation:none}.btn,.btn svg{transition:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a href="/" data-home aria-label="Momoko Vintage"><span class="logo"></span></a>
+  <div class="lang" role="group" aria-label="Nyelv / Language">
+    <button type="button" id="btn-hu" aria-pressed="true">hu</button>
+    <button type="button" id="btn-en" aria-pressed="false">en</button>
+  </div>
+</header>
+
+<main>
+  <p class="label"><span data-lang="hu">hiba 404</span><span data-lang="en">error 404</span></p>
+  <p class="big" aria-hidden="true">404</p>
+  <h1><span data-lang="hu">Ez a darab már elkelt.</span><span data-lang="en">This piece is already gone.</span></h1>
+  <p class="lead">
+    <span data-lang="hu">A keresett oldal nincs meg: lehet, hogy elírás van a címben, vagy az oldal már nem létezik. Nézz körül a boltban, mindig találsz valami újat.</span>
+    <span data-lang="en">The page you’re looking for isn’t here: the address may have a typo, or the page no longer exists. Have a look around the shop, there’s always something new.</span>
+  </p>
+  <ul class="go">
+    <li><a class="btn main" href="/" data-home><span data-lang="hu">a főoldalra</span><span data-lang="en">to the home page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+    <li><a class="btn" href="/nyeremenyjatek/" data-to="/nyeremenyjatek/"><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+    <li><a class="btn" href="/ajandekkartya/" data-to="/ajandekkartya/"><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+  </ul>
+</main>
+
+<footer>
+  <span>momoko vintage, 1088 budapest, krúdy utca 9.</span>
+  <a href="mailto:info@momokovintage.com">info@momokovintage.com</a>
+</footer>
+
+<script>
+'use strict';
+{
+const root = document.documentElement;
+const bHu = document.getElementById('btn-hu'), bEn = document.getElementById('btn-en');
+const setLang = l => {
+  root.lang = l; bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
+  document.title = l === 'en' ? 'Page not found – Momoko Vintage' : 'Ez az oldal nincs meg – Momoko Vintage';
+  const h = l === 'en' ? '#en' : '';
+  document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '/' + h));
+  document.querySelectorAll('[data-to]').forEach(a => a.setAttribute('href', a.dataset.to + h));
+};
+bHu.onclick = () => { history.replaceState(null, '', '#hu'); setLang('hu'); };
+bEn.onclick = () => { history.replaceState(null, '', '#en'); setLang('en'); };
+/* English for #en links (/giveaway#en and the like) and for visitors whose browser isn't set to Hungarian */
+const hash = location.hash.slice(1);
+setLang(hash.startsWith('en') ? 'en' : hash === 'hu' ? 'hu' : /^hu\b/i.test(navigator.language || 'hu') ? 'hu' : 'en');
+}
+</script>
+</body>
+</html>
