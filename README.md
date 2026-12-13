@@ -13,7 +13,7 @@ egy-két percen belül kint van a momokovintage.com-on.
 
 ## Heti fotók
 Kézzel, Claude-dal: az új fotók 1080×1350-es WebP képként a `site/img` mappába kerülnek, a `POOL` listába
-a `site/index.html` végén, a `START` a mai nap. A régi feltöltő robot (`incoming` mappa) megszűnt.
+a `site/index.html` végén, a `START` a mai nap. Az angol oldalhoz (`/en/`) nem kell nyúlni: közzétételkor magától átveszi a fotókat. A régi feltöltő robot (`incoming` mappa) megszűnt.
 
 ## Betű
 Bricolage Grotesque, a saját oldalról töltődik (`site/fonts`, SIL Open Font License), a Google-től nem.
