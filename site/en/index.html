@@ -292,7 +292,17 @@ html:not(.js) .page{background:var(--fb)}
   .bar nav,.lang,.status,.status small{font-size:16px}
 }
 @media (max-width:760px){
-  .slide{width:min(72vw,calc((100svh - 330px) * .8),var(--sw,100vw))}
+  /* phones: a native 4:5 carousel, one photo at a time, edge to edge; swipe to move.
+     While it shows, the floating buttons and the page dots step aside so the whole photo fits. */
+  #fotok{padding-top:calc(84px + env(safe-area-inset-top,0px));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  #fotok .band:first-child > .label{display:none}
+  #fotok .title{font-size:clamp(32px,10vw,46px);margin-top:0}
+  .strip{gap:0;margin-top:14px;padding:0 calc((100vw - min(100vw,var(--sw,100vw))) / 2);scroll-padding:0}
+  .slide{width:min(100vw,var(--sw,100vw));scroll-snap-align:center;scroll-snap-stop:always;box-shadow:none}
+  .g-bar{margin-top:10px;justify-content:center}
+  .g-btns{display:none}
+  .floats,.dots{transition:opacity .4s var(--ease),visibility .4s}
+  .on-photos .floats,.on-photos .dots{opacity:0;visibility:hidden}
   .bar .status small{display:none}
   .floats{left:max(16px,env(safe-area-inset-left,0px))}
   .float{justify-content:space-between}
@@ -670,6 +680,7 @@ function show(n, first) {
   document.querySelectorAll('[data-go]').forEach(b => { if (b.closest('#dots, .bar nav')) b.setAttribute('aria-current', +b.dataset.go === n); });
   document.getElementById('cNow').textContent = String(n + 1).padStart(2, '0');
   document.getElementById('cBar').style.setProperty('--p', n / last);
+  root.classList.toggle('on-photos', pages[n].id === 'fotok');
   if (n === 1) countPhotos();
 }
 document.addEventListener('click', e => {
