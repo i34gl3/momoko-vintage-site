@@ -15,7 +15,9 @@
   The giveaway is one press away from every page (floating button whose line follows the dates, header link).
 - `site/nyeremenyjatek/index.html` – the giveaway: decades, prize, how to enter, dates, countdown to 2026-12-18 19:00,
   and the short rules (10 points). Same header and counter code as the main page.
-- `site/en/index.html` – forwards old /en/ links to `/#en`.
+- `site/en/index.html` – the main page in English, **made by `tools/build_en.py`** from `site/index.html` (English head:
+  title, description, addresses). The publish workflow rebuilds it on every push, so only `site/index.html` is edited.
+  The hu/en buttons move between `/` and `/en/`; old `/#en` links still switch the main page to English.
 - `site/giveaway/index.html` – short address: /giveaway opens /nyeremenyjatek/ (/giveaway#en in English).
 - `site/fonts/` – Bricolage Grotesque, self-hosted (latin + latin-ext, SIL Open Font License); no Google requests.
 - `site/img/` – `logo-paper.png` (logo mask), `logo.png` (favicon), `share.jpg` (link previews), the photos.
@@ -23,8 +25,13 @@
 
 ## Weekly photos (by hand)
 Save the new photos as 1080×1350 WebP in `site/img/` named `p-YYYYMMDDHHMM-NN.webp`, list them in `POOL` in
-`site/index.html`, set `START` to today, delete the old ones. `FEATURE` (the gift card) shows first on phones and in
+`site/index.html`, set `START` to today, delete the old ones. (`/en/` follows by itself.) `FEATURE` (the gift card) shows first on phones and in
 the middle on desktop until its `until` date.
+
+## Google
+- Store data (JSON-LD in `site/index.html`): address, hours, phone, map coordinates, price range, the Google Maps
+  listing (place ID ChIJaWbcOdbdQUcROMq1gJB8Id8). Keep the hours here, on the page and on Google Maps the same.
+- `/` and `/en/` point at each other with hreflang tags (head and `site/sitemap.xml`).
 
 ## Working on it
 The owner approves every change: show a preview first, push to `main` only when he says "deploy".
