@@ -109,7 +109,7 @@ const setLang = l => {
   root.lang = l; bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
   document.title = l === 'en' ? 'Page not found – Momoko Vintage' : 'Ez az oldal nincs meg – Momoko Vintage';
   const h = l === 'en' ? '#en' : '';
-  document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '/' + h));
+  document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', l === 'en' ? '/en/' : '/'));
   document.querySelectorAll('[data-to]').forEach(a => a.setAttribute('href', a.dataset.to + h));
 };
 bHu.onclick = () => { history.replaceState(null, '', '#hu'); setLang('hu'); };
