@@ -184,10 +184,10 @@ html:not(.js) .page{background:var(--fb)}
 .p-brand .label{margin-top:5vh}
 
 /* 2. photos */
-.strip{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:4vh;
+.strip{display:flex;flex-shrink:0;align-items:flex-start;gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:4vh;
   padding-left:var(--padL);padding-right:var(--padR);scroll-padding-left:var(--padL)}
 .strip::-webkit-scrollbar{display:none}
-.slide{flex:none;width:min(calc((100vw - var(--padL) - var(--padR) - 2 * clamp(10px,1.4vw,18px)) / 3),calc((100svh - 360px) * .8));aspect-ratio:1080/1350;
+.slide{flex:none;width:min(calc((100vw - var(--padL) - var(--padR) - 2 * clamp(10px,1.4vw,18px)) / 3),calc((100svh - 360px) * .8),var(--sw,100vw));aspect-ratio:1080/1350;
   scroll-snap-align:start;position:relative;overflow:hidden;background:var(--c);box-shadow:0 30px 50px -30px rgba(20,20,19,.5)}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
 .slide.missing img{display:none}
@@ -291,7 +291,7 @@ html:not(.js) .page{background:var(--fb)}
   .bar nav,.lang,.status,.status small{font-size:16px}
 }
 @media (max-width:760px){
-  .slide{width:min(72vw,calc((100svh - 330px) * .8))}
+  .slide{width:min(72vw,calc((100svh - 330px) * .8),var(--sw,100vw))}
   .bar .status small{display:none}
   .floats{left:max(16px,env(safe-area-inset-left,0px))}
   .float{justify-content:space-between}
@@ -524,6 +524,16 @@ const strip = document.getElementById('strip'), gCount = document.getElementById
   strip.querySelectorAll('img').forEach(im => { const miss = () => im.parentElement.classList.add('missing'); im.onerror = miss; if (im.complete && !im.naturalWidth) miss(); });
 }
 const slides = [...strip.children];
+/* photos stay 4:5, uncropped: if the photos page is taller than the screen, the photos get smaller until it fits */
+const fotok = document.getElementById('fotok');
+function fitPhotos() {
+  strip.style.removeProperty('--sw');
+  /* layout sizes, not the screen: the reveal animation moves things 46px and must not count */
+  const cs = getComputedStyle(fotok), first = fotok.firstElementChild, last = fotok.lastElementChild;
+  const room = fotok.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const over = last.offsetTop + last.offsetHeight - first.offsetTop - room;
+  if (over > 0) strip.style.setProperty('--sw', Math.max(150, (slides[0].offsetHeight - over) * .8) + 'px');
+}
 /* each photo's description, in the page's language */
 const photoAlts = l => slides.forEach(f => {
   f.firstChild.alt = f.dataset.n ? (l === 'en' ? 'Momoko Vintage, curated vintage piece ' : 'Momoko Vintage, válogatott vintage darab ') + f.dataset.n : FEATURE.alt[l];
@@ -775,13 +785,14 @@ const goLang = l => { if (l === HOME) { history.replaceState(null, '', location.
 bHu.onclick = () => goLang('hu');
 bEn.onclick = () => goLang('en');
 addEventListener('hashchange', () => { if (/^#(hu|en)$/.test(location.hash)) setLang(location.hash.slice(1)); });
-addEventListener('resize', () => { fit(); countPhotos(); if (still) paint(0, 1); });
+addEventListener('resize', () => { fit(); fitPhotos(); countPhotos(); if (still) paint(0, 1); });
 /* a link can name the language and the page: #en, #fotok, #en-fotok */
 const HP = location.hash.slice(1).split('-'), HL = HP[0] === 'en' || HP[0] === 'hu' ? HP.shift() : HOME;
 setLang(HL);
 show(Math.max(0, pages.findIndex(p => p.id && p.id === HP[0])), true);
 if (still) { paint(0, 1); setInterval(() => paint(0, 1), 400); }
-document.fonts.ready.then(() => { fit(); countPhotos(); });
+fitPhotos();
+document.fonts.ready.then(() => { fit(); fitPhotos(); countPhotos(); });
 }
 </script>
 </body>
