@@ -102,7 +102,7 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---------- header, page dots, giveaway button: fixed over the deck ---------- */
+/* ---------- header, page dots, gift card button: fixed over the deck ---------- */
 .bar{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:18px}
 .status{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--disp);font-stretch:88%}
 .status i,.now i{width:9px;height:9px;border-radius:50%;background:#3FD07A;box-shadow:0 0 0 3px color-mix(in srgb,#3FD07A 30%,transparent)}
@@ -129,7 +129,7 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 .count .progress b{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .9s var(--out)}
 
 /* a light frame on a 25% tint of the text colour, the colour field blurred behind it */
-/* two buttons stacked bottom right: the gift card on top of the giveaway */
+/* the gift card button, bottom right */
 .floats{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
   display:flex;flex-direction:column;align-items:stretch;gap:8px}
 .float{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;min-height:56px;text-decoration:none;color:var(--fg);
@@ -147,7 +147,7 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 
 /* ---------- the deck: one page on screen at a time ---------- */
 .page{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-  padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))}
+  padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 html:not(.js) .page{background:var(--fb)}
 .js,.js body{height:100%;overflow:hidden}
 .js .page{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
@@ -335,7 +335,6 @@ html:not(.js) .page{background:var(--fb)}
       <a href="#latogass" data-go="2"><span data-lang="hu">nyitvatartás</span><span data-lang="en">opening hours</span></a>
       <a href="#ujratoltes" data-go="3"><span data-lang="hu">újratöltés</span><span data-lang="en">restock</span></a>
       <a href="#kovess" data-go="5"><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></a>
-      <a href="/nyeremenyjatek/" data-gw><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span></a>
       <a href="/ajandekkartya/" data-gc><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Nyelv / Language">
@@ -444,8 +443,7 @@ html:not(.js) .page{background:var(--fb)}
       <p class="label" data-r><span data-lang="hu">írj vagy hívj</span><span data-lang="en">write or call</span></p>
       <p class="contact" data-r style="--d:.1s"><a href="tel:+36306170265">+36&nbsp;30&nbsp;617&nbsp;0265</a><a href="mailto:info@momokovintage.com">info@momokovintage.com</a></p>
       <div class="f-mid" data-r style="--d:.25s">
-        <span class="links"><a class="link" href="/nyeremenyjatek/" data-gw><span data-lang="hu">nyereményjáték: 3×10 000 Ft</span><span data-lang="en">giveaway: 3×10,000 HUF</span></a>
-        <a class="link" href="/ajandekkartya/" data-gc><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span></a></span>
+        <span class="links"><a class="link" href="/ajandekkartya/" data-gc><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span></a></span>
         <button class="top-btn" type="button" data-go="0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i><span data-lang="hu">vissza az elejére</span><span data-lang="en">back to the start</span></button>
       </div>
       <div class="f-bottom" data-r style="--d:.35s">
@@ -460,21 +458,12 @@ html:not(.js) .page{background:var(--fb)}
 <nav class="dots" id="dots" aria-label="pages"></nav>
 <p class="count" aria-hidden="true"><span id="cNow">01</span><span class="progress"><b id="cBar"></b></span><span id="cAll">07</span></p>
 
-<!-- the gift card and the giveaway, one press away from every page -->
-<aside class="floats" aria-label="ajándékkártya és nyereményjáték / gift card and giveaway">
+<!-- the gift card, one press away from every page -->
+<aside class="floats" aria-label="ajándékkártya / gift card">
 <a class="float" href="/ajandekkartya/" data-gc>
   <span>
     <b data-lang="hu">ajándékkártya</b><b data-lang="en">gift card</b>
     <small data-lang="hu">6 hónapig beváltható a boltban</small><small data-lang="en">redeemable in the shop for 6 months</small>
-  </span>
-  <svg class="arrow" width="26" height="16" aria-hidden="true"><use href="#arrow"/></svg>
-</a>
-<a class="float" href="/nyeremenyjatek/" data-gw>
-  <span>
-    <b data-lang="hu" data-ph="0 1">nyereményjáték</b><b data-lang="en" data-ph="0 1">giveaway</b>
-    <b data-lang="hu" data-ph="2">legutóbbi nyereményjáték</b><b data-lang="en" data-ph="2">latest giveaway</b>
-    <small data-lang="hu" data-ph="0">3×10 000 Ft utalvány, nevezés dec. 18-ig</small><small data-lang="en" data-ph="0">3×10,000 HUF vouchers, enter by dec 18</small>
-    <small data-lang="hu" data-ph="1 2">3×10 000 Ft utalvány</small><small data-lang="en" data-ph="1 2">3×10,000 HUF vouchers</small>
   </span>
   <svg class="arrow" width="26" height="16" aria-hidden="true"><use href="#arrow"/></svg>
 </a>
@@ -637,15 +626,7 @@ function restock() {
   setClock(clocks.rs, left);
 }
 
-/* ---------- the giveaway button's line follows the dates: open, then redeemable, then over ---------- */
-const DRAW = Date.parse('2026-12-18T19:00:00+01:00'), REDEEM = Date.parse('2027-02-01T00:00:00+01:00');
-let ph = -1;
-function setPhase() {
-  const n = Date.now(), p = n < DRAW ? 0 : n < REDEEM ? 1 : 2;
-  if (p === ph) return; ph = p;
-  document.querySelectorAll('[data-ph]').forEach(el => { el.hidden = !el.dataset.ph.split(' ').includes(String(p)); });
-}
-function everySecond() { setPhase(); restock(); }
+function everySecond() { restock(); }
 everySecond(); shop();
 setTimeout(() => { everySecond(); setInterval(everySecond, 1000); }, 1000 - Date.now() % 1000);
 setInterval(shop, 30000);
@@ -786,7 +767,6 @@ function setLang(l) {
   root.lang = l;
   bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
   document.title = l === 'en' ? 'Momoko Vintage – vintage and designer secondhand shop in Budapest' : 'Momoko Vintage – vintage és designer second hand bolt Budapesten';
-  document.querySelectorAll('[data-gw]').forEach(a => a.setAttribute('href', '/nyeremenyjatek/' + (l === 'en' ? '#en' : '')));
   document.querySelectorAll('[data-gc]').forEach(a => a.setAttribute('href', '/ajandekkartya/' + (l === 'en' ? '#en' : '')));
   document.getElementById('gPrev').setAttribute('aria-label', l === 'en' ? 'Previous photo' : 'Előző fotó');
   document.getElementById('gNext').setAttribute('aria-label', l === 'en' ? 'Next photo' : 'Következő fotó');

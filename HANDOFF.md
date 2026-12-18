@@ -12,13 +12,12 @@
 - `site/index.html` – the main page: full-screen pages moved by wheel, swipe, keys, the dots and the header links
   (shop, photos, opening hours, weekly restock, 10 év, follow us, contact), on one WebGL colour field whose colour sets
   rotate every 3 s (`SETS`, `STEP`). Hungarian by default, English with `#en`; `#en-fotok` style links open a page.
-  The giveaway is one press away from every page (floating button whose line follows the dates, header link).
-- `site/nyeremenyjatek/index.html` – the giveaway: decades, prize, how to enter, dates, countdown to 2026-12-18 19:00,
-  and the short rules (10 points). Same header and counter code as the main page.
+  The gift card is one press away from every page (floating button bottom right, header link).
 - `site/en/index.html` – the main page in English, **made by `tools/build_en.py`** from `site/index.html` (English head:
   title, description, addresses). The publish workflow rebuilds it on every push, so only `site/index.html` is edited.
   The hu/en buttons move between `/` and `/en/`; old `/#en` links still switch the main page to English.
-- `site/giveaway/index.html` – short address: /giveaway opens /nyeremenyjatek/ (/giveaway#en in English).
+- `site/nyeremenyjatek/`, `site/giveaway/` – the December 2026 giveaway is over: both old addresses forward to `/`
+  (`/en/` with `#en`). The full giveaway page is in the git history (last version before the removal commit).
 - `site/fonts/` – Bricolage Grotesque, self-hosted (latin + latin-ext, SIL Open Font License); no Google requests.
 - `site/img/` – `logo-paper.png` (logo mask), `logo.png` (favicon), `share.jpg` (link previews), the photos.
 - Open/closed status and the Monday restock countdown use Budapest time (`HOURS` in both pages).

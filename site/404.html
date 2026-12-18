@@ -90,7 +90,6 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
   </p>
   <ul class="go">
     <li><a class="btn main" href="/" data-home><span data-lang="hu">a főoldalra</span><span data-lang="en">to the home page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
-    <li><a class="btn" href="/nyeremenyjatek/" data-to="/nyeremenyjatek/"><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
     <li><a class="btn" href="/ajandekkartya/" data-to="/ajandekkartya/"><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
   </ul>
 </main>
@@ -114,7 +113,7 @@ const setLang = l => {
 };
 bHu.onclick = () => { history.replaceState(null, '', '#hu'); setLang('hu'); };
 bEn.onclick = () => { history.replaceState(null, '', '#en'); setLang('en'); };
-/* English for #en links (/giveaway#en and the like) and for visitors whose browser isn't set to Hungarian */
+/* English for #en links (/ajandekkartya#en and the like) and for visitors whose browser isn't set to Hungarian */
 const hash = location.hash.slice(1);
 setLang(hash.startsWith('en') ? 'en' : hash === 'hu' ? 'hu' : /^hu\b/i.test(navigator.language || 'hu') ? 'hu' : 'en');
 }
