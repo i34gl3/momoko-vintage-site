@@ -89,64 +89,55 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 .fit.measure .k > span{font-variation-settings:"wght" 800,"opsz" 96 !important;transition:none !important}
 .big{font-weight:800;font-stretch:75%;letter-spacing:-.04em;white-space:nowrap;line-height:.86;margin-left:-.04em;font-variation-settings:"opsz" 96}
 
-/* ---------- 1. the card ---------- */
-.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:6vh;padding:110px var(--pad) 8vh}
+/* ---------- the winners: title, the draw video, the numbers, what next ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:28px;padding:110px var(--pad) 8vh}
 .hero h1{margin-top:2vh}
-.q{margin-top:22px;font-weight:600;font-stretch:85%;font-size:clamp(24px,4.6vw,46px);letter-spacing:-.03em;line-height:1.05;max-width:16ch}
-.lead{margin-top:14px;max-width:38ch;opacity:.82}
-/* title, video, words; on desktop the video stands to the right of title and words */
-.hero.hero{gap:4vh}
-.words .q{margin-top:0}
-@media (min-width:900px){
-  .hero.hero{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"head vid" "words vid";align-content:center;row-gap:0}
-  .head{grid-area:head;align-self:end}.words{grid-area:words;align-self:start;margin-top:22px}.vid{grid-area:vid;align-self:center}
-}
-/* the announcement video, its own shape, never cropped */
-.vid{width:100%;max-width:560px;justify-self:center;aspect-ratio:9/16;max-height:calc(100svh - 150px);background:#141413;
-  box-shadow:0 30px 60px -30px rgba(20,20,19,.55);animation:deal 1.1s var(--out) .2s both}
-.vid video{display:block;width:100%;height:100%;object-fit:contain;background:#141413}
-@media (min-width:900px){.vid{width:auto;height:min(78svh,760px);max-height:none}}
-@keyframes deal{from{opacity:0;transform:translateY(6%)}}
+.q{font-weight:600;font-stretch:85%;font-size:clamp(26px,4.2vw,46px);letter-spacing:-.03em;line-height:1.05;max-width:16ch}
+.lead{margin-top:14px;max-width:40ch;opacity:.82}
 
-/* ---------- 2. six months ---------- */
-.valid{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:16vh var(--pad)}
-.valid .big{margin-top:12px}
-.after{margin-top:22px;font-weight:700;font-stretch:82%;font-size:clamp(28px,5.4vw,60px);letter-spacing:-.03em;line-height:1.05;max-width:20ch}
-.after small{display:block;font:400 17px/1.5 var(--disp);font-stretch:92%;letter-spacing:0;margin-top:14px;max-width:44ch}
-.btn{display:inline-flex;align-self:flex-start;align-items:center;gap:18px;min-height:58px;margin-top:34px;padding:16px 24px;background:currentColor;text-decoration:none;
-  font-weight:700;font-stretch:85%;font-size:clamp(19px,2vw,25px);letter-spacing:-.02em}
-.btn b,.btn svg{color:#F0ECE4;font-weight:inherit}
+/* the numbers of the draw, set like the rest of the site: big, condensed, on a hairline */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;border-top:1px solid currentColor}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:14px 12px 0 0}
+.stats div + div{padding-left:14px;border-left:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.stats dd{font-weight:800;font-stretch:75%;font-size:clamp(44px,6vw,84px);letter-spacing:-.04em;line-height:.9;font-variation-settings:"opsz" 96;font-variant-numeric:tabular-nums}
+.stats dt{margin-top:8px;font:500 14px/1.25 var(--disp);font-stretch:88%;opacity:.82}
+
+/* what next: the shop, the gift card */
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px;padding:16px 22px;background:#141413;color:#F0ECE4;text-decoration:none;
+  border:2px solid #141413;font-weight:700;font-stretch:85%;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em;transition:background .3s,color .3s}
 .btn svg{flex:none;transition:transform .3s var(--ease)}
 .btn:hover svg{transform:translateX(6px)}
+.btn.ghost{background:transparent;color:#141413}
+.btn.ghost:hover{background:#141413;color:#F0ECE4}
+@media (max-width:520px){.go{flex-direction:column}}
 
-/* ---------- 3. the terms, short and always open ---------- */
-.rules{padding:16vh var(--pad) 12vh}
-.rules h2{font-weight:800;font-stretch:75%;font-size:clamp(48px,9vw,120px);letter-spacing:-.04em;line-height:.9}
-.rules .note{margin-top:18px;max-width:40ch;opacity:.82}
-.rules .note a,.rules li p a{text-underline-offset:4px;text-decoration-thickness:1px}
-.rules ol{list-style:none;margin-top:40px;border-top:1px solid currentColor}
-.rules li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
-.rules li .label{padding-top:.2em}
-.rules b{display:block;font-weight:700;font-stretch:85%;font-size:22px;letter-spacing:-.015em;line-height:1.2}
-.rules li p{margin-top:6px;max-width:62ch;line-height:1.5}
+/* the draw video: its own 9:16 shape, never cropped; silent, so it plays like a reel with one quiet control */
+.vid{position:relative;width:100%;max-width:440px;justify-self:center;aspect-ratio:9/16;background:#141413;overflow:hidden;
+  box-shadow:0 40px 70px -36px rgba(20,20,19,.6);animation:deal 1.1s var(--out) .2s both}
+.vid video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.vplay{position:absolute;left:14px;bottom:20px;width:46px;height:46px;display:grid;place-items:center;border:0;cursor:pointer;color:#F0ECE4;
+  background:color-mix(in srgb,#141413 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.vplay svg{width:18px;height:18px;fill:currentColor}
+.vplay .i-play,.vid.paused .vplay .i-pause{display:none}
+.vid.paused .vplay .i-play{display:block}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:color-mix(in srgb,#F0ECE4 35%,transparent)}
+.vbar i{position:absolute;inset:0;background:#F0ECE4;transform-origin:left;transform:scaleX(var(--p,0))}
+@keyframes deal{from{opacity:0;transform:translateY(6%)}}
 
 footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-size:13px;font-stretch:92%;letter-spacing:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;
   border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 
-/* desktop: text and card side by side */
+/* desktop: words on the left, the video standing on the right */
 @media (min-width:900px){
-  .hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:5vw;align-items:center;padding-bottom:6vh}
-  .valid-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:5vw;align-items:end}
-  .valid-in > .label{grid-column:1 / -1}
-  .valid .after{margin:0 0 .25em}
-  .rules{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:5vw}
-  .rules .side{position:sticky;top:120px;align-self:start}
-  .rules ol{margin-top:0}
-  .rules li{grid-template-columns:60px minmax(0,1fr)}
+  .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"head vid" "words vid";column-gap:6vw;row-gap:0;align-content:center}
+  .head{grid-area:head;align-self:end}
+  .words{grid-area:words;align-self:start;margin-top:26px}
+  .vid{grid-area:vid;align-self:center;width:auto;height:min(80svh,780px);max-width:none}
 }
 @media (prefers-reduced-motion:reduce){
   body{transition:none}
-  .k > span,.vid{transition:none;animation:none}
+  .k > span,.vid,.btn,.btn svg{transition:none;animation:none}
   .k.wait > span{transform:none;font-variation-settings:"wght" 800,"opsz" 96}
 }
 </style>
@@ -184,15 +175,28 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
       <h1 class="big fit" data-lang="en" data-vh=".16"><span class="k wait">the winners</span></h1>
     </div>
     <div class="vid">
-      <video id="draw" controls muted loop playsinline preload="auto" poster="../img/nyertesek-poster.jpg" aria-label="A Momoko Vintage nyereményjáték eredményhirdetése / the Momoko Vintage giveaway results">
+      <p class="sr" data-lang="hu">Videó a sorsolásról: 304 komment, 297 érvényes nevezés, a véletlenszerű online sorsoló egymás után választja ki a 3 nyertest.</p>
+      <p class="sr" data-lang="en">Video of the draw: 304 comments, 297 valid entries, an online random picker chooses the 3 winners one after another.</p>
+      <video id="draw" muted loop playsinline preload="auto" poster="../img/nyertesek-poster.jpg">
         <source src="../img/nyertesek.mp4" type="video/mp4">
       </video>
+      <button class="vplay" type="button" id="vplay" aria-label="Szünet / Pause"><svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
+      <span class="vbar" aria-hidden="true"><i id="vbar"></i></span>
     </div>
     <div class="words">
       <p class="q" data-lang="hu">köszönjük, hogy játszottatok!</p>
       <p class="q" data-lang="en">thank you for playing!</p>
       <p class="lead" data-lang="hu">A videóban kihirdetjük a 3 nyertest. A 10 000 Ft-os utalványok 2027. január 31-ig válthatók be személyesen a boltban, 1088 Budapest, Krúdy utca 9.</p>
       <p class="lead" data-lang="en">In the video we announce the 3 winners. The 10,000 HUF vouchers can be redeemed in person at the shop, Krúdy utca 9, 1088 Budapest, until 31 January 2027.</p>
+      <dl class="stats">
+        <div><dt><span data-lang="hu">komment</span><span data-lang="en">comments</span></dt><dd>304</dd></div>
+        <div><dt><span data-lang="hu">érvényes nevezés</span><span data-lang="en">valid entries</span></dt><dd>297</dd></div>
+        <div><dt><span data-lang="hu">nyertes</span><span data-lang="en">winners</span></dt><dd>3</dd></div>
+      </dl>
+      <div class="go">
+        <a class="btn" href="../#fotok" data-shop><b data-lang="hu">a heti újratöltés</b><b data-lang="en">this week's restock</b><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 8h24M17 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn ghost" href="../ajandekkartya/" data-gc><b data-lang="hu">ajándékkártya</b><b data-lang="en">gift card</b><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 8h24M17 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
     </div>
   </section>
 </main>
@@ -215,6 +219,8 @@ const setLang = l => { root.lang = l; bHu.setAttribute('aria-pressed', l === 'hu
   const h = l === 'en' ? '#en' : '';
   document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '../' + h));
   document.querySelectorAll('[data-gc]').forEach(a => a.setAttribute('href', '../ajandekkartya/' + h));
+  document.querySelectorAll('[data-shop]').forEach(a => a.setAttribute('href', l === 'en' ? '../en/#fotok' : '../#fotok'));
+  if (window.vState) vState();
   document.querySelectorAll('[data-page]').forEach(a => a.setAttribute('href', '../#' + (l === 'en' ? 'en-' : '') + a.dataset.page));
   openStatus(); fit(); rise(); tick(); };
 bHu.onclick = () => { history.replaceState(null, '', '#hu'); setLang('hu'); };
@@ -328,8 +334,17 @@ document.fonts.ready.then(() => { fit(); tick(); });
 setLang(location.hash === '#en' ? 'en' : 'hu');
 setInterval(openStatus, 30000);
 /* the draw video has no sound: it plays by itself like a reel, unless the visitor asked for less motion */
-const draw = document.getElementById('draw');
+const draw = document.getElementById('draw'), vbox = draw.parentElement, vplay = document.getElementById('vplay'), vbar = document.getElementById('vbar');
+window.vState = () => {
+  vbox.classList.toggle('paused', draw.paused);
+  vplay.setAttribute('aria-label', draw.paused ? (root.lang === 'en' ? 'Play' : 'Lejátszás') : (root.lang === 'en' ? 'Pause' : 'Szünet'));
+};
+const vToggle = () => { if (draw.paused) draw.play().catch(() => {}); else draw.pause(); };
+vplay.onclick = vToggle; draw.onclick = vToggle;
+draw.onplay = draw.onpause = vState;
+(function bar() { if (draw.duration) vbar.style.setProperty('--p', draw.currentTime / draw.duration); requestAnimationFrame(bar); })();
 if (!still) draw.play().catch(() => {});
+vState();
 }
 </script>
 </body>
