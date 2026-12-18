@@ -6,7 +6,8 @@ egy-két percen belül kint van a momokovintage.com-on.
 ## Oldalak
 - `site/index.html` – a főoldal: teljes képernyős oldalak egy mozgó színmezőn (bolt, fotók, nyitvatartás,
   heti újratöltés, 10 év, kövess minket, kapcsolat). Magyarul alapból, angolul a hu / en gombbal (`#en`).
-- `site/nyeremenyjatek/` – a nyereményjáték oldala a visszaszámlálóval és a szabályzattal.
+- `site/nyeremenyjatek/` – a 2026. decemberi nyereményjáték eredményhirdető videója (`img/nyertesek.mp4`). 2027. január 31-ig
+  látszik; február 1-jétől a gomb és a menüpont magától eltűnik, az oldal a főoldalra visz. Utána nyugodtan törölhető.
 - `site/en/` – a főoldal angolul, saját címen (Google-nek). A `tools/build_en.py` készíti a `site/index.html`-ből,
   minden közzétételkor magától; kézzel csak a `site/index.html`-t kell szerkeszteni.
 - `site/giveaway/` – rövid cím: a momokovintage.com/giveaway a nyereményjáték oldalt nyitja meg (/giveaway#en angolul).

@@ -90,7 +90,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
   </p>
   <ul class="go">
     <li><a class="btn main" href="/" data-home><span data-lang="hu">a főoldalra</span><span data-lang="en">to the home page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
-    <li><a class="btn" href="/nyeremenyjatek/" data-to="/nyeremenyjatek/"><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+    <li><a class="btn" href="/nyeremenyjatek/" data-to="/nyeremenyjatek/" data-gw><span data-lang="hu">nyertesek</span><span data-lang="en">winners</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
     <li><a class="btn" href="/ajandekkartya/" data-to="/ajandekkartya/"><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
   </ul>
 </main>
@@ -105,6 +105,8 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
 {
 const root = document.documentElement;
 const bHu = document.getElementById('btn-hu'), bEn = document.getElementById('btn-en');
+/* the giveaway winners button goes away when the vouchers run out (31 jan 2027) */
+if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) document.querySelectorAll('[data-gw]').forEach(a => a.closest('li').remove());
 const setLang = l => {
   root.lang = l; bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
   document.title = l === 'en' ? 'Page not found – Momoko Vintage' : 'Ez az oldal nincs meg – Momoko Vintage';

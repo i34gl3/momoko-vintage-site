@@ -158,7 +158,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));font-siz
       <a href="../#latogass" data-page="latogass"><span data-lang="hu">nyitvatartás</span><span data-lang="en">opening hours</span></a>
       <a href="../#ujratoltes" data-page="ujratoltes"><span data-lang="hu">újratöltés</span><span data-lang="en">restock</span></a>
       <a href="../#kovess" data-page="kovess"><span data-lang="hu">kövess minket</span><span data-lang="en">follow us</span></a>
-      <a href="../nyeremenyjatek/" data-gw><span data-lang="hu">nyereményjáték</span><span data-lang="en">giveaway</span></a>
+      <a href="../nyeremenyjatek/" data-gw><span data-lang="hu">nyertesek</span><span data-lang="en">winners</span></a>
       <a href="#" aria-current="page"><span data-lang="hu">ajándékkártya</span><span data-lang="en">gift card</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Nyelv / Language">
@@ -254,6 +254,7 @@ const setLang = l => { root.lang = l; bHu.setAttribute('aria-pressed', l === 'hu
   const h = l === 'en' ? '#en' : '';
   document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '../' + h));
   document.querySelectorAll('[data-gw]').forEach(a => a.setAttribute('href', '../nyeremenyjatek/' + h));
+  if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) document.querySelectorAll('[data-gw]').forEach(a => a.remove());
   document.querySelectorAll('[data-page]').forEach(a => a.setAttribute('href', '../#' + (l === 'en' ? 'en-' : '') + a.dataset.page));
   openStatus(); fit(); rise(); tick(); };
 bHu.onclick = () => { history.replaceState(null, '', '#hu'); setLang('hu'); };

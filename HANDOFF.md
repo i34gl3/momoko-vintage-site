@@ -12,9 +12,11 @@
 - `site/index.html` – the main page: full-screen pages moved by wheel, swipe, keys, the dots and the header links
   (shop, photos, opening hours, weekly restock, 10 év, follow us, contact), on one WebGL colour field whose colour sets
   rotate every 3 s (`SETS`, `STEP`). Hungarian by default, English with `#en`; `#en-fotok` style links open a page.
-  The giveaway is one press away from every page (floating button whose line follows the dates, header link).
-- `site/nyeremenyjatek/index.html` – the giveaway: decades, prize, how to enter, dates, countdown to 2026-12-18 19:00,
-  and the short rules (10 points). Same header and counter code as the main page.
+  The giveaway winners are one press away from every page until 31 Jan 2027 (floating button, header link; `[data-gw]`,
+  removed by script from 1 Feb 2027).
+- `site/nyeremenyjatek/index.html` – the giveaway winners: the announcement video (`img/nyertesek.mp4`, poster
+  `img/nyertesek-poster.jpg`) on the gift card page's design. From 1 Feb 2027 it forwards to `/` (`/en/` with `#en`).
+  The old countdown and rules page is in the git history (before 2026-12-18).
 - `site/en/index.html` – the main page in English, **made by `tools/build_en.py`** from `site/index.html` (English head:
   title, description, addresses). The publish workflow rebuilds it on every push, so only `site/index.html` is edited.
   The hu/en buttons move between `/` and `/en/`; old `/#en` links still switch the main page to English.
