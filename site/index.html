@@ -588,8 +588,8 @@ const strip = $('strip'), gCount = $('gCount');
   strip.append(...order);
   /* a photo that is not in img/ yet shows as a colour tile */
   strip.querySelectorAll('img').forEach(im => { const miss = () => im.parentElement.classList.add('missing'); im.onerror = miss; if (im.complete && im.currentSrc && !im.naturalWidth) miss(); });
-  /* the photos load when their section is a screen away, all together, so none pops in during a swipe */
-  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); strip.querySelectorAll('img').forEach(im => { im.loading = 'eager'; }); } }, { rootMargin: '100% 0px' }).observe(strip);
+  /* the photos load as their row comes into view, all together, so none pops in during a swipe */
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); strip.querySelectorAll('img').forEach(im => { im.loading = 'eager'; }); } }, { rootMargin: '10% 0px' }).observe(strip);
 }
 const slides = [...strip.children];
 const fotok = $('fotok'), pin = $('pin');
