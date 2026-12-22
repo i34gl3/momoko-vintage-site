@@ -116,7 +116,7 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
 /* ---------- the living colour field, behind every page ---------- */
 #gl{position:fixed;inset:0 0 auto;width:100%;height:100lvh;display:block;z-index:-2}
 .grain{position:fixed;inset:0;z-index:-1}
-.grain,.veil::after{pointer-events:none;opacity:.2;mix-blend-mode:soft-light;
+.grain,.veil::after{pointer-events:none;opacity:.07;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* the colour field once more, over the content: whatever scrolls under the header (and behind the two buttons and the
@@ -168,7 +168,6 @@ html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="hu"]{display
   display:flex;flex-direction:column;align-items:stretch;gap:8px}
 .float{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;min-height:56px;text-decoration:none;color:var(--fg);
   background:color-mix(in srgb,var(--fg) 25%,transparent);border:1px solid color-mix(in srgb,var(--fg) 55%,transparent);
-  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   box-shadow:0 10px 30px -14px rgba(0,0,0,.35);transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);animation:in .8s .8s var(--out) both}
 .float + .float{animation-delay:.95s}
 .float .arrow{margin-left:auto}
@@ -228,7 +227,7 @@ html:not(.gl) .page{background:var(--fb)}
   scroll-snap-align:start;position:relative;overflow:hidden;background:var(--c)}
 /* desktop: the section stays put while scrolling down moves the row sideways, then the page goes on */
 .pinned .pin{position:sticky;top:0;overflow:clip}
-.pinned .strip{width:max-content;overflow:visible;transform:translate3d(calc(var(--x,0) * -1px),0,0)}
+.pinned .strip{width:max-content;overflow:visible;will-change:transform}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
 .slide.missing img{display:none}
 .slide.missing::after{content:attr(data-n);position:absolute;left:18px;bottom:14px;font:800 clamp(56px,7vw,120px)/.85 var(--disp);font-stretch:75%;color:var(--f);letter-spacing:-.04em}
@@ -780,7 +779,8 @@ function onScroll() {
   const n = at(vh / 2);
   $('cBar').style.setProperty('--p', clamp(scrollY / Math.max(1, root.scrollHeight - vh)));
   root.classList.toggle('on-photos', box[1].top < vh * .45 && box[1].bottom > vh * .72);
-  if (travel) { strip.style.setProperty('--x', photoX()); countPhotos(); }
+  strip.style.transform = travel ? `translate3d(${-photoX()}px,0,0)` : '';
+  if (travel) countPhotos();
   flyLogo();
   if (n === cur) return;
   cur = n;
@@ -819,7 +819,7 @@ if (gl) {
   const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(pr, n), uR = U('r'), uT = U('t'), uM = U('m'), uE = U('e'), uA = U('a'), uB = U('b');
   drawGl = (t, a, b, e, mx, my) => {
-    const w = Math.max(2, Math.round(canvas.clientWidth * .5)), h = Math.max(2, Math.round(canvas.clientHeight * .5));
+    const w = Math.max(2, Math.round(canvas.clientWidth * .25)), h = Math.max(2, Math.round(canvas.clientHeight * .25));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
     gl.uniform2f(uR, w, h); gl.uniform1f(uT, t); gl.uniform2f(uM, mx, my); gl.uniform1f(uE, e); gl.uniform3fv(uA, a.flat()); gl.uniform3fv(uB, b.flat());
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -848,9 +848,14 @@ function paint(t, k) {
   if (drawGl) drawGl(t, cols[up], cols[low], edge, mx, my);
 }
 const T0 = performance.now();
+/* built for 120 Hz screens: the layout is read only when the page has moved, and the slow colours are drawn
+   30 times a second at rest (every frame while scrolling, so the line between two sections keeps up) */
+let lastY = -1, painted = T0;
 (function frame(now) {
-  onScroll();
-  if (!still) paint(Math.max(0, now - T0) / 1000, .045);
+  const moved = scrollY !== lastY;
+  if (moved) { lastY = scrollY; onScroll(); }
+  const dt = now - painted;
+  if (!still && (moved || dt >= 32)) { painted = now; paint(Math.max(0, now - T0) / 1000, 1 - Math.pow(.955, Math.min(dt, 100) * .06)); }
   requestAnimationFrame(frame);
 })(T0);
 
