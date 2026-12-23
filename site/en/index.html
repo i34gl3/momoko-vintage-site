@@ -225,14 +225,6 @@ html:not(.gl) .page{background:var(--fb)}
 .strip::-webkit-scrollbar{display:none}
 .slide{flex:none;height:100%;aspect-ratio:1080/1350;
   scroll-snap-align:start;position:relative;overflow:hidden;background:var(--c)}
-/* desktop: the section stays put while scrolling down moves the row sideways, then the page goes on */
-.pinned .pin{position:sticky;top:0;overflow:clip}
-.pinned .strip{width:max-content;overflow:visible;will-change:transform}
-.slide img{width:100%;height:100%;object-fit:cover;display:block}
-.slide.missing img{display:none}
-.slide.missing::after{content:attr(data-n);position:absolute;left:18px;bottom:14px;font:800 clamp(56px,7vw,120px)/.85 var(--disp);font-stretch:75%;color:var(--f);letter-spacing:-.04em}
-.slide.missing::before{content:"";position:absolute;left:18px;top:20px;width:38%;aspect-ratio:1225/376;background:var(--f);
-  -webkit-mask:url(/img/logo-paper.png) left/contain no-repeat;mask:url(/img/logo-paper.png) left/contain no-repeat}
 .g-bar{grid-row:1;grid-column:2;display:flex;align-items:center;gap:20px}
 .g-bar .label{font-variant-numeric:tabular-nums}
 .g-btns{display:flex;gap:8px}
@@ -595,15 +587,8 @@ let photosNear = false;   /* true once the row comes into view: from then on pho
   new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); photosNear = true; countPhotos(); } }, { rootMargin: '10% 0px' }).observe(strip);
 }
 const slides = [...strip.children];
-const fotok = $('fotok'), pin = $('pin');
-/* desktop with a mouse or trackpad: scrolling down moves the row sideways. Phones, tablets and reduced motion: a row to swipe. */
-const canPin = matchMedia('(min-width: 900px) and (min-height: 560px) and (hover: hover) and (pointer: fine)');
-let travel = 0;
+const pin = $('pin');
 function fitPhotos() {
-  const on = canPin.matches && !still;
-  fotok.classList.toggle('pinned', on);
-  travel = on ? Math.max(0, strip.offsetWidth - root.clientWidth) : 0;
-  fotok.style.height = on ? pin.offsetHeight + travel + 'px' : '';
   /* phones: photos stay 4:5 and whole; if the section is taller than the screen, they get smaller until it fits */
   strip.style.removeProperty('--sw');
   if (!matchMedia('(max-width: 760px)').matches) return;
@@ -617,26 +602,21 @@ const photoAlts = l => slides.forEach(f => {
   f.querySelector('img').alt = f.dataset.n ? (l === 'en' ? 'Momoko Vintage, curated vintage piece ' : 'Momoko Vintage, válogatott vintage darab ') + f.dataset.n : FEATURE.alt[l];
 });
 const step = () => slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap || 0);
-const photoX = () => travel ? clamp(-fotok.getBoundingClientRect().top, 0, travel) : strip.scrollLeft;
+/* how many photos are on screen at once */
+const perView = () => Math.max(1, Math.floor((root.clientWidth + 1) / step()));
 function countPhotos() {
-  const w = step(), x = photoX(), per = Math.max(1, Math.floor((root.clientWidth + 1) / w));
-  const i = travel && x > travel - 2 ? slides.length - per : Math.min(Math.round(x / w), slides.length - per), a = i + 1, b = i + per;
+  const w = step(), x = strip.scrollLeft, per = perView();
+  const i = x > strip.scrollWidth - strip.clientWidth - 2 ? slides.length - per : Math.min(Math.round(x / w), slides.length - per), a = i + 1, b = i + per;
   const text = (a === b ? a : a + '–' + b) + ' / ' + slides.length;
   if (gCount.textContent !== text) gCount.textContent = text;
   if (photosNear) slides.slice(0, b + 3).forEach(f => { f.querySelector('img').loading = 'eager'; });
 }
-const slideBy = dir => {
-  const behavior = still ? 'auto' : 'smooth';
-  if (travel) scrollTo({ top: fotok.offsetTop + clamp(photoX() + dir * step(), 0, travel), behavior });
-  else strip.scrollBy({ left: dir * step(), behavior });
-};
+/* the arrows and arrow keys move by as many photos as are on screen; scrolling down goes straight past the row */
+const slideBy = dir => strip.scrollBy({ left: dir * perView() * step(), behavior: still ? 'auto' : 'smooth' });
 $('gPrev').onclick = () => slideBy(-1);
 $('gNext').onclick = () => slideBy(1);
 strip.addEventListener('scroll', () => requestAnimationFrame(countPhotos), { passive: true });
 strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); slideBy(e.key === 'ArrowLeft' ? -1 : 1); } });
-/* a sideways swipe on a trackpad moves the pinned row too */
-pin.addEventListener('wheel', e => { if (!travel || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); scrollBy({ top: e.deltaX, behavior: 'instant' }); }, { passive: false });
-
 /* ---------- split text ---------- */
 const letters = el => { const t = el.textContent; el.textContent = ''; return [...t].map(c => { const s = document.createElement('span'); s.textContent = c === ' ' ? ' ' : c; el.appendChild(s); return s; }); };
 const ledeWords = [...document.querySelectorAll('.lede')].map(p => {
@@ -783,8 +763,6 @@ function onScroll() {
   const n = at(vh / 2);
   $('cBar').style.setProperty('--p', clamp(scrollY / Math.max(1, root.scrollHeight - vh)));
   root.classList.toggle('on-photos', box[1].top < vh * .45 && box[1].bottom > vh * .72);
-  strip.style.transform = travel ? `translate3d(${-photoX()}px,0,0)` : '';
-  if (travel) countPhotos();
   flyLogo();
   if (n === cur) return;
   cur = n;

@@ -13,8 +13,7 @@
   weekly restock, 10 év, follow us, contact) on one WebGL colour field. Each section has its own colour sets that rotate
   every 3 s (`SETS`, `STEP`); the shader pours the next section's colours in along the line between two sections. The big
   logo shrinks into the header (`flyLogo`), the header and floating buttons take the text colour of the section under them,
-  and `.veil` repeats the colour field over the content there so passing text dissolves. On desktop the photo row is pinned
-  and moves sideways with the scroll (`fitPhotos`, `.pinned`); phones, tablets and reduced motion get a swipeable row.
+  and `.veil` repeats the colour field over the content there so passing text dissolves. The photo row is swiped, or moved with the arrows and arrow keys; page scrolling passes it (`fitPhotos`, `countPhotos`).
   Hungarian by default, English with `#en`; `#en-fotok` style links open a section.
   The giveaway winners are one press away from every page until 31 Jan 2027 (floating button, header link; `[data-gw]`,
   removed by script from 1 Feb 2027).
