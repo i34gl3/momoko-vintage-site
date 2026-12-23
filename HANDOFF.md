@@ -30,10 +30,10 @@
 - Open/closed status and the Monday restock countdown use Budapest time (`HOURS` in both pages).
 
 ## Weekly photos (by hand)
-Save the new photos as 1080×1350 WebP in `site/img/` named `p-YYYYMMDDHHMM-NN.webp`, change the file names in the
-`<figure class="slide" data-n>` lines in `site/index.html` (numbered from 1), set `START` to today, delete the old ones.
-(`/en/` and the photo list in `site/sitemap.xml` follow by themselves.) `FEATURE` (the gift card) shows first on phones and in
-the middle on desktop until its `until` date.
+Save the new photos as 1080×1350 WebP in `site/img/` named `p-YYYYMMDDHHMM-NN.webp` and add their
+`<figure class="slide" data-n>` lines in `site/index.html`, in the order they should show (numbered from 1); remove the
+lines and files of photos that come down. (`/en/` and the photo list in `site/sitemap.xml` follow by themselves.)
+The gift card comes first until `FEATURE.until`.
 
 ## Google
 - Store data (JSON-LD in `site/index.html`): address, hours, phone, map coordinates, price range, the Google Maps

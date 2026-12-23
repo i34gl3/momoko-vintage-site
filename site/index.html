@@ -416,12 +416,20 @@ html:not(.gl) .page{background:var(--fb)}
     <!-- the weekly photos (see HANDOFF.md): the gift card first, then this week's, numbered from 1 -->
     <div class="strip" id="strip" tabindex="0">
       <figure class="slide" data-feature style="--c:#E8A33D;--f:#141413"><img src="/img/feature-20261206-giftcard.webp" width="1080" height="1350" alt="Momoko Vintage ajándékkártya" loading="lazy" decoding="async"></figure>
-      <figure class="slide" data-n="1" style="--c:#FF5C9A;--f:#141413"><img src="/img/p-202612141124-01.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 1" loading="lazy" decoding="async"></figure>
-      <figure class="slide" data-n="2" style="--c:#1E5B4F;--f:#F0ECE4"><img src="/img/p-202612141124-02.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 2" loading="lazy" decoding="async"></figure>
-      <figure class="slide" data-n="3" style="--c:#C3BDFF;--f:#141413"><img src="/img/p-202612141124-03.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 3" loading="lazy" decoding="async"></figure>
-      <figure class="slide" data-n="4" style="--c:#FF6F61;--f:#141413"><img src="/img/p-202612141124-04.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 4" loading="lazy" decoding="async"></figure>
-      <figure class="slide" data-n="5" style="--c:#4D1821;--f:#F0ECE4"><img src="/img/p-202612141124-05.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 5" loading="lazy" decoding="async"></figure>
-      <figure class="slide" data-n="6" style="--c:#2B8C76;--f:#141413"><img src="/img/p-202612141124-06.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 6" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="1" style="--c:#FF5C9A;--f:#141413"><img src="/img/p-202612231200-01.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 1" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="2" style="--c:#1E5B4F;--f:#F0ECE4"><img src="/img/p-202612231200-02.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 2" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="3" style="--c:#C3BDFF;--f:#141413"><img src="/img/p-202612231200-03.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 3" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="4" style="--c:#FF6F61;--f:#141413"><img src="/img/p-202612231200-04.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 4" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="5" style="--c:#4D1821;--f:#F0ECE4"><img src="/img/p-202612231200-05.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 5" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="6" style="--c:#2B8C76;--f:#141413"><img src="/img/p-202612231200-06.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 6" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="7" style="--c:#FF5C9A;--f:#141413"><img src="/img/p-202612231200-07.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 7" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="8" style="--c:#1E5B4F;--f:#F0ECE4"><img src="/img/p-202612231200-08.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="9" style="--c:#C3BDFF;--f:#141413"><img src="/img/p-202612141124-01.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="10" style="--c:#FF6F61;--f:#141413"><img src="/img/p-202612141124-02.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="11" style="--c:#4D1821;--f:#F0ECE4"><img src="/img/p-202612141124-03.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="12" style="--c:#2B8C76;--f:#141413"><img src="/img/p-202612141124-04.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 12" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="13" style="--c:#FF5C9A;--f:#141413"><img src="/img/p-202612141124-05.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 13" loading="lazy" decoding="async"></figure>
+      <figure class="slide" data-n="14" style="--c:#1E5B4F;--f:#F0ECE4"><img src="/img/p-202612141124-06.webp" width="1080" height="1350" alt="Momoko Vintage, válogatott vintage darab 14" loading="lazy" decoding="async"></figure>
     </div>
     <div class="g-bar band" data-r style="--d:.28s">
       <span class="label" id="gCount" aria-live="polite"></span>
@@ -573,22 +581,17 @@ const SETS = [
 ];
 const STEP = 3;   /* seconds per colour set */
 
-/* ---------- photos: they are in the page itself (so search engines see them); the first one changes every 3 days ---------- */
-const START = Date.UTC(2026, 11, 14);
-/* the gift card: first on phones, in the middle of the first three on desktop, until 1 Feb 2027 */
+/* ---------- photos: they are in the page itself (so search engines see them), in the order shown ---------- */
+/* the gift card comes first, until 1 Feb 2027 */
 const FEATURE = { until: Date.UTC(2027, 1, 1), alt: { hu: 'Momoko Vintage ajándékkártya', en: 'Momoko Vintage gift card' } };
 const strip = $('strip'), gCount = $('gCount');
+let photosNear = false;   /* true once the row comes into view: from then on photos load a few ahead */
 {
-  const d = new Date(), today = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
-  const pool = [...strip.querySelectorAll('[data-n]')], card = strip.querySelector('[data-feature]');
-  const first = Math.max(0, Math.floor((today - START) / 86400000 / 3)) % pool.length;
-  const order = pool.slice(first).concat(pool.slice(0, first));
-  if (card) { if (today < FEATURE.until) order.splice(matchMedia('(min-width: 760px)').matches ? 1 : 0, 0, card); else card.remove(); }
-  strip.append(...order);
+  const card = strip.querySelector('[data-feature]');
+  if (card && Date.now() >= FEATURE.until) card.remove();
   /* a photo that is not in img/ yet shows as a colour tile */
   strip.querySelectorAll('img').forEach(im => { const miss = () => im.parentElement.classList.add('missing'); im.onerror = miss; if (im.complete && im.currentSrc && !im.naturalWidth) miss(); });
-  /* the photos load as their row comes into view, all together, so none pops in during a swipe */
-  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); strip.querySelectorAll('img').forEach(im => { im.loading = 'eager'; }); } }, { rootMargin: '10% 0px' }).observe(strip);
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); photosNear = true; countPhotos(); } }, { rootMargin: '10% 0px' }).observe(strip);
 }
 const slides = [...strip.children];
 const fotok = $('fotok'), pin = $('pin');
@@ -619,6 +622,7 @@ function countPhotos() {
   const i = travel && x > travel - 2 ? slides.length - per : Math.min(Math.round(x / w), slides.length - per), a = i + 1, b = i + per;
   const text = (a === b ? a : a + '–' + b) + ' / ' + slides.length;
   if (gCount.textContent !== text) gCount.textContent = text;
+  if (photosNear) slides.slice(0, b + 3).forEach(f => { f.querySelector('img').loading = 'eager'; });
 }
 const slideBy = dir => {
   const behavior = still ? 'auto' : 'smooth';
