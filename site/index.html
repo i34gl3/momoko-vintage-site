@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Momoko Vintage – vintage és designer second hand bolt Budapesten</title>
-<meta name="description" content="Válogatott vintage és modern klasszikusok: ruhák, cipők, táskák és kiegészítők a Palotanegyedben. Budapest, Krúdy utca 9. Minden hétfőn heti újratöltés.">
+<title>Vintage bolt Budapest – Momoko Vintage | designer second hand</title>
+<meta name="description" content="Válogatott vintage és designer second hand a Palotanegyedben, Krúdy utca 9. Női és férfi ruhák, cipők, táskák. Minden hétfőn friss darabok, nyitva a hét minden napján.">
 <meta name="theme-color" content="#4D1821">
 <link rel="canonical" href="https://momokovintage.com/">
 <link rel="alternate" hreflang="hu" href="https://momokovintage.com/">
@@ -64,6 +64,10 @@
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "11:00", "closes": "20:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "19:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "18:00"}
+      ],
+      "specialOpeningHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2026-12-31", "opens": "11:00", "closes": "18:00"},
+        {"@type": "OpeningHoursSpecification", "validFrom": "2027-01-01", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00"}
       ],
       "email": "info@momokovintage.com",
       "sameAs": ["https://www.instagram.com/momoko_vintage/", "https://www.facebook.com/momokovintage", "https://www.tiktok.com/@momoko_vintage", "https://www.google.com/maps/search/?api=1&query=Momoko%20Vintage&query_place_id=ChIJaWbcOdbdQUcROMq1gJB8Id8"]
@@ -276,7 +280,14 @@ html:not(.gl) .page{background:var(--fb)}
 .ic svg{width:28px;height:28px;fill:currentColor;transition:transform .4s var(--out)}
 .row:hover .ic svg{transform:scale(1.12) rotate(-6deg)}
 
-/* 7. contact */
+/* 7. good to know */
+.p-faq .title{font-size:clamp(40px,6vw,88px)}
+.qa{margin-top:4vh;display:grid;gap:22px 5vw}
+.qa > div{border-top:1px solid currentColor;padding-top:12px}
+.qa h3{font-weight:700;font-stretch:85%;font-size:clamp(21px,1.9vw,28px);letter-spacing:-.02em;line-height:1.1}
+.qa p{margin-top:6px;max-width:52ch;font-size:17px;line-height:1.4}
+
+/* 8. contact */
 .contact{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-weight:700;font-stretch:78%;font-size:clamp(26px,7.2vw,110px);letter-spacing:-.04em;line-height:1}
 .contact a{text-decoration:none;white-space:nowrap}
 .contact a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
@@ -289,6 +300,7 @@ html:not(.gl) .page{background:var(--fb)}
 
 @media (min-width:900px){
   .bar .logo{width:138px}
+  .qa{grid-template-columns:repeat(2,minmax(0,1fr))}
   .p-visit .inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:5vw;align-items:center}
   .p-visit .hours{margin-top:0}
   .rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
@@ -394,7 +406,7 @@ html:not(.gl) .page{background:var(--fb)}
   <!-- 1: logo and lede, as on the live site -->
   <section class="page band p-brand on" id="bolt" data-name="bolt|shop" style="--fb:#4D1821;--fg:#F0ECE4">
     <div class="inner">
-      <h1><span class="sr">Momoko Vintage</span><span class="logo" aria-hidden="true"></span></h1>
+      <h1><span class="sr" data-lang="hu">Momoko Vintage, vintage bolt Budapesten</span><span class="sr" data-lang="en">Momoko Vintage, vintage shop in Budapest</span><span class="logo" aria-hidden="true"></span></h1>
       <p class="lede" data-lang="hu">Válogatott vintage és modern klasszikusok.</p>
       <p class="lede" data-lang="en">Curated vintage and modern classics.</p>
       <p class="lede2" data-lang="hu" data-r style="--d:.5s">Ruhák, cipők, táskák és kiegészítők.</p>
@@ -463,6 +475,7 @@ html:not(.gl) .page{background:var(--fb)}
         <li data-r style="--d:.2s"><span><span data-lang="hu">hétfő–péntek</span><span data-lang="en">monday–friday</span><small data-today></small></span><b>11:00–20:00</b></li>
         <li data-r style="--d:.3s"><span><span data-lang="hu">szombat</span><span data-lang="en">saturday</span><small data-today></small></span><b>10:00–19:00</b></li>
         <li data-r style="--d:.4s"><span><span data-lang="hu">vasárnap</span><span data-lang="en">sunday</span><small data-today></small></span><b>12:00–18:00</b></li>
+        <li data-until="2027-01-02" data-r style="--d:.5s"><span><span data-lang="hu">dec. 31. / jan. 1.</span><span data-lang="en">31 dec / 1 jan</span></span><b><span data-lang="hu">11–18 / zárva</span><span data-lang="en">11–18 / closed</span></b></li>
       </ul>
     </div>
   </section>
@@ -510,7 +523,47 @@ html:not(.gl) .page{background:var(--fb)}
     </div>
   </section>
 
-  <!-- 7: contact -->
+  <!-- 7: good to know: plain answers, for visitors, Google and AI assistants -->
+  <section class="page band p-faq" id="jotudni" data-name="jó tudni|good to know" style="--fb:#F7E1B0;--fg:#141413" aria-labelledby="fq-title">
+    <div class="inner">
+      <p class="label" data-r><span data-lang="hu">jó tudni</span><span data-lang="en">good to know</span></p>
+      <h2 class="title" id="fq-title" data-r style="--d:.08s"><span data-lang="hu">vintage bolt a Palotanegyedben</span><span data-lang="en">vintage shop in the Palace Quarter</span></h2>
+      <div class="qa">
+        <div data-r style="--d:0.16s">
+          <h3><span data-lang="hu">milyen bolt a Momoko Vintage?</span><span data-lang="en">what kind of shop is Momoko Vintage?</span></h3>
+          <p data-lang="hu">Válogatott vintage és designer second hand bolt Budapesten, a VIII. kerületi Palotanegyedben. Ruhák, cipők, táskák és kiegészítők. Korábban Typo Showroom volt a nevünk.</p>
+          <p data-lang="en">A curated vintage and designer second hand shop in Budapest, in the Palace Quarter of District VIII. Clothing, shoes, bags and accessories. We used to be called Typo Showroom.</p>
+        </div>
+        <div data-r style="--d:0.22s">
+          <h3><span data-lang="hu">van férfi ruha is?</span><span data-lang="en">do you have menswear?</span></h3>
+          <p data-lang="hu">Igen. Két szinten vagyunk: fent a női ruhák, a másik szinten a férfi ruhák, az uniszex kabátok és dzsekik, a cipők és a kiegészítők.</p>
+          <p data-lang="en">Yes. The shop has two floors: womenswear upstairs, and menswear, unisex coats and jackets, shoes and accessories on the other.</p>
+        </div>
+        <div data-r style="--d:0.28s">
+          <h3><span data-lang="hu">mikor érkeznek új darabok?</span><span data-lang="en">when do new pieces arrive?</span></h3>
+          <p data-lang="hu">Minden hétfőn, nyitástól. Előző nap, vasárnap már megmutatjuk őket az Instagramon.</p>
+          <p data-lang="en">Every Monday from opening. We preview them on Instagram the day before.</p>
+        </div>
+        <div data-r style="--d:0.34s">
+          <h3><span data-lang="hu">hogyan jutok el hozzátok?</span><span data-lang="en">how do I get there?</span></h3>
+          <p data-lang="hu">A Kálvin tér (M3, M4) és a Rákóczi tér (M4) metrómegállótól is nagyjából 6 perc séta, a Nemzeti Múzeum közelében.</p>
+          <p data-lang="en">About 6 minutes on foot from the Kálvin tér (M3, M4) or Rákóczi tér (M4) metro stations, close to the Hungarian National Museum.</p>
+        </div>
+        <div data-r style="--d:0.40s">
+          <h3><span data-lang="hu">nyitva vagytok vasárnap?</span><span data-lang="en">are you open on Sundays?</span></h3>
+          <p data-lang="hu">Igen, vasárnap 12:00 és 18:00 között, és a hét többi napján is.</p>
+          <p data-lang="en">Yes, from 12:00 to 18:00 on Sundays, and every other day of the week too.</p>
+        </div>
+        <div data-r style="--d:0.46s">
+          <h3><span data-lang="hu">tiszták a ruhák?</span><span data-lang="en">are the clothes clean?</span></h3>
+          <p data-lang="hu">Igen. Minden darabot gőzzel fertőtlenítünk, mielőtt kikerül a boltba.</p>
+          <p data-lang="en">Yes. Every piece is steam-disinfected before it goes on the rail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8: contact -->
   <section class="page band p-contact" id="kapcsolat" data-name="kapcsolat|contact" style="--fb:#1E5B4F;--fg:#F0ECE4">
     <div class="inner">
       <p class="label" data-r><span data-lang="hu">írj vagy hívj</span><span data-lang="en">write or call</span></p>
@@ -530,7 +583,7 @@ html:not(.gl) .page{background:var(--fb)}
 </main>
 
 <nav class="dots" id="dots" aria-label="oldalak"></nav>
-<p class="count" aria-hidden="true"><span id="cNow">01</span><span class="progress"><b id="cBar"></b></span><span id="cAll">07</span></p>
+<p class="count" aria-hidden="true"><span id="cNow">01</span><span class="progress"><b id="cBar"></b></span><span id="cAll">08</span></p>
 
 <!-- the gift card and the giveaway winners (until 31 jan 2027), one press away from every page -->
 <aside class="floats" aria-label="ajándékkártya és nyereményjáték / gift card and giveaway">
@@ -582,7 +635,8 @@ const SETS = [
     ['#FF5E4D', '#FFC15E', '#FF8F70', '#FF7FA8'], ['#F7A1C4', '#FFB347', '#FF6F61', '#FFD3DF']].map(c => P(c, L)),
   /* 6 follow */ [['#C3BDFF', '#DCD5FF', '#AFA3FF', '#BFE3FF'], ['#C9F2D8', '#E2F59A', '#BFE3FF', '#DCD5FF'], ['#FFC8E6', '#D9D2FF', '#FFE1F0', '#C3BDFF'],
     ['#A8E6E1', '#CFE8FF', '#E2F59A', '#C3BDFF'], ['#FFD9C2', '#C3BDFF', '#FFC8E6', '#BFE3FF']].map(c => P(c, L)),
-  /* 7 contact */ [['#1E5B4F', '#14453B', '#2B7A68', '#0F2E28'], ['#134E5E', '#1F6F8B', '#1E5B4F', '#0C2F38'], ['#1F3D1A', '#4E6B1F', '#1E5B4F', '#12260F'],
+  /* 7 good to know */ [['#F7E1B0', '#FFD3DF', '#F0ECE4', '#FFD9C2'], ['#E8F6C8', '#F7E1B0', '#CDEFD9', '#FFF0C2'], ['#FFE1F0', '#FFF3C9', '#E4DEFF', '#FFD9C2']].map(c => P(c, L)),
+  /* 8 contact */ [['#1E5B4F', '#14453B', '#2B7A68', '#0F2E28'], ['#134E5E', '#1F6F8B', '#1E5B4F', '#0C2F38'], ['#1F3D1A', '#4E6B1F', '#1E5B4F', '#12260F'],
     ['#14284B', '#1E5B4F', '#3B2A8C', '#0B1730']].map(c => P(c, D)),
 ];
 const STEP = 3;   /* seconds per colour set */
@@ -675,28 +729,34 @@ function setClock(rows, left) {
 
 /* ---------- the shop's clock, in Budapest time ---------- */
 const HOURS = { 0: [12, 18], 1: [11, 20], 2: [11, 20], 3: [11, 20], 4: [11, 20], 5: [11, 20], 6: [10, 19] };
+/* days that differ, null = closed; keep the same on Google Maps and in the store data (JSON-LD) */
+const SPECIAL = { '2026-12-31': [11, 18], '2027-01-01': null };
+const ON = { hu: ['vasárnap', 'hétfőn', 'kedden', 'szerdán', 'csütörtökön', 'pénteken', 'szombaton'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
 function bud() {
   const p = {};
-  new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Budapest', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Budapest', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
     .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
   const day = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[p.weekday], min = +p.hour * 60 + +p.minute;
-  return { day, min, sec: min * 60 + +p.second };
+  /* the hours n days from today */
+  const hours = n => { const k = new Date(Date.UTC(+p.year, +p.month - 1, +p.day + n)).toISOString().slice(0, 10); return k in SPECIAL ? SPECIAL[k] : HOURS[(day + n) % 7]; };
+  return { day, min, sec: min * 60 + +p.second, hours };
 }
 const span = (m, e) => m >= 60 ? (h => e ? h + (h === 1 ? ' hour' : ' hours') : h + ' óra')(Math.round(m / 60)) : (e ? m + (m === 1 ? ' minute' : ' minutes') : m + ' perc');
 function shop() {
-  const t = bud(), h = HOURS[t.day], e = en(), open = t.min >= h[0] * 60 && t.min < h[1] * 60;
+  const t = bud(), h = t.hours(0), e = en(), open = !!h && t.min >= h[0] * 60 && t.min < h[1] * 60;
   let st, when;
   if (open) { st = e ? 'open' : 'nyitva'; when = e ? 'until ' + h[1] + ':00' : h[1] + ':00-ig'; }
   else {
-    const before = t.min < h[0] * 60, wait = before ? h[0] * 60 - t.min : 1440 - t.min + HOURS[(t.day + 1) % 7][0] * 60;
-    const at = before ? h[0] : HOURS[(t.day + 1) % 7][0];
+    let n = h && t.min < h[0] * 60 ? 0 : 1;
+    while (!t.hours(n)) n++;
+    const at = t.hours(n)[0], wait = n * 1440 + at * 60 - t.min, d = (t.day + n) % 7;
     st = e ? 'closed' : 'zárva';
-    when = wait > 180 ? (e ? (before ? 'opens today at ' : 'opens tomorrow at ') + at + ':00' : (before ? 'ma ' : 'holnap ') + at + ':00-kor nyitunk')
+    when = wait > 180 ? (e ? 'opens ' + (['today', 'tomorrow'][n] || ON.en[d]) + ' at ' + at + ':00' : (['ma', 'holnap'][n] || ON.hu[d]) + ' ' + at + ':00-kor nyitunk')
       : (e ? 'opens in ' + span(wait, true) : 'nyitás ' + span(wait, false) + ' múlva');
   }
   document.querySelectorAll('[data-status]').forEach(s => { s.classList.toggle('closed', !open); s.querySelector('[data-st]').textContent = st; s.querySelector('[data-when]').textContent = when; });
   const idx = t.day === 0 ? 2 : t.day === 6 ? 1 : 0;
-  document.querySelectorAll('#hours li').forEach((li, i) => { li.classList.toggle('today', i === idx); li.querySelector('[data-today]').textContent = i === idx ? (e ? 'today' : 'ma') : ''; });
+  document.querySelectorAll('#hours li:not([data-until])').forEach((li, i) => { li.classList.toggle('today', i === idx); li.querySelector('[data-today]').textContent = i === idx ? (e ? 'today' : 'ma') : ''; });
 }
 function restock() {
   const t = bud(), mon = HOURS[1], isNow = t.day === 1 && t.min >= mon[0] * 60 && t.min < mon[1] * 60;
@@ -711,6 +771,7 @@ function restock() {
 const GW_END = Date.parse('2027-02-01T00:00:00+01:00');
 function giveawayOver() { if (Date.now() >= GW_END) document.querySelectorAll('[data-gw]').forEach(a => a.remove()); }
 giveawayOver();
+document.querySelectorAll('[data-until]').forEach(x => { if (Date.now() >= Date.parse(x.dataset.until + 'T00:00:00+01:00')) x.remove(); });
 function everySecond() { restock(); }
 everySecond(); shop();
 setTimeout(() => { everySecond(); setInterval(everySecond, 1000); }, 1000 - Date.now() % 1000);
@@ -733,7 +794,7 @@ function fit() {
 /* ---------- the sections: which ones are on screen, and what follows the scroll ---------- */
 const pages = [...document.querySelectorAll('.page')], last = pages.length - 1;
 const dots = $('dots'), bar = document.querySelector('.bar'), floats = [...document.querySelectorAll('.float')], count = document.querySelector('.count');
-dots.innerHTML = pages.map(p => `<a href="#${p.id}"><span data-lang="hu">${p.dataset.name.split('|')[0]}</span><span data-lang="en">${p.dataset.name.split('|')[1]}</span><i></i></a>`).join('');
+dots.innerHTML = pages.map(p => `<a href="#${p.id}"><span>${p.dataset.name.split('|')[HOME === 'en' ? 1 : 0]}</span><i></i></a>`).join('');
 $('cAll').textContent = String(pages.length).padStart(2, '0');
 $('toTop').onclick = () => scrollTo({ top: 0 });
 const marks = [...document.querySelectorAll('.dots a, .bar nav a[href^="#"]')];
@@ -859,7 +920,7 @@ const bHu = document.getElementById('btn-hu'), bEn = document.getElementById('bt
 function setLang(l) {
   root.lang = l;
   bHu.setAttribute('aria-pressed', l === 'hu'); bEn.setAttribute('aria-pressed', l === 'en');
-  document.title = l === 'en' ? 'Momoko Vintage – vintage and designer secondhand shop in Budapest' : 'Momoko Vintage – vintage és designer second hand bolt Budapesten';
+  document.title = l === 'en' ? 'Vintage Shop Budapest – Momoko Vintage | Designer Second Hand' : 'Vintage bolt Budapest – Momoko Vintage | designer second hand';
   document.querySelectorAll('[data-gw]').forEach(a => a.setAttribute('href', '/nyeremenyjatek/' + (l === 'en' ? '#en' : '')));
   document.querySelectorAll('[data-gc]').forEach(a => a.setAttribute('href', '/ajandekkartya/' + (l === 'en' ? '#en' : '')));
   document.getElementById('gPrev').setAttribute('aria-label', l === 'en' ? 'Previous photo' : 'Előző fotó');
@@ -867,17 +928,20 @@ function setLang(l) {
   photoAlts(l); layout(); shop();
 }
 /* each language has its own address: / in Hungarian, /en/ in English; the page you are on comes along */
-const goLang = l => { if (l === HOME) { history.replaceState(null, '', location.pathname); setLang(l); } else location.href = (l === 'en' ? '/en/' : '/') + (cur > 0 ? '#' + pages[cur].id : ''); };
+const goLang = l => { if (l !== HOME) location.href = (l === 'en' ? '/en/' : '/') + (cur > 0 ? '#' + pages[cur].id : ''); };
+/* each published page holds one language only (tools/build_en.py), so an old /#en link moves to the other address */
+const moveLang = (l, id) => location.replace((l === 'en' ? '/en/' : '/') + (id ? '#' + id : ''));
 bHu.onclick = () => goLang('hu');
 bEn.onclick = () => goLang('en');
-addEventListener('hashchange', () => { if (/^#(hu|en)$/.test(location.hash)) setLang(location.hash.slice(1)); });
+addEventListener('hashchange', () => { const l = location.hash.slice(1); if (/^(hu|en)$/.test(l) && l !== HOME) moveLang(l); });
 /* everything that depends on sizes; a phone's address bar sliding away is not a new size */
 function layout() { fit(); fitPhotos(); countPhotos(); measureLogo(); onScroll(); }
 let rw = innerWidth, rh = innerHeight;
 addEventListener('resize', () => { if (innerWidth === rw && Math.abs(innerHeight - rh) < 130) return; rw = innerWidth; rh = innerHeight; layout(); });
 /* a link can name the language and the page: #en, #fotok, #en-fotok */
 const HP = location.hash.slice(1).split('-'), HL = HP[0] === 'en' || HP[0] === 'hu' ? HP.shift() : HOME;
-setLang(HL);
+setLang(HOME);
+if (HL !== HOME) moveLang(HL, HP[0]);
 const goHash = () => { const p = HP[0] && $(HP[0]); if (p && pages.includes(p)) p.scrollIntoView({ behavior: 'instant' }); };
 goHash();
 if (still) setInterval(() => paint(0, 1), 100);

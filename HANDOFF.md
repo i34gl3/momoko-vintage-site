@@ -10,11 +10,12 @@
 
 ## The site
 - `site/index.html` – the main page: one normally scrolling page of full-screen sections (shop, photos, opening hours,
-  weekly restock, 10 év, follow us, contact) on one WebGL colour field. Each section has its own colour sets that rotate
+  weekly restock, 10 év, follow us, good to know, contact) on one WebGL colour field. Each section has its own colour sets that rotate
   every 3 s (`SETS`, `STEP`); the shader pours the next section's colours in along the line between two sections. The big
   logo shrinks into the header (`flyLogo`), the header and floating buttons take the text colour of the section under them,
   and `.veil` repeats the colour field over the content there so passing text dissolves. The photo row is swiped, or moved with the arrows and arrow keys; page scrolling passes it (`fitPhotos`, `countPhotos`).
-  Hungarian by default, English with `#en`; `#en-fotok` style links open a section.
+  The file holds both languages; the published `/` holds only the Hungarian and `/en/` only the English, so Google does not
+  take them for copies. Old `#en` and `#en-fotok` links move to `/en/`.
   The giveaway winners are one press away from every page until 31 Jan 2027 (floating button, header link; `[data-gw]`,
   removed by script from 1 Feb 2027).
 - `site/nyeremenyjatek/index.html` – the giveaway winners: the announcement video (`img/nyertesek.mp4`, poster
@@ -22,11 +23,14 @@
   The old countdown and rules page is in the git history (before 2026-12-18).
 - `site/en/index.html` – the main page in English, **made by `tools/build_en.py`** from `site/index.html` (English head:
   title, description, addresses). The publish workflow rebuilds it on every push, so only `site/index.html` is edited.
-  The hu/en buttons move between `/` and `/en/`; old `/#en` links still switch the main page to English.
+  The workflow runs it with `--publish`, which also takes the English out of `/`; never commit that output of
+  `site/index.html`. The hu/en buttons move between `/` and `/en/`.
 - `site/giveaway/index.html` – short address: /giveaway opens /nyeremenyjatek/ (/giveaway#en in English).
 - `site/fonts/` – Bricolage Grotesque, self-hosted (latin + latin-ext, SIL Open Font License); no Google requests.
 - `site/img/` – `logo-paper.png` (logo mask), `logo.png` (favicon), `share.jpg` (link previews), the photos.
 - Open/closed status and the Monday restock countdown use Budapest time (`HOURS` in both pages).
+- Holidays: `SPECIAL` in `site/index.html`, `specialOpeningHoursSpecification` in the store data and the `data-until` line
+  under the hours. Keep all three the same as Google Maps.
 
 ## Weekly photos (by hand)
 Save the new photos as 1080×1350 WebP in `site/img/` named `p-YYYYMMDDHHMM-NN.webp` and add their
