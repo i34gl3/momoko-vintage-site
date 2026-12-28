@@ -247,11 +247,15 @@ html:not(.gl) .page{background:var(--fb)}
 .where{margin-top:14px;font-weight:500;font-stretch:90%;font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;line-height:1.15}
 .now{margin-top:22px;display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:85%;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.02em}
 .p-visit .btn{margin-top:24px}
-.hours{list-style:none;margin-top:36px;border-top:1px solid currentColor}
+.hw{margin-top:36px}
+.hh{margin-bottom:14px;font-weight:700;font-stretch:85%;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.02em;line-height:1.1}
+.hours{list-style:none;border-top:1px solid currentColor}
 .hours li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .hours li:not(.today) > *{opacity:.74}
 .hours li span{font-weight:600;font-stretch:85%;font-size:clamp(23px,3.2vw,42px);letter-spacing:-.025em;line-height:1.05}
 .hours li b{font-weight:800;font-stretch:75%;font-size:clamp(27px,4.2vw,58px);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.hours li :is(small,b) span{font:inherit;font-stretch:inherit;letter-spacing:inherit;line-height:inherit}
+#holiday li{padding:12px 0}
 .hours li small{display:block;font:500 14px var(--disp);font-stretch:88%;margin-top:4px;opacity:.85}
 
 /* 4. restock */
@@ -303,7 +307,7 @@ html:not(.gl) .page{background:var(--fb)}
   .bar .logo{width:138px}
   .qa{grid-template-columns:repeat(2,minmax(0,1fr))}
   .p-visit .inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:5vw;align-items:center}
-  .p-visit .hours{margin-top:0}
+  .p-visit .hw{margin-top:0}
   .rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
   .page.band{padding-right:max(var(--padR),96px)}
 }
@@ -465,12 +469,23 @@ html:not(.gl) .page{background:var(--fb)}
 <b data-lang="en">get directions</b>
           <svg class="arrow" width="26" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <ul class="hours" id="hours">
+      <div class="hw">
+        <!-- the holiday hours stand here until the shop closes on 2 jan 2027; then the script shows the normal ones -->
+        <div id="holiday">
+          <h3 class="hh" data-r style="--d:.12s"><span data-lang="en">holiday hours</span></h3>
+          <ul class="hours">
+            <li data-day="2026-12-28 2026-12-29 2026-12-30" data-r style="--d:0.20s"><span>dec 28–30<small><span data-lang="en">monday–wednesday</span><span data-today></span></small></span><b>11:00–20:00</b></li>
+            <li data-day="2026-12-31" data-r style="--d:0.28s"><span>dec 31<small><span data-lang="en">thursday</span><span data-today></span></small></span><b>11:00–18:00</b></li>
+            <li data-day="2027-01-01" data-r style="--d:0.36s"><span>jan 1<small><span data-lang="en">friday</span><span data-today></span></small></span><b><span data-lang="en">closed</span></b></li>
+            <li data-day="2027-01-02" data-r style="--d:0.44s"><span>jan 2<small><span data-lang="en">saturday</span><span data-today></span></small></span><b>10:00–19:00</b></li>
+          </ul>
+        </div>
+      <ul class="hours" id="hours" hidden>
         <li data-r style="--d:.2s"><span><span data-lang="en">monday–friday</span><small data-today></small></span><b>11:00–20:00</b></li>
         <li data-r style="--d:.3s"><span><span data-lang="en">saturday</span><small data-today></small></span><b>10:00–19:00</b></li>
         <li data-r style="--d:.4s"><span><span data-lang="en">sunday</span><small data-today></small></span><b>12:00–18:00</b></li>
-        <li data-until="2027-01-02" data-r style="--d:.5s"><span><span data-lang="en">31 dec / 1 jan</span></span><b><span data-lang="en">11–18 / closed</span></b></li>
       </ul>
+      </div>
     </div>
   </section>
   <!-- 4: weekly restock -->
@@ -703,6 +718,7 @@ function setClock(rows, left) {
 /* ---------- the shop's clock, in Budapest time ---------- */
 const HOURS = { 0: [12, 18], 1: [11, 20], 2: [11, 20], 3: [11, 20], 4: [11, 20], 5: [11, 20], 6: [10, 19] };
 /* days that differ, null = closed; keep the same on Google Maps and in the store data (JSON-LD) */
+const HOLIDAY_END = Date.parse('2027-01-02T19:00:00+01:00');   /* until then the page lists the holiday hours */
 const SPECIAL = { '2026-12-31': [11, 18], '2027-01-01': null };
 const ON = { hu: ['vasárnap', 'hétfőn', 'kedden', 'szerdán', 'csütörtökön', 'pénteken', 'szombaton'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
 function bud() {
@@ -712,7 +728,7 @@ function bud() {
   const day = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[p.weekday], min = +p.hour * 60 + +p.minute;
   /* the hours n days from today */
   const hours = n => { const k = new Date(Date.UTC(+p.year, +p.month - 1, +p.day + n)).toISOString().slice(0, 10); return k in SPECIAL ? SPECIAL[k] : HOURS[(day + n) % 7]; };
-  return { day, min, sec: min * 60 + +p.second, hours };
+  return { day, min, sec: min * 60 + +p.second, hours, date: `${p.year}-${p.month}-${p.day}` };
 }
 const span = (m, e) => m >= 60 ? (h => e ? h + (h === 1 ? ' hour' : ' hours') : h + ' óra')(Math.round(m / 60)) : (e ? m + (m === 1 ? ' minute' : ' minutes') : m + ' perc');
 function shop() {
@@ -728,8 +744,11 @@ function shop() {
       : (e ? 'opens in ' + span(wait, true) : 'nyitás ' + span(wait, false) + ' múlva');
   }
   document.querySelectorAll('[data-status]').forEach(s => { s.classList.toggle('closed', !open); s.querySelector('[data-st]').textContent = st; s.querySelector('[data-when]').textContent = when; });
+  const holiday = Date.now() < HOLIDAY_END;
+  $('holiday').hidden = !holiday; $('hours').hidden = holiday;
+  document.querySelectorAll('#holiday li').forEach(li => { const now = li.dataset.day.includes(t.date); li.classList.toggle('today', now); li.querySelector('[data-today]').textContent = now ? (e ? ', today' : ', ma') : ''; });
   const idx = t.day === 0 ? 2 : t.day === 6 ? 1 : 0;
-  document.querySelectorAll('#hours li:not([data-until])').forEach((li, i) => { li.classList.toggle('today', i === idx); li.querySelector('[data-today]').textContent = i === idx ? (e ? 'today' : 'ma') : ''; });
+  document.querySelectorAll('#hours li').forEach((li, i) => { li.classList.toggle('today', i === idx); li.querySelector('[data-today]').textContent = i === idx ? (e ? 'today' : 'ma') : ''; });
 }
 function restock() {
   const t = bud(), mon = HOURS[1], isNow = t.day === 1 && t.min >= mon[0] * 60 && t.min < mon[1] * 60;
@@ -743,7 +762,6 @@ function restock() {
 const GW_END = Date.parse('2027-02-01T00:00:00+01:00');
 function giveawayOver() { if (Date.now() >= GW_END) document.querySelectorAll('[data-gw]').forEach(a => a.remove()); }
 giveawayOver();
-document.querySelectorAll('[data-until]').forEach(x => { if (Date.now() >= Date.parse(x.dataset.until + 'T00:00:00+01:00')) x.remove(); });
 function everySecond() { restock(); }
 everySecond(); shop();
 setTimeout(() => { everySecond(); setInterval(everySecond, 1000); }, 1000 - Date.now() % 1000);

@@ -29,8 +29,8 @@
 - `site/fonts/` – Bricolage Grotesque, self-hosted (latin + latin-ext, SIL Open Font License); no Google requests.
 - `site/img/` – `logo-paper.png` (logo mask), `logo.png` (favicon), `share.jpg` (link previews), the photos.
 - Open/closed status and the Monday restock countdown use Budapest time (`HOURS` in both pages).
-- Holidays: `SPECIAL` in `site/index.html`, `specialOpeningHoursSpecification` in the store data and the `data-until` line
-  under the hours. Keep all three the same as Google Maps.
+- Holidays: `SPECIAL` in `site/index.html`, `specialOpeningHoursSpecification` in the store data and the `#holiday`
+  list, shown in place of the normal hours until `HOLIDAY_END`. Keep them the same as Google Maps.
 
 ## Weekly photos (by hand)
 Save the new photos as 1080×1350 WebP in `site/img/` named `p-YYYYMMDDHHMM-NN.webp` and add their
